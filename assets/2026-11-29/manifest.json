@@ -1,0 +1,434 @@
+[
+  {
+    "slot_id": "cover",
+    "is_cover": true,
+    "heading": "Behavioral Anomaly Detection Fails Against Modular Android Trojans",
+    "core_technical_idea": "Modular Android trojans bypass static sandboxes and short-window heuristics by sleeping during initial analysis and downloading raw DEX payloads post-install.",
+    "visual_type": "diagram",
+    "must_show": [
+      "App Store / Sandbox static scan (30-120s observation window)",
+      "Environmental introspection & sleep execution bypass",
+      "TLS post-install download of raw DEX payload from C2",
+      "Custom class loader execution of modular code"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Left-to-right temporal execution pipeline demonstrating how malware evades the short initial observation window before downloading malicious components.",
+    "alt_text": "Architectural flowchart showing how modular Android trojans bypass short sandbox observation windows via execution sleeps and post-installation DEX loading.",
+    "caption": "Short-window sandboxes miss modular payloads fetched dynamically over TLS after initial analysis completes.",
+    "mermaid_code": "flowchart LR\n    subgraph Sandbox [\"Initial Analysis Window (30-120s)\"]\n        A[Base APK Installed] --> B{Introspection & Sleep}\n        B -->|Evades Detection| C[Sandbox Passes App]\n    end\n\n    subgraph Production [\"Post-Installation Runtime\"]\n        C --> D[Fetch Raw DEX over TLS]\n        D --> E[Custom Class Loader]\n        E --> F[Execute Modular Payload]\n    end\n\n    style Sandbox fill:#f9f9f9,stroke:#333,stroke-dasharray: 5 5\n    style Production fill:#f2f2f2,stroke:#333,stroke-width:2px",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 8,
+      "aesthetic_quality": 6,
+      "brand_consistency": 5,
+      "artifacts": 7
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-11-29/cover.png"
+  },
+  {
+    "slot_id": "sec-01-unpacking-the-vendor-myth-of-real-time-b",
+    "is_cover": false,
+    "heading": "Unpacking the Vendor Myth of Real-Time Behavioral Anomaly Detection",
+    "core_technical_idea": "The architectural mismatch between rapid mobile execution, high legitimate behavioral variance, and the resulting SOC detuning loop that neutralizes detection capabilities.",
+    "visual_type": "diagram",
+    "must_show": [
+      "High behavioral variance (bus/erratic motion vs automation script)",
+      "SOC threshold detuning loop due to false positives",
+      "Architectural mismatch with OS-level latency (MDM/EMM vs kernel EDR)"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Flowchart showing the causal loop from benign user variance to SOC threshold detuning and architectural enforcement limits.",
+    "alt_text": "Diagram mapping the failure loop of mobile behavioral anomaly detection, linking legitimate user variance and false positives to SOC threshold detuning and OS-level latency.",
+    "caption": "How legitimate mobile user variance triggers false positives, forcing SOCs to detune heuristics and nullify detection efficacy.",
+    "mermaid_code": "flowchart TD\n    A[Legitimate User Variance\n(Erratic Motion, Bus Travel)] -->|Indistinguishable| B[UI Automation Scripts\n& Zero-Day Trojans]\n    B --> C[High False Positive Rate\nFloods SOC]\n    C --> D[SOC Forces Threshold Detuning\nto Prevent Workflow Breakage]\n    D --> E[Signal-to-Noise Ratio Drops to Zero]\n    \n    subgraph Architectural Bottleneck\n    F[Android EMM / MDM API Latency] -->|Cannot Immediately Freeze| G[Out-of-Process Dynamic DEX Payload]\n    end\n    \n    E -.->|Inability to Block Mid-Flight| F",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 5,
+      "technical_fidelity": 4,
+      "aesthetic_quality": 3,
+      "brand_consistency": 7,
+      "artifacts": 3
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-11-29/sec-01-unpacking-the-vendor-myth-of-real-time-b.png"
+  },
+  {
+    "slot_id": "sec-02-calculating-the-base-rate-fallacy-in-hig",
+    "is_cover": false,
+    "heading": "Calculating the Base-Rate Fallacy in High-Volume Mobile Telemetry",
+    "core_technical_idea": "Demonstrating how even a highly accurate 99% TPR and 0.1% FPR security test results in under 1% alert precision when the base rate of the threat is extremely low (10 out of 1,000,000 sessions).",
+    "visual_type": "chart",
+    "must_show": [
+      "X-axis representing varying False Positive Rates from 1.0% down to 0.0001%",
+      "Y-axis showing Alert Precision percentage crashing below 1%",
+      "Data points matching the Python script execution output for 1M events and 10 actual malware events"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Logarithmic scale line chart plotting FPR against resulting Alert Precision, featuring a highlighted annotation pointing out the 0.1% FPR resulting in 0.98% precision.",
+    "alt_text": "Line chart showing alert precision plunging below 1 percent as false positive rates scale down in a 1-million event mobile fleet.",
+    "caption": "Alert precision collapses below 1% under standard behavioral telemetry volumes due to the base-rate fallacy.",
+    "mermaid_code": "",
+    "chart_spec": {
+      "chart_type": "line",
+      "title": "Alert Precision vs. False Positive Rate (1M Events, 10 True Trojans)",
+      "x_label": "False Positive Rate (FPR)",
+      "y_label": "Alert Precision P(T | +) %",
+      "series": [
+        {
+          "name": "Precision at 99% TPR",
+          "x": [
+            0.01,
+            0.005,
+            0.001,
+            0.0001
+          ],
+          "y": [
+            0.098,
+            0.196,
+            0.98,
+            9.008
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "x": 0.001,
+          "y": 0.98,
+          "text": "0.1% FPR -> 0.98% Precision (99% False Alarms)"
+        }
+      ]
+    },
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 10,
+      "technical_fidelity": 10,
+      "aesthetic_quality": 10,
+      "brand_consistency": 10,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-11-29/sec-02-calculating-the-base-rate-fallacy-in-hig.png"
+  },
+  {
+    "slot_id": "sec-03-abusing-accessibility-service-apis-for-s",
+    "is_cover": false,
+    "heading": "Abusing Accessibility Service APIs for Stealthy UI Automation",
+    "core_technical_idea": "The bypass of traditional RASP hooks and evasion of dynamic analysis through legitimate OS-level AccessibilityService APIs and node tree traversal.",
+    "visual_type": "diagram",
+    "must_show": [
+      "TYPE_WINDOW_STATE_CHANGED and TYPE_VIEW_CLICKED events",
+      "AccessibilityNodeInfo Tree traversal",
+      "Target ID matching (com.bank:id/input_password)",
+      "Bypassing native API hooks"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-down sequence flow showing how high-level OS framework APIs bypass low-level RASP hooks.",
+    "alt_text": "Flowchart illustrating the exploitation pipeline of Android Accessibility Service APIs, from window state change events to node tree traversal and action injection.",
+    "caption": "How malicious accessibility services traverse the view hierarchy and execute input actions without triggering native API hook detectors.",
+    "mermaid_code": "flowchart TD\n    A[Target App Launched] --> B[Accessibility Event: TYPE_WINDOW_STATE_CHANGED]\n    B --> C[Traverse AccessibilityNodeInfo Tree]\n    C --> D[Find Target ID: com.bank:id/input_password]\n    D --> E[Extract Text via getText]\n    D --> F[Inject ACTION_SET_TEXT / ACTION_CLICK]\n    style A fill:#1e1e1e,stroke:#00ffcc,stroke-width:2px,color:#fff\n    style B fill:#1e1e1e,stroke:#00ffcc,stroke-width:2px,color:#fff\n    style C fill:#1e1e1e,stroke:#ff5555,stroke-width:2px,color:#fff\n    style D fill:#1e1e1e,stroke:#ff5555,stroke-width:2px,color:#fff\n    style E fill:#1e1e1e,stroke:#55ff55,stroke-width:2px,color:#fff\n    style F fill:#1e1e1e,stroke:#55ff55,stroke-width:2px,color:#fff",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 10,
+      "technical_fidelity": 9,
+      "aesthetic_quality": 8,
+      "brand_consistency": 8,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-11-29/sec-03-abusing-accessibility-service-apis-for-s.png"
+  },
+  {
+    "slot_id": "sec-04-defeating-heuristic-observation-windows-",
+    "is_cover": false,
+    "heading": "Defeating Heuristic Observation Windows with Timed Execution Sleep",
+    "core_technical_idea": "Decision flow of sandbox environmental introspection checks and timed execution delay used by malware to outlast heuristic observation windows.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Uptime validation check (<300s)",
+      "Sensor variance check (accelerometer delta < 0.005)",
+      "Build property & debugger analysis",
+      "Terminating payload path vs. Dormant window active loop (>30-180s sandbox limit)"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-to-bottom decision flowchart with branching termination states and a successful bypass loop leading to stage-2 payload execution.",
+    "alt_text": "Flowchart illustrating the SandboxEvasionEngine decision tree, starting from environmental introspection checks (uptime, sensor variance, build properties) leading either to immediate termination or a time-delayed payload trigger bypassing the 30-180 second sandbox window.",
+    "caption": "Malware environmental introspection gatekeeper checks preceding the timed execution loop that exhausts dynamic analysis windows.",
+    "mermaid_code": "flowchart TD\n    A[Start Evasion Checks] --> B{Uptime >= 300s?}\n    B -- No --> Terminate[Terminate Payload Path]\n    B -- Yes --> C{Accelerometer Delta >= 0.005?}\n    C -- No --> Terminate\n    C -- Yes --> D{Emulator Build or Debugger?}\n    D -- Yes --> Terminate\n    D -- No --> E[Environment Verified Genuine]\n    E --> F[Commence Timer Delay Strategy]\n    F --> G{Elapsed < Target Delay?}\n    G -- Yes --> H[Sleep 0.5s & Update Elapsed]\n    H --> G\n    G -- No --> I[Trigger Stage-2 Payload Fetch]",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 10,
+      "technical_fidelity": 10,
+      "aesthetic_quality": 9,
+      "brand_consistency": 9,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-11-29/sec-04-defeating-heuristic-observation-windows-.png"
+  },
+  {
+    "slot_id": "sec-05-executing-dynamic-dex-loading-via-obfusc",
+    "is_cover": false,
+    "heading": "Executing Dynamic DEX Loading via Obfuscated Command and Control Channels",
+    "core_technical_idea": "The precise architectural flow of bypassing static app vetting via a benign base APK that fetches, decrypts via JNI, and executes encrypted DEX payloads in-memory.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Benign Base APK passing AST/SAST scanners",
+      "TLS connection to C2 Server for obfuscated payload",
+      "In-memory decryption via JNI native heap space",
+      "InMemoryDexClassLoader loading bytecode without disk footprint",
+      "Reflective invocation of malicious entrypoint class"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-to-bottom pipeline showing the transition from static vetting evasion to dynamic in-memory execution.",
+    "alt_text": "Architectural diagram illustrating the dynamic DEX loading flow, from benign base APK launch to in-memory decryption via JNI and reflection.",
+    "caption": "Phased execution pipeline from static analysis evasion to zero-footprint in-memory class loading.",
+    "mermaid_code": "flowchart TD\n    A[App Launch: Benign Base APK] -->|Passes AST/SAST & Play Store Review| B[Fetch Obfuscated Payload via TLS from C2]\n    B --> C[In-Memory Decryption via JNI native heap libpayload.so]\n    C --> D[InMemoryDexClassLoader: ByteBuffer Execution]\n    D --> E[Reflectively Invoke Malicious Entrypoint Class]\n    style A fill:#f9f,stroke:#333,stroke-width:2px\n    style E fill:#ff9999,stroke:#333,stroke-width:2px",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 9,
+      "aesthetic_quality": 6,
+      "brand_consistency": 5,
+      "artifacts": 8
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-11-29/sec-05-executing-dynamic-dex-loading-via-obfusc.png"
+  },
+  {
+    "slot_id": "sec-06-contradicting-vendor-claims-through-dire",
+    "is_cover": false,
+    "heading": "Contradicting Vendor Claims Through Direct Production Telemetry Comparison",
+    "core_technical_idea": "Directly contrasting vendor marketing assertions with real-world operational efficacy and primary failure modes under targeted trojan deployment.",
+    "visual_type": "table_card",
+    "must_show": [
+      "Security Control Vector column",
+      "Vendor Marketing Assertion column",
+      "Real-World Operational Efficacy column",
+      "Primary Technical Failure Mode column",
+      "Real-time UI Anomaly Detection row",
+      "Static App Store Vetting row",
+      "Client-Side Behavioral ML row",
+      "API Hooking & Monitoring row",
+      "Network Traffic DPI row"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Structured matrix comparing security control claims against empirical production realities.",
+    "alt_text": "Feature mapping table contrasting vendor marketing assertions against real-world operational efficacy and failure modes.",
+    "caption": "Empirical telemetry reveals critical gaps between vendor marketing assertions and operational security realities.",
+    "mermaid_code": "",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": {
+      "headers": [
+        "Security Control Vector",
+        "Vendor Marketing Assertion",
+        "Real-World Operational Efficacy",
+        "Primary Technical Failure Mode"
+      ],
+      "rows": [
+        [
+          "Real-time UI Anomaly Detection",
+          "Flags abnormal touch patterns and layout navigation instantly.",
+          "Ineffective",
+          "High FP rates force engines to detune thresholds; Accessibility APIs bypass UI layer entirely."
+        ],
+        [
+          "Static App Store Vetting",
+          "Blocks malicious binaries prior to store listing.",
+          "Bypassed",
+          "Droppers carry zero malicious code natively; secondary DEX fetched dynamically post-install."
+        ],
+        [
+          "Client-Side Behavioral ML",
+          "Detects unknown zero-day malware patterns locally on-device.",
+          "Ineffective",
+          "On-device ML models are constrained by battery/CPU limits and easily misled by timing delays."
+        ],
+        [
+          "API Hooking & Monitoring",
+          "Intercepts unauthorized core OS API calls.",
+          "Bypassed",
+          "Malware uses standard Android APIs (AccessibilityService) without invoking flagged native hooks."
+        ],
+        [
+          "Network Traffic DPI",
+          "Identifies and terminates Command and Control communications.",
+          "Bypassed",
+          "C2 traffic uses standard TLS over HTTP/2, domain fronting, and encrypted raw payloads."
+        ]
+      ]
+    },
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 6,
+      "aesthetic_quality": 6,
+      "brand_consistency": 9,
+      "artifacts": 4
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-11-29/sec-06-contradicting-vendor-claims-through-dire.png"
+  },
+  {
+    "slot_id": "sec-07-common-pitfalls-in-mobile-threat-detecti",
+    "is_cover": false,
+    "heading": "Common Pitfalls in Mobile Threat Detection",
+    "core_technical_idea": "Exposing the fatal flaws of relying solely on perimeter-level or client-side defenses against advanced multi-stage mobile threats.",
+    "visual_type": "diagram",
+    "must_show": [
+      "OS-Level Sandbox Scanner bypass via dormant droppers and stage-2 payloads",
+      "Compromised Client-Side Integrity via high-privilege Accessibility nodes",
+      "UI Overlay Detector bypass using native form scraping instead of transparent overlays"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-down flow chart contrasting flawed defensive assumptions with sophisticated attacker mechanisms across three distinct architectural layers.",
+    "alt_text": "Architectural diagram mapping the three common pitfalls in mobile threat detection to their corresponding bypass vectors: dormant droppers, compromised client execution environments, and accessibility API form scraping.",
+    "caption": "How modern mobile malware systematically defeats perimeter vetting, client-side trust assumptions, and basic UI overlay protections.",
+    "mermaid_code": "flowchart TD\n    subgraph Pitfall1 [1. Sandbox Vetting Assumption]\n        A[App Store Vetting Pass] -->|Dormant Period| B(Dropper sits idle for weeks)\n        B -->|Remote Command| C[Pull Dynamic Stage-2 Payload]\n    end\n\n    subgraph Pitfall2 [2. Client-Side Integrity Assumption]\n        D[Local Security Agents / RASP] -->|Compromised Device| E{Attacker controls OS}\n        E -->|High-Privilege Access| F[Malicious Accessibility Nodes]\n        F --> G[Untrusted Local Execution Environment]\n    end\n\n    subgraph Pitfall3 [3. UI Overlay Detector Assumption]\n        H[onFilterTouchesWhenObscured Flag] -->|Modern Trojan Bypass| I[Monitor System Window Transitions]\n        I --> J[Accessibility APIs Scrape Native Forms directly]\n    end\n\n    style Pitfall1 fill:#1e1e2e,stroke:#f38ba8,stroke-width:2px,color:#cdd6f4\n    style Pitfall2 fill:#1e1e2e,stroke:#fab387,stroke-width:2px,color:#cdd6f4\n    style Pitfall3 fill:#1e1e2e,stroke:#f9e2af,stroke-width:2px,color:#cdd6f4",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 9,
+      "aesthetic_quality": 8,
+      "brand_consistency": 9,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-11-29/sec-07-common-pitfalls-in-mobile-threat-detecti.png"
+  },
+  {
+    "slot_id": "sec-08-try-it-yourself-auditing-dynamic-dex-and",
+    "is_cover": false,
+    "heading": "Try It Yourself: Auditing Dynamic DEX and Accessibility Vulnerabilities",
+    "core_technical_idea": "Auditing pipeline integrating static UI accessibility exposure tests, runtime dynamic memory loading interception via Frida hooks, and server-side out-of-band telemetry validation.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Accessibility Service Node Exposure check",
+      "Frida InMemoryDexClassLoader hook monitoring",
+      "Server-Side Out-of-Band Risk Engine validation"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "A three-tier horizontal data flow pipeline from client-side UI auditing to runtime instrumentation and finally backend risk evaluation.",
+    "alt_text": "Technical flowchart illustrating the three-step security auditing process for mobile applications covering accessibility nodes, dynamic memory loading, and server-side risk engines.",
+    "caption": "Modular audit pipeline combining client-side UI node checks, Frida runtime hooking, and backend telemetry validation.",
+    "mermaid_code": "flowchart TD\n    A[Mobile App Target] --> B1[1. Audit Accessibility Service]\n    A --> B2[2. Detect Dynamic Memory Loading]\n    A --> B3[3. Validate Server-Side Risk Engines]\n    \n    B1 --> C1[Check android:importantForAccessibility & FLAG_SECURE]\n    C1 --> D1[PoC AccessibilityService Script]\n    \n    B2 --> C2[Frida Local Environment]\n    C2 --> D2[Hook dalvik.system.InMemoryDexClassLoader]\n    \n    B3 --> C3[Modify / Suppress Device Telemetry]\n    C3 --> D3[Evaluate Backend Session Anomaly Detection]\n    \n    D1 --> E[Comprehensive AppSec Audit Report]\n    D2 --> E\n    D3 --> E",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 10,
+      "technical_fidelity": 10,
+      "aesthetic_quality": 9,
+      "brand_consistency": 9,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-11-29/sec-08-try-it-yourself-auditing-dynamic-dex-and.png"
+  },
+  {
+    "slot_id": "sec-09-hardening-mobile-security-engineering-be",
+    "is_cover": false,
+    "heading": "Hardening Mobile Security Engineering Beyond Vulnerable Behavioral Engines",
+    "core_technical_idea": "Zero-trust client security model shifting validation, behavioral profiling, and attestation from vulnerable local device code to protected server-side engines.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Untrusted Android Client Environment",
+      "App Instance with Anti-Tamper / Hardware Attestation Token",
+      "Protected Enterprise Backend",
+      "Server-Side Risk Engine",
+      "Hardware-Backed Remote Attestation",
+      "Out-of-Band Step-Up Authentication"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-down structural architecture showing the transition from an untrusted mobile client environment sending signed payloads to a heavily isolated, multi-layered enterprise backend risk architecture.",
+    "alt_text": "Architectural diagram of a Zero-Trust Mobile Security model contrasting an untrusted Android client environment with a protected enterprise backend performing remote attestation, server-side risk analysis, and out-of-band step-up authentication.",
+    "caption": "Transitioning trust boundaries from client-side evasion risks to server-validated hardware attestation and behavioral risk pipelines.",
+    "mermaid_code": "flowchart TD\n    subgraph Client [Untrusted Android Client Environment]\n        App[App Instance] -->|Embeds Anti-Tamper & Attestation Token| Payload[Signed Payload + Attestation Key]\n    end\n\n    subgraph Backend [Protected Enterprise Backend]\n        Payload --> RiskEngine[1. Server-Side Risk Engine]\n        Payload --> Attestation[2. Hardware-Backed Remote Attestation]\n        RiskEngine --> Auth[3. Out-of-Band Step-Up Authentication]\n        Attestation --> Auth\n    end\n\n    style Client fill:#1e1e2f,stroke:#ff5555,stroke-width:2px,color:#fff\n    style Backend fill:#1e1e2f,stroke:#50fa7b,stroke-width:2px,color:#fff",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 10,
+      "technical_fidelity": 9,
+      "aesthetic_quality": 8,
+      "brand_consistency": 8,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-11-29/sec-09-hardening-mobile-security-engineering-be.png"
+  }
+]
