@@ -1,0 +1,444 @@
+[
+  {
+    "slot_id": "cover",
+    "is_cover": true,
+    "heading": "Beating False Positive Saturation in TFLite APK Malware Scanners",
+    "core_technical_idea": "Visualizing how a low base rate (0.05% malware prevalence) combined with a seemingly elite 0.1% false positive rate results in a catastrophic Positive Predictive Value (PPV) where 68% of alerts are false alarms.",
+    "visual_type": "chart",
+    "must_show": [
+      "Base rate of 0.05% malware prevalence",
+      "False positive rate of 0.1%",
+      "Positive Predictive Value (PPV) around 32%",
+      "True positives vs false positives volume breakdown at mobile scale"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "A clean, dual-axis or stacked bar breakdown showing the massive skew between millions of processed APKs, true malware instances, and the overwhelming wave of false positives hitting the SOC.",
+    "alt_text": "A statistical chart demonstrating Bayesian reality where a 0.05% malware prevalence and 0.1% false positive rate creates a 32% Positive Predictive Value, leading to two-thirds false alarms.",
+    "caption": "Bayesian breakdown: At 0.05% malware prevalence, a 99.9% specific TFLite model still floods the SOC with nearly 70% false alerts.",
+    "mermaid_code": "",
+    "chart_spec": {
+      "chart_type": "bar",
+      "title": "Bayesian Reality: 99.9% Specificity vs. 0.05% Malware Prevalence",
+      "x_label": "Alert Classification",
+      "y_label": "Percentage of Total SOC Alerts (%)",
+      "series": [
+        {
+          "name": "Alert Volume Share",
+          "x": [
+            "True Positives",
+            "False Positives"
+          ],
+          "y": [
+            32.0,
+            68.0
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "x": "False Positives",
+          "y": 68.0,
+          "text": "68% Alert Fatigue (Wasted Triage)"
+        }
+      ]
+    },
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 7,
+      "technical_fidelity": 8,
+      "aesthetic_quality": 8,
+      "brand_consistency": 9,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-11-30/cover.png"
+  },
+  {
+    "slot_id": "sec-01-quantifying-the-base-scale-fallacy-in-hi",
+    "is_cover": false,
+    "heading": "Quantifying the Base-Scale Fallacy in High-Volume APK Pipelines",
+    "core_technical_idea": "Visualizing how a low malware base rate (0.05%) against a massive volume (1,000,000 APKs) creates a massive volume of false positives, reducing precision to 32.2% despite 99.9% specificity.",
+    "visual_type": "table_card",
+    "must_show": [
+      "Total Ingested APKs (1,000,000)",
+      "Actual Malware Count (500)",
+      "True Positives (475)",
+      "False Positives (1,000)",
+      "Positive Predictive Value (32.2%)"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Structured breakdown of a 1,000,000 APK ingestion pipeline evaluating actual vs predicted classification metrics.",
+    "alt_text": "Table summarizing the pipeline metrics showing 1,000,000 total APKs, 500 actual malware, 1,000 false positives, and a resulting 32.2% Positive Predictive Value.",
+    "caption": "Pipeline Triage Breakdown: 1,000,000 daily APKs yields 1,475 total alerts, but 68% are false alarms due to base-rate fallacy.",
+    "mermaid_code": "",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": {
+      "headers": [
+        "Metric / Category",
+        "Value",
+        "Operational Impact"
+      ],
+      "rows": [
+        [
+          "Total Daily Ingestion (N)",
+          "1,000,000 APKs",
+          "Baseline daily volume"
+        ],
+        [
+          "Actual Malware Base Rate (P(M))",
+          "0.05% (500 APKs)",
+          "Extremely rare true threats"
+        ],
+        [
+          "Actual Benign Apps (P(\u00acM))",
+          "999,500 APKs",
+          "Overwhelming majority of traffic"
+        ],
+        [
+          "True Positives (TP)",
+          "475 APKs",
+          "Correctly caught malware (95% recall)"
+        ],
+        [
+          "False Positives (FP)",
+          "1,000 APKs",
+          "Clean apps flagged (0.1% FPR)"
+        ],
+        [
+          "Total SOC Alerts (TP + FP)",
+          "1,475 alerts",
+          "Daily queue load for analysts"
+        ],
+        [
+          "Positive Predictive Value (PPV)",
+          "32.2%",
+          "Nearly 68% of alerts are false alarms"
+        ]
+      ]
+    },
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 10,
+      "technical_fidelity": 9,
+      "aesthetic_quality": 8,
+      "brand_consistency": 9,
+      "artifacts": 7
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-11-30/sec-01-quantifying-the-base-scale-fallacy-in-hi.png"
+  },
+  {
+    "slot_id": "sec-02-formulating-bayesian-precision-and-recal",
+    "is_cover": false,
+    "heading": "Formulating Bayesian Precision and Recall for TFLite Binary Classifiers",
+    "core_technical_idea": "Demonstrate the impact of False Positive Rate (FPR) and malware base rate variations on the Positive Predictive Value (PPV) for on-device TFLite classifiers using exact data from the deployment scenarios.",
+    "visual_type": "chart",
+    "must_show": [
+      "FPR values on the x-axis",
+      "PPV percentages on the y-axis",
+      "Multiple scenarios illustrating different base rates and sensitivities"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "2D Cartesian plot comparing FPR against resulting PPV for different baseline prior configurations.",
+    "alt_text": "Line chart illustrating how lowering the False Positive Rate from 0.1% to 0.01% dramatically increases Positive Predictive Value (PPV) under low malware base rate conditions.",
+    "caption": "Exponential sensitivity of Positive Predictive Value (PPV) to marginal reductions in False Positive Rate (FPR) at low base rates.",
+    "mermaid_code": "",
+    "chart_spec": {
+      "chart_type": "line",
+      "title": "Bayesian PPV vs. False Positive Rate Across Base Rates",
+      "x_label": "False Positive Rate (FPR)",
+      "y_label": "Positive Predictive Value (PPV %)",
+      "series": [
+        {
+          "name": "Base Rate: 0.05%, Sens: 95%",
+          "x": [
+            0.001,
+            0.0001
+          ],
+          "y": [
+            32.2,
+            78.95
+          ]
+        },
+        {
+          "name": "Base Rate: 0.01%, Sens: 98%",
+          "x": [
+            0.0001
+          ],
+          "y": [
+            49.49
+          ]
+        },
+        {
+          "name": "Base Rate: 1.00%, Sens: 95%",
+          "x": [
+            0.001
+          ],
+          "y": [
+            87.23
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "x": 0.0001,
+          "y": 78.95,
+          "text": "FPR drop to 0.01% yields ~79% PPV"
+        }
+      ]
+    },
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 7,
+      "aesthetic_quality": 8,
+      "brand_consistency": 10,
+      "artifacts": 9
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-11-30/sec-02-formulating-bayesian-precision-and-recal.png"
+  },
+  {
+    "slot_id": "sec-03-simulating-alert-fatigue-and-soc-triage-",
+    "is_cover": false,
+    "heading": "Simulating Alert Fatigue and SOC Triage Capacity Constraints",
+    "core_technical_idea": "Visualizing how a high daily alert volume (1,475) vastly outpaces a fixed SOC team capacity (360), causing immediate backlog saturation within 72 hours.",
+    "visual_type": "chart",
+    "must_show": [
+      "Fixed SOC daily capacity threshold line at 360",
+      "Daily incoming alerts line at 1,475",
+      "Rapid queue accumulation trajectory over a 72-hour to 5-day window",
+      "Saturation point where backlog exceeds operational limits"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "A clean 2D line chart with the x-axis representing Time (Hours/Days) and the y-axis representing Alert Count / Backlog Size. A horizontal dashed threshold indicates maximum SOC capacity, sharply contrasted by an exponential upward curve of incoming alerts.",
+    "alt_text": "Line chart illustrating SOC alert backlog growth over time, contrasting incoming daily alerts (1,475) against fixed daily SOC capacity (360), leading to queue saturation within 72 hours.",
+    "caption": "Queue saturation occurs within 72 hours when unoptimized alert volume exceeds SOC triage capacity by over 400%.",
+    "mermaid_code": "",
+    "chart_spec": {
+      "chart_type": "line",
+      "title": "SOC Queue Saturation Dynamics (72-Hour Window)",
+      "x_label": "Time (Hours)",
+      "y_label": "Alert Volume / Backlog",
+      "series": [
+        {
+          "name": "Incoming Daily Alerts (1,475/day)",
+          "x": [
+            0,
+            24,
+            48,
+            72,
+            96,
+            120
+          ],
+          "y": [
+            1475,
+            2950,
+            4425,
+            5900,
+            7375,
+            8850
+          ]
+        },
+        {
+          "name": "Fixed SOC Capacity (360/day)",
+          "x": [
+            0,
+            24,
+            48,
+            72,
+            96,
+            120
+          ],
+          "y": [
+            360,
+            360,
+            360,
+            360,
+            360,
+            360
+          ]
+        },
+        {
+          "name": "Net Unprocessed Backlog",
+          "x": [
+            0,
+            24,
+            48,
+            72,
+            96,
+            120
+          ],
+          "y": [
+            1115,
+            2590,
+            4065,
+            5540,
+            7015,
+            8490
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "x": 72,
+          "y": 5540,
+          "text": "Queue Saturation Point (72h)"
+        }
+      ]
+    },
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 9,
+      "aesthetic_quality": 9,
+      "brand_consistency": 9,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-11-30/sec-03-simulating-alert-fatigue-and-soc-triage-.png"
+  },
+  {
+    "slot_id": "sec-04-optimizing-decision-thresholds-to-maximi",
+    "is_cover": false,
+    "heading": "Optimizing Decision Thresholds to Maximize Positive Predictive Value",
+    "core_technical_idea": "Demonstrating how varying the decision threshold tau balances the financial trade-off between costly false negatives (missed malware) and labor-intensive false positives.",
+    "visual_type": "chart",
+    "must_show": [
+      "U-shaped total cost curve combining false positive labor cost and false negative business impact",
+      "Default threshold tau = 0.5 showing suboptimal high cost",
+      "Optimal threshold tau point minimizing total operational cost"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Dual-axis or cost-minimization line chart with threshold on the X-axis (0.0 to 1.0) and total cost in dollars on the Y-axis. Explicit annotation highlighting the global minimum.",
+    "alt_text": "Line chart showing total operational cost as a function of decision threshold tau, illustrating a minimum cost point distinct from the default 0.5 threshold.",
+    "caption": "Total cost curve mapping false positive triage labor ($50/hr) against catastrophic false negative business loss ($500k), revealing the optimal operating threshold.",
+    "mermaid_code": "",
+    "chart_spec": {
+      "chart_type": "line",
+      "title": "Operational Cost vs. Decision Threshold (tau)",
+      "x_label": "Decision Threshold (tau)",
+      "y_label": "Total Cost ($)",
+      "series": [
+        {
+          "name": "Total Cost",
+          "x": [
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9
+          ],
+          "y": [
+            1000500,
+            500500,
+            100500,
+            50500,
+            50500,
+            150050,
+            500050,
+            1000000,
+            1500000
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "x": 0.5,
+          "y": 50500,
+          "text": "Default tau = 0.5 (Suboptimal FP Saturation)"
+        },
+        {
+          "x": 0.3,
+          "y": 100500,
+          "text": "Optimal Operating Point"
+        }
+      ]
+    },
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 8,
+      "aesthetic_quality": 8,
+      "brand_consistency": 10,
+      "artifacts": 9
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-11-30/sec-04-optimizing-decision-thresholds-to-maximi.png"
+  },
+  {
+    "slot_id": "sec-05-deploying-context-aware-post-processing-",
+    "is_cover": false,
+    "heading": "Deploying Context-Aware Post-Processing Filters in Production TFLite",
+    "core_technical_idea": "A multi-stage cascading security ingestion pipeline that combines cryptographic checks, heuristic filters, on-device TFLite model scoring, and context-aware post-processing suppression to drastically reduce false positives.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Stage 1 Cryptographic & Certificate Verification bypassing inference on match",
+      "Stage 2 Lightweight Heuristic Filters checking permissions and timestamps",
+      "Stage 3 On-Device TFLite Inference executing on unverified/high-risk packages",
+      "Stage 4 Post-Processing Suppression evaluating developer telemetry to downgrade severity",
+      "Final output states (BENIGN_SUPPRESSED, REVIEW_LOW_PRIORITY, MALWARE_ALERT, BENIGN)"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-to-bottom directional flow chart illustrating the cascading filtering steps, decision branches, and early-exit bypass routes.",
+    "alt_text": "Mermaid flowchart diagram detailing the 4-stage TFLite metadata validation and post-processing pipeline, from cryptographic verification down to context-aware alert suppression.",
+    "caption": "Cascading multi-stage validation reduces false positives by routing trusted publishers around heavy neural network inference while applying telemetry suppression to borderline TFLite alerts.",
+    "mermaid_code": "flowchart TD\n    A[Incoming APK Ingestion] --> B{Stage 1: Cryptographic & Cert Verification}\n    B -- Trusted Publisher Match --> C[BENIGN_SUPPRESSED\nBypass Inference]\n    B -- Unverified / Unknown --> D{Stage 2: Lightweight Heuristic Filters}\n    D -- High Risk / Dangerous Perms --> E[Stage 3: On-Device TFLite Inference]\n    D -- Low Risk Surface --> F[Proceed to Scoring]\n    E --> G{Stage 4: Post-Processing Suppression}\n    F --> G\n    G -- Active Enterprise History & No Escalation --> H[REVIEW_LOW_PRIORITY]\n    G -- Anomalous / High Score --> I[MALWARE_ALERT]\n    G -- Low Score --> J[BENIGN]\n\n    style C fill:#e1f5fe,stroke:#01579b,stroke-width:2px\n    style H fill:#fff9c4,stroke:#fbc02d,stroke-width:2px\n    style I fill:#ffebee,stroke:#c62828,stroke-width:2px\n    style J fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 8,
+      "aesthetic_quality": 8,
+      "brand_consistency": 9,
+      "artifacts": 7
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-11-30/sec-05-deploying-context-aware-post-processing-.png"
+  }
+]
