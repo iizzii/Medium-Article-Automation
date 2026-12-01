@@ -1,0 +1,358 @@
+[
+  {
+    "slot_id": "cover",
+    "is_cover": true,
+    "heading": "Probabilistic Control-Flow Integrity for Mobile APIs",
+    "core_technical_idea": "Shifting from fragile local boolean hook detectors to continuous API State Cryptography where native control-flow transitions are embedded directly into backend decryption keys.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Native Control-Flow Transitions",
+      "Ephemeral State Variables",
+      "HMAC / Symmetric Key Derivation",
+      "Backend Network Payload Decryption"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Left-to-right data flow showing the transformation of execution paths into cryptographic material sent to the backend, bypassing local boolean checks.",
+    "alt_text": "Architectural diagram showing native control flow paths feeding into ephemeral state variables, deriving cryptographic keys for network payloads, and verified on the backend.",
+    "caption": "Continuous API State Cryptography binds execution path integrity directly to backend decryption keys, neutralizing local Frida patches.",
+    "mermaid_code": "flowchart LR\n    subgraph Client [Compromised User-Space]\n        A[Native Code Execution] -->|Control-Flow Transitions| B(Ephemeral State Variables)\n        B --> C{Derive Key / HMAC}\n        C -->|Encrypted Payload| D[Network Transmission]\n    end\n    subgraph Server [Backend Verification]\n        D --> E[Validate Entropy & Latency]\n        E --> F[Decrypt Payload Successfully]\n    end\n    style Client fill:#1e1e1e,stroke:#f87171,stroke-width:2px,color:#fff\n    style Server fill:#1e1e1e,stroke:#4ade80,stroke-width:2px,color:#fff",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 9,
+      "aesthetic_quality": 8,
+      "brand_consistency": 8,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-01/cover.png"
+  },
+  {
+    "slot_id": "sec-01-the-economics-of-failure-in-deterministi",
+    "is_cover": false,
+    "heading": "The Economics of Failure in Deterministic Hook Detection",
+    "core_technical_idea": "Asymmetric maintenance economics where the defender invests high engineering hours into brittle string-matching and native integrity loops, while the attacker bypasses them instantly with script-based modifications.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Defender workflow: Catalog Signatures, Deploy Binary, Wait 48h, Patch Bypasses",
+      "Attacker workflow: Dlsym Hooking, Wildcard Maps, Emulate Inline",
+      "Feedback loop feeding bypasses back into defender maintenance debt",
+      "Time and cost asymmetry ratio (20 engineer hours vs 1 attacker hour)"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Two parallel horizontal tracks showing the defender's heavy, multi-step maintenance cycle versus the attacker's streamlined, rapid bypass loop, converging on a cost-ratio summary node.",
+    "alt_text": "A sequence diagram comparing the slow, recursive maintenance cycle of a security defender cataloging strings against the rapid, automated bypass methods of an attacker.",
+    "caption": "The asymmetric maintenance loop: defenders spend weeks updating static signatures while attackers neutralize them instantly with automated scripts.",
+    "mermaid_code": "flowchart TD\n    subgraph Defender [Defender: 20 Engineering Hours / Release]\n        D1[Catalog Signatures] --> D2[Deploy Binary]\n        D2 --> D3[Wait 48h]\n        D3 --> D4[Patch Bypasses]\n        D4 -.->|Recursive Debt| D1\n    end\n\n    subgraph Attacker [Attacker: ~1 Hour / Release]\n        A1[Dlsym Hooking] --> A2[Wildcard Maps]\n        A2 --> A3[Emulate Inline]\n    end\n\n    A3 ==>|Instantly Invalidates| D1\n    \n    style Defender fill:#2a1a1a,stroke:#ff4444,stroke-width:2px,color:#fff\n    style Attacker fill:#1a2a1a,stroke:#44ff44,stroke-width:2px,color:#fff",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 9,
+      "aesthetic_quality": 8,
+      "brand_consistency": 8,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-01/sec-01-the-economics-of-failure-in-deterministi.png"
+  },
+  {
+    "slot_id": "sec-02-architecting-control-flow-integrity-with",
+    "is_cover": false,
+    "heading": "Architecting Control-Flow Integrity Without Kernel Overreach",
+    "core_technical_idea": "Probabilistic Control-Flow Integrity (P-CFI) architecture using thread-local state hashing and dynamic basic-block traversal instead of static jump tables or kernel modules.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Randomized Basic-Block Execution Traversal across non-contiguous blocks",
+      "Thread-Local Storage (TLS) rolling state register update via HMAC",
+      "P-CFI Ephemeral Session Nonce feeding into backend API signature",
+      "Graceful degradation where state corruption yields invalid ciphertext rather than SIGSEGV/SIGILL"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-to-bottom architectural flow tracking the journey from session handshake and ephemeral seed generation through TLS state updates to backend API signature verification.",
+    "alt_text": "Architectural diagram of Probabilistic Control-Flow Integrity (P-CFI) showing randomized basic blocks, thread-local storage state hashing, and backend signature validation.",
+    "caption": "P-CFI replaces brittle static jump tables with a resilient user-space state machine that silently invalidates backend API signatures upon execution flow tampering.",
+    "mermaid_code": "flowchart TD\n    A[Backend Session Handshake] -->|Ephemeral Seed| B[Randomized Basic-Block Traversal]\n    subgraph TLS [Thread-Local Storage State Machine]\n        B --> C[BB_ENTRY: State = HMAC State, Block_ID ^ Ephemeral]\n        C --> D[BB_LOGIC: Core Operation]\n        D --> E[BB_EXIT: Accumulator & Timing Micro-State Update]\n    end\n    E --> F{Execution Valid?}\n    F -->|Normal| G[Valid API Transaction Signature]\n    F -->|Tampered / Frida Hook| H[Corrupted State Variable]\n    H --> I[Invalid Backend Ciphertext / Silent Failure]\n    style TLS fill:#f9f9f9,stroke:#333,stroke-width:2px",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 9,
+      "aesthetic_quality": 8,
+      "brand_consistency": 9,
+      "artifacts": 8
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-01/sec-02-architecting-control-flow-integrity-with.png"
+  },
+  {
+    "slot_id": "sec-03-binding-api-state-cryptography-to-execut",
+    "is_cover": false,
+    "heading": "Binding API State Cryptography to Execution Paths",
+    "core_technical_idea": "Continuous execution state rolling through basic blocks forms a cryptographic signing key for API payloads, rendering hook detection invisible to the client.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Session Seed initialization",
+      "Sequential Basic Blocks (BB 101, 102, 103)",
+      "State Accumulator SHA-256 rolling updates",
+      "Derived Signing Key (HMAC)",
+      "Backend API Gateway validation"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Left-to-right sequential pipeline showing transformation from native basic block execution states into an API cryptographic payload envelope, ending at a binary gateway decision point.",
+    "alt_text": "Architectural diagram showing how native basic blocks continuously update a state accumulator via SHA-256, deriving an HMAC key for outgoing API requests.",
+    "caption": "Execution states derived from valid control-flow paths directly generate the dynamic cryptographic keys required for API payload acceptance.",
+    "mermaid_code": "flowchart TD\n    A[Session Seed] --> B[State Accumulator Init]\n    subgraph Native Layer\n        B --> C[BB 101: Parameter Parsing]\n        C -->|Instruction Signature + State| D[BB 102: Memory Setup]\n        D -->|Instruction Signature + State| E[BB 103: Core Logic]\n    end\n    E --> F[Derived Signing Key: HMAC]\n    F --> G[JSON Payload & Signature Envelope]\n    G --> H{API Gateway}\n    H -->|Valid Key| I[HTTP 200 OK]\n    H -->|Diverged State / Invalid Key| J[HTTP 400 / 401 Decryption Error]",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 10,
+      "technical_fidelity": 9,
+      "aesthetic_quality": 8,
+      "brand_consistency": 8,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-01/sec-03-binding-api-state-cryptography-to-execut.png"
+  },
+  {
+    "slot_id": "sec-04-quantifying-the-overhead-of-probabilisti",
+    "is_cover": false,
+    "heading": "Quantifying the Overhead of Probabilistic Validation",
+    "core_technical_idea": "Comparing deterministic (100%) vs probabilistic branch validation latency overhead across device tiers to demonstrate how sampling keeps performance under the 50ms budget.",
+    "visual_type": "chart",
+    "must_show": [
+      "Latency overhead in ms for deterministic vs probabilistic validation",
+      "Low-End Mobile, Mid-Tier Mobile, and High-End Mobile device tiers",
+      "The 50ms performance threshold line"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Grouped bar chart comparing deterministic and probabilistic latency across the three device tiers, with a distinct horizontal threshold line at 50ms.",
+    "alt_text": "Bar chart comparing latency overhead in milliseconds between deterministic 100 percent branch checking and probabilistic branch sampling across low-end, mid-tier, and high-end mobile devices.",
+    "caption": "Probabilistic validation brings latency well below the critical 50ms ceiling, even on resource-constrained ARM Cortex-A53 architectures.",
+    "mermaid_code": "",
+    "chart_spec": {
+      "chart_type": "bar",
+      "title": "Latency Overhead: Deterministic vs. Probabilistic Validation",
+      "x_label": "Device Tier & Validation Mode",
+      "y_label": "Latency Overhead (ms)",
+      "series": [
+        {
+          "name": "Latency (ms)",
+          "x": [
+            "Low-End (100%)",
+            "Low-End (15%)",
+            "Mid-Tier (100%)",
+            "Mid-Tier (20%)",
+            "High-End (100%)",
+            "High-End (25%)"
+          ],
+          "y": [
+            148.2,
+            18.4,
+            42.1,
+            6.2,
+            12.3,
+            1.8
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "x": 0,
+          "y": 50,
+          "text": "50ms Budget Threshold"
+        }
+      ]
+    },
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 8,
+      "aesthetic_quality": 8,
+      "brand_consistency": 9,
+      "artifacts": 9
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-01/sec-04-quantifying-the-overhead-of-probabilisti.png"
+  },
+  {
+    "slot_id": "sec-05-defeating-advanced-native-bypassing-thro",
+    "is_cover": false,
+    "heading": "Defeating Advanced Native Bypassing Through Entropy Decay",
+    "core_technical_idea": "Sliding-window z-score anomaly detection distinguishing native thread jitter from Frida Stalker rewriting overhead",
+    "visual_type": "diagram",
+    "must_show": [
+      "Baseline runtime distribution",
+      "Thread jitter vs Instrumentation overhead",
+      "Sliding-window z-score threshold boundary (Z > 3.0)"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Left-to-right flow mapping the transition from raw timing telemetry through statistical normalization to anomaly decision logic.",
+    "alt_text": "Architectural diagram showing execution traces flowing into a sliding-window z-score calculation pipeline to filter out thread jitter and flag Frida Stalker instrumentation.",
+    "caption": "Telemetry pipeline evaluating execution timing distributions via a sliding-window z-score to eliminate false positives from thermal throttling and thread jitter.",
+    "mermaid_code": "flowchart TD\n    A[Client API Execution] -->|Timing Metrics (us)| B(Sliding-Window Buffer)\n    B --> C{Calculate Z-Score}\n    C -->|Z <= 3.0| D[Legitimate Run / Thread Jitter]\n    C -->|Z > 3.0| E[Flagged: Instrumentation Detected]\n    style A fill:#f9f,stroke:#333,stroke-width:2px\n    style E fill:#ff9999,stroke:#333,stroke-width:2px\n    style D fill:#99ff99,stroke:#333,stroke-width:2px",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 5,
+      "technical_fidelity": 4,
+      "aesthetic_quality": 3,
+      "brand_consistency": 8,
+      "artifacts": 4
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-01/sec-05-defeating-advanced-native-bypassing-thro.png"
+  },
+  {
+    "slot_id": "sec-06-common-pitfalls",
+    "is_cover": false,
+    "heading": "Common Pitfalls",
+    "core_technical_idea": "Comparison of monolithic global state desynchronization versus isolated thread-local storage for probabilistic integrity accumulators.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Shared Thread Pool",
+      "Monolithic Global Variable",
+      "Thread-Local Storage (__thread)",
+      "State Desynchronization (False Positives)",
+      "Independent Cryptographic State"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Side-by-side comparative layout contrasting the unsafe monolithic global state flow on the left with the robust thread-local isolation flow on the right.",
+    "alt_text": "Architectural diagram showing concurrent mobile app threads mutating a shared monolithic global variable versus isolated thread-local storage instances.",
+    "caption": "Isolating integrity accumulators via thread-local storage prevents race conditions and subsequent false-positive signature rejections.",
+    "mermaid_code": "graph TD\n    subgraph Unsafe: Monolithic Ephemeral State\n        T1[Thread 1] -->|Concurrent Mutate| G[Global Accumulator Variable]\n        T2[Thread 2] -->|Concurrent Mutate| G\n        G -->|Desynchronization| F[False-Positive Rejection]\n    end\n\n    subgraph Safe: Thread-Local Storage\n        T3[Thread 1] -->|Mutate| TLS1[Thread-Local Accumulator 1]\n        T4[Thread 2] -->|Mutate| TLS2[Thread-Local Accumulator 2]\n        TLS1 -->|Isolated State| V1[Valid Signature]\n        TLS2 -->|Isolated State| V2[Valid Signature]\n    end",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 9,
+      "aesthetic_quality": 9,
+      "brand_consistency": 8,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-01/sec-06-common-pitfalls.png"
+  },
+  {
+    "slot_id": "sec-07-try-it-yourself",
+    "is_cover": false,
+    "heading": "Try It Yourself",
+    "core_technical_idea": "Demonstrating how Frida Stalker instrumentation and prologue-overwriting hooks alter execution timing and corrupt callee-saved register states (x19).",
+    "visual_type": "diagram",
+    "must_show": [
+      "Native C binary compilation step with -O2",
+      "Clean cycle execution measurement via clock_gettime",
+      "Frida Stalker attachment causing 4x-8x execution delay",
+      "State mutation using register x19 and its corruption via standard inline hooks"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-to-bottom flowchart breaking down the four sequential experimental steps from compilation and baseline profiling to Stalker overhead measurement and register corruption analysis.",
+    "alt_text": "A technical workflow diagram detailing the four steps to observe runtime impact of instrumentation engines, from native compilation to Frida Stalker benchmarking and register state mutation.",
+    "caption": "Experimental pipeline mapping the degradation of cycle timing and register integrity under Frida Stalker basic-block rewriting.",
+    "mermaid_code": "flowchart TD\n    Step1[\"1. Compile Native Binary\n- C Binary with 3 functions\n- SHA-256 hash calculation\n- Android NDK, -O2, ARM64\"]\n    Step2[\"2. Measure Clean Cycle\n- clock_gettime(CLOCK_MONOTONIC)\n- Profile median execution time across 10,000 runs\"]\n    Step3[\"3. Attach Frida Stalker\n- Stalker.follow(threadId)\n- Observe 4x\u20138x execution delay\n- Basic-block rewriting overhead\"]\n    Step4[\"4. Implement State Mutation\n- Pass state via register x19\n- XOR with return address (lr)\n- Inline hooks destroy register state\"]\n    \n    Step1 --> Step2 --> Step3 --> Step4",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 9,
+      "aesthetic_quality": 8,
+      "brand_consistency": 9,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-01/sec-07-try-it-yourself.png"
+  },
+  {
+    "slot_id": "sec-08-strategic-trajectory",
+    "is_cover": false,
+    "heading": "Strategic Trajectory",
+    "core_technical_idea": "Shifting from fragile signature scanners to continuous state cryptography to increase reverse engineering economics.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Signature-based detection path (ptrace, named pipes, Frida symbols) leading to fragile bypasses",
+      "Continuous state cryptography path binding execution to payload decryption",
+      "Economic levers forcing complex basic block and dynamic state re-engineering"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Comparative two-column divergence flow showing the obsolete fragile scanner workflow versus the robust continuous cryptographic state architecture.",
+    "alt_text": "Architectural flowchart comparing fragile signature-based hook detection against continuous state cryptography and payload binding.",
+    "caption": "Transitioning from fragile signature scans to continuous state cryptography alters the economic cost model for reverse engineers.",
+    "mermaid_code": "flowchart TD\n    A[Execution Environment] --> B{Detection Strategy}\n    \n    subgraph Obsolete [Signature-Based Approach]\n        B -->|Legacy| C[Scanners: ptrace, Pipes, Frida]\n        C --> D[Fragile Bypasses Within Hours]\n        D --> E[Wasted Engineering Cycles]\n    end\n    \n    subgraph Strategic [Continuous Cryptographic Approach]\n        B -->|Modern| F[Continuous State Cryptography]\n        F --> G[Native Logic Bound to Payload]\n        G --> H[Forced Basic Block Re-architecture]\n        H --> I[Unsustainably Expensive Tampering]\n    end\n\n    style Obsolete fill:#2a1a1a,stroke:#ff5555,stroke-width:1px,color:#ff8888\n    style Strategic fill:#1a2a1a,stroke:#55ff55,stroke-width:1px,color:#88ff88",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 8,
+      "aesthetic_quality": 7,
+      "brand_consistency": 7,
+      "artifacts": 8
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-01/sec-08-strategic-trajectory.png"
+  }
+]
