@@ -1,0 +1,296 @@
+[
+  {
+    "slot_id": "cover",
+    "is_cover": true,
+    "heading": "Exploiting Android WebView JavaScriptInterfaces via Asset Loaders",
+    "core_technical_idea": "Path traversal exploitation through uncanonicalized shouldInterceptRequest handlers leading to arbitrary file access.",
+    "visual_type": "diagram",
+    "must_show": [
+      "JavaScript DOM / XSS trigger",
+      "shouldInterceptRequest handler",
+      "Percent-encoded dot-segments (%2e%2e%2f)",
+      "Asset directory escape",
+      "Target file exfiltration (app.db)"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Left-to-right data flow showing the injection vector passing through the custom asset loader to reach restricted filesystem paths.",
+    "alt_text": "Architectural diagram showing how an uncanonicalized shouldInterceptRequest handler allows path traversal via percent-encoded URIs from a WebView context.",
+    "caption": "Traversal breakdown: how weak asset loader canonicalization maps malicious URI parameters directly to sensitive internal app databases.",
+    "mermaid_code": "graph TD\n    A[Untrusted Web Context / XSS] -->|addJavascriptInterface| B[WebView Native Bridge]\n    B -->|Requests file:///android_asset/../../../../data/data/com.target/databases/app.db| C{Custom shouldInterceptRequest}\n    C -->|Weak String Parsing / No Normalization| D[Bypasses Asset Directory Bounds]\n    D --> E[Arbitrary File Exfiltration]\n    style A fill:#f9f,stroke:#333,stroke-width:2px\n    style C fill:#ff9999,stroke:#333,stroke-width:2px\n    style E fill:#ff9999,stroke:#333,stroke-width:2px",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 8,
+      "aesthetic_quality": 6,
+      "brand_consistency": 5,
+      "artifacts": 8
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-03/cover.png"
+  },
+  {
+    "slot_id": "sec-01-deconstructing-the-hybrid-bridge-archite",
+    "is_cover": false,
+    "heading": "Deconstructing the Hybrid Bridge Architecture and WebView Trust Boundaries",
+    "core_technical_idea": "The security vulnerability chain from untrusted remote web origin execution via XSS, through native Java bridge invocation, to insecure shouldInterceptRequest filesystem resolution and arbitrary file exfiltration.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Remote Web Origin / DOM",
+      "JavaScriptInterface / window.AndroidBridge",
+      "Custom shouldInterceptRequest Handler",
+      "Android App Sandbox (/data/data/com.target/)",
+      "Arbitrary File Exfiltration"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Vertical step-by-step trust boundary descent showing how an XSS execution in the DOM leverages the Java bridge and naive URI canonicalization in shouldInterceptRequest to breach the app sandbox.",
+    "alt_text": "Mermaid diagram illustrating the attack path from remote web origin XSS through JavaScriptInterface and flawed shouldInterceptRequest URI resolution to Android app sandbox file exfiltration.",
+    "caption": "Attack chain demonstrating how an XSS vulnerability inside the WebView exploits the hybrid bridge and naive URI parsing to exfiltrate private app data.",
+    "mermaid_code": "flowchart TD\n    A[Remote Web Origin / DOM] -->|Executes JS with XSS / Untrusted Input| B[JavaScriptInterface / window.AndroidBridge]\n    B -->|Invokes Native Method| C[Custom shouldInterceptRequest Handler]\n    C -->|Resolves URI to Filesystem via Naive String Manipulation| D[Android App Sandbox /data/data/com.target/]\n    D --> E[Arbitrary File Exfiltration]",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 10,
+      "technical_fidelity": 10,
+      "aesthetic_quality": 9,
+      "brand_consistency": 10,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-03/sec-01-deconstructing-the-hybrid-bridge-archite.png"
+  },
+  {
+    "slot_id": "sec-02-mathematical-bounds-of-uri-path-resoluti",
+    "is_cover": false,
+    "heading": "Mathematical Bounds of URI Path Resolution Flaws in Custom Asset Loaders",
+    "core_technical_idea": "Comparison of naive string prefix checks versus actual filesystem resolution showing how path traversal and encoding bypass security assumptions.",
+    "visual_type": "table_card",
+    "must_show": [
+      "Attack Vectors",
+      "Raw Input URI",
+      "Naive String Check Result",
+      "Actual Resolved Target Path",
+      "Exploit Status"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Structured data presentation highlighting the mismatch between syntactic string checking and semantic path resolution.",
+    "alt_text": "Table detailing URI path resolution bypasses, contrasting naive string check results against actual resolved target paths.",
+    "caption": "Security evaluation table demonstrating how string-based prefix checks fail against dot-dot slashes and percent-encoded traversal sequences.",
+    "mermaid_code": "",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": {
+      "headers": [
+        "Attack Vector",
+        "Raw Input URI",
+        "Naive String Check",
+        "Actual Resolved Target Path",
+        "Exploit Status"
+      ],
+      "rows": [
+        [
+          "Standard Traversal",
+          "app://local/assets/index.html",
+          "True",
+          "/data/.../assets/index.html",
+          "Safe"
+        ],
+        [
+          "Dot-Dot Slash",
+          "app://local/assets/../databases/key.db",
+          "True",
+          "/data/.../databases/key.db",
+          "Bypassed"
+        ],
+        [
+          "Percent Encoded",
+          "app://local/assets/%2e%2e%2fdatabases/key.db",
+          "False/True",
+          "/data/.../databases/key.db",
+          "Bypassed"
+        ],
+        [
+          "Double Encoding",
+          "app://local/assets/%252e%252e%252fapp.db",
+          "True",
+          "/data/.../app.db",
+          "Bypassed"
+        ]
+      ]
+    },
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 9,
+      "aesthetic_quality": 7,
+      "brand_consistency": 8,
+      "artifacts": 6
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-03/sec-02-mathematical-bounds-of-uri-path-resoluti.png"
+  },
+  {
+    "slot_id": "sec-03-writing-fragile-shouldinterceptrequest-h",
+    "is_cover": false,
+    "heading": "Writing Fragile shouldInterceptRequest Handlers and Their Canonicalization Bypasses",
+    "core_technical_idea": "Path traversal execution flow showing how URL-encoded sequences bypass naive string filters before reaching file resolution",
+    "visual_type": "diagram",
+    "must_show": [
+      "Incoming malicious URI with %2e%2e%2f encoding",
+      "Naive string filter checking for literal '..'",
+      "Bypass of the filter due to missing unquote",
+      "OS filesystem or File() resolution leading to sensitive asset exposure"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-down flowchart tracking the request lifecycle from URI input through naive validation to vulnerable file access.",
+    "alt_text": "Mermaid diagram illustrating the vulnerable path resolution flow where percent-encoded traversal sequences bypass naive string filtering.",
+    "caption": "Request lifecycle showing how naive string validation fails to catch URL-encoded path traversal sequences.",
+    "mermaid_code": "flowchart TD\n    A[Incoming URI: app://local/assets/%2e%2e%2f%2e%2e%2fshared_prefs/auth.xml] --> B[Naive Filter: Check for '..']\n    B -- Literal '..' not found --> C[String Concatenation: os.path.join]\n    C --> D[Resolved Path: /data/data/com.target/files/www/%2e%2e%2f%2e%2e%2fshared_prefs/auth.xml]\n    D --> E[FileInputStream / WebResourceResponse Vulnerability]",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 9,
+      "aesthetic_quality": 8,
+      "brand_consistency": 9,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-03/sec-03-writing-fragile-shouldinterceptrequest-h.png"
+  },
+  {
+    "slot_id": "sec-04-automating-component-fuzzing-and-hooking",
+    "is_cover": false,
+    "heading": "Automating Component Fuzzing and Hooking with Frida and Drozer",
+    "core_technical_idea": "The instrumentation and execution flow of hooking `shouldInterceptRequest` via Frida to intercept URIs and simulate path traversal resolution.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Android App (WebViewClient)",
+      "Frida Instrumentation Hook (shouldInterceptRequest)",
+      "Python Fuzzing Harness",
+      "Path Traversal Payload Injection"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Sequence or flowchart layout demonstrating the interception of runtime requests from the Android WebView to the Frida script and Python automation harness.",
+    "alt_text": "Diagram showing how Frida hooks into Android WebViewClient shouldInterceptRequest to monitor URIs and evaluate path traversal payloads.",
+    "caption": "Runtime hooking pipeline: intercepting dynamic URI transformations in WebView via Frida before evaluation by the fuzzing harness.",
+    "mermaid_code": "flowchart TD\n    A[Android App / WebViewClient] -->|shouldInterceptRequest| B(Frida Instrumentation Hook)\n    B -->|Log URL & Payload| C[Python Fuzzing Harness]\n    C -->|Unquote & Resolve Path| D{Is Escaped?}\n    D -->|Yes| E[Vulnerability Detected]\n    D -->|No| F[Safe Path]",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 10,
+      "technical_fidelity": 9,
+      "aesthetic_quality": 8,
+      "brand_consistency": 8,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-03/sec-04-automating-component-fuzzing-and-hooking.png"
+  },
+  {
+    "slot_id": "sec-05-exfiltrating-sensitive-application-data-",
+    "is_cover": false,
+    "heading": "Exfiltrating Sensitive Application Data Using Path Traversal Exploits",
+    "core_technical_idea": "Step-by-step data flow of a path traversal attack inside a vulnerable WebView, moving from XSS delivery to local file fetch and C2 exfiltration.",
+    "visual_type": "diagram",
+    "must_show": [
+      "XSS Vector Delivery phase",
+      "Payload Execution via fetch() and path traversal",
+      "Data Harvesting from internal SQLite databases",
+      "Exfiltration sink via WebSocket or HTTPS"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Left-to-right sequence flowchart detailing the three attack phases across the hybrid WebView context.",
+    "alt_text": "Mermaid sequence and architecture diagram showing the attack chain: XSS payload execution, path traversal fetch request for user_credentials.db, and exfiltration to an external C2 server.",
+    "caption": "The three-phase exploit chain turns an unvalidated WebView asset loader into an arbitrary file reader with zero native code execution.",
+    "mermaid_code": "sequenceDiagram\n    autonumber\n    participant Attacker as Attacker / C2\n    participant WebView as WebView (Hybrid Context)\n    participant AssetLoader as shouldInterceptRequest\n    participant Disk as File System (/data/data/)\n\n    Attacker->>WebView: 1. Deliver XSS Vector\n    Note over WebView: Injected JS executes fetch()\n    WebView->>AssetLoader: 2. GET app://local/assets/%2e%2e%2fdatabases/user_credentials.db\n    AssetLoader->>Disk: Read SQLite database via inherited UID permissions\n    Disk-->>AssetLoader: Return raw database bytes\n    AssetLoader-->>WebView: Stream bytes in response body\n    Note over WebView: Capture buffer & invoke bridge/fetch sink\n    WebView->>Attacker: 3. Exfiltrate credentials.db to C2 Server",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 8,
+      "aesthetic_quality": 6,
+      "brand_consistency": 8,
+      "artifacts": 7
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-03/sec-05-exfiltrating-sensitive-application-data-.png"
+  },
+  {
+    "slot_id": "sec-06-implementing-defense-in-depth-mitigation",
+    "is_cover": false,
+    "heading": "Implementing Defense-in-Depth Mitigations and Secure Asset Resolution",
+    "core_technical_idea": "Step-by-step secure path resolution and containment verification to prevent directory traversal attacks.",
+    "visual_type": "diagram",
+    "must_show": [
+      "URL Decode input",
+      "Strip leading slashes",
+      "Resolve against base directory",
+      "Strict relative_to / startsWith validation",
+      "File existence check"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-to-bottom flowchart depicting the sequential validation pipeline executed by SecureAssetResolver.",
+    "alt_text": "Flowchart showing the 5-step secure asset resolution pipeline from raw request URI to validated file path.",
+    "caption": "The secure asset resolution pipeline: transforming untrusted input into a verified, contained file path.",
+    "mermaid_code": "flowchart TD\n    A[Request URI Path] --> B[1. URL Decode Input]\n    B --> C[2. Strip Leading Slashes]\n    C --> D[3. Resolve Target Path relative to Base Dir]\n    D --> E{4. Strict Containment Check relative_to / startsWith}\n    E -->|Outside Base Dir| F[Raise Security Exception]\n    E -->|Inside Base Dir| G{5. Verify is_file()}\n    G -->|Not a File| H[Raise File Not Found]\n    G -->|Valid File| I[Return Secure File Path]",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 7,
+      "aesthetic_quality": 6,
+      "brand_consistency": 9,
+      "artifacts": 5
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-03/sec-06-implementing-defense-in-depth-mitigation.png"
+  }
+]
