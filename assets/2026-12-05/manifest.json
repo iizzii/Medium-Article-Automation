@@ -1,0 +1,186 @@
+[
+  {
+    "slot_id": "cover",
+    "is_cover": true,
+    "heading": "Automating Mobile Secure Storage and TLS Pinning Fallbacks",
+    "core_technical_idea": "Quantitative telemetry thresholds driving automated, secure break-glass fallbacks for TLS pinning and storage degradation instead of manual code overrides.",
+    "visual_type": "diagram",
+    "must_show": [
+      "TLS Handshake Error Rate threshold (0.5%) triggering secondary pinned CA set",
+      "Storage Access Error Rate threshold (0.01%) triggering key re-encryption",
+      "Ed25519 signature verification step for remote config",
+      "Hardware-backed secure storage boundary (TEE / StrongBox / Keychain)"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-down execution pipeline showing telemetry ingestion, quantitative threshold evaluation, cryptographic remote config validation, and automated safe fallback execution.",
+    "alt_text": "A technical architecture diagram mapping out automated telemetry thresholds for TLS pinning fallbacks and hardware-backed storage re-encryption routines.",
+    "caption": "Deterministic fallback engine evaluating real-time error rates to trigger safe operational break-glasses without plaintext compromises.",
+    "mermaid_code": "flowchart TD\n    subgraph Telemetry [Continuous Telemetry]\n        A[App Traffic & Storage Operations] -->|Monitor| B{Error Rate Check}\n    end\n\n    subgraph Thresholds [Quantitative Break-Glass Triggers]\n        B -->|TLS Handshake Error >= 0.5%| C[Activate Secondary Pinned CA Set]\n        B -->|Storage Access Error >= 0.01%| D[Initiate Key Re-encryption Routine]\n    end\n\n    subgraph Verification [Cryptographic Remote Config]\n        C --> E[Verify Ed25519 Signature On-Device]\n        D --> E\n    end\n\n    subgraph Isolation [Hardware-Backed Boundary]\n        E -->|Valid Signature| F[Android Keystore StrongBox / iOS Keychain]\n    end",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 10,
+      "technical_fidelity": 10,
+      "aesthetic_quality": 9,
+      "brand_consistency": 10,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-05/cover.png"
+  },
+  {
+    "slot_id": "sec-02-implementing-resilient-tls-certificate-p",
+    "is_cover": false,
+    "heading": "Implementing Resilient TLS Certificate Pinning Without Outage Blindspots",
+    "core_technical_idea": "Dual-pin validation architecture allowing graceful fallback to backup SPKI pins and telemetry logging instead of immediate hard crash.",
+    "visual_type": "diagram",
+    "must_show": [
+      "App Network Engine",
+      "Primary SPKI Pin (Active Production)",
+      "Backup SPKI Pin (Disaster Recovery)",
+      "Telemetry Evaluation Window"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-down execution flow branching from the application network engine into redundant validation paths before telemetry evaluation.",
+    "alt_text": "Flowchart depicting robust TLS pinning architecture with primary and backup SPKI pins feeding into a telemetry evaluation window.",
+    "caption": "Resilient multi-tier validation architecture preventing hard DoS via dual-pin fallback and isolated telemetry tracking.",
+    "mermaid_code": "flowchart TD\n    A[App Network Engine] --> B{SPKI Validation}\n    B -->|Primary Match| C[Primary SPKI Pin\nActive Production]\n    B -->|Fallback Trigger| D[Backup SPKI Pin\nDisaster Recovery]\n    B -->|Mismatch| E[Telemetry Evaluation Window\nHandshake Error Rate]\n    C --> F[Connection Established]\n    D --> F\n    E --> G[Isolate & Record Failure]",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 10,
+      "technical_fidelity": 10,
+      "aesthetic_quality": 9,
+      "brand_consistency": 9,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-05/sec-02-implementing-resilient-tls-certificate-p.png"
+  },
+  {
+    "slot_id": "sec-03-enforcing-break-glass-rollback-matrix-an",
+    "is_cover": false,
+    "heading": "Enforcing Break-Glass Rollback Matrix and Quantitative Telemetry Thresholds",
+    "core_technical_idea": "Visualizing the telemetry-driven operational state engine that transitions security controls from nominal to safe fallback states based on precise quantitative error thresholds.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Nominal Operational State",
+      "Secondary Pin Pool (> 0.5% handshake failures)",
+      "System Trust Fallback (> 5.0% handshake failures)",
+      "Storage Rekeying & In-Memory Fallback (> 0.01% decryption lockouts)",
+      "Force Re-Auth & App Context Reset"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-down hierarchical state machine flow showing bifurcation between TLS Layer controls and Secure Storage controls under failure telemetry triggers.",
+    "alt_text": "State machine diagram showing automated break-glass transitions from nominal operational states through quantitative telemetry thresholds to secondary pin pools, system trust fallbacks, and re-authentication boundaries.",
+    "caption": "Automated security state machine shifting between fail-closed resilience and fail-safe boundaries based on sliding telemetry error windows.",
+    "mermaid_code": "flowchart TD\n    classDef nominal fill:#1e293b,stroke:#38bdf8,stroke-width:2px,color:#f8fafc;\n    classDef warning fill:#334155,stroke:#fbbf24,stroke-width:2px,color:#f8fafc;\n    classDef critical fill:#451a03,stroke:#f87171,stroke-width:2px,color:#f8fafc;\n\n    Nominal[\"Nominal Operational State<br/>(Primary SPKI / Hardware KeyStore)\"]:::nominal\n\n    Nominal -->|'Handshake Error > 0.5% (15m)'| SecPin[\"Secondary Pin Pool<br/>(Backup Certificates)\"]:::warning\n    Nominal -->|'Storage Error > 0.01%'| Storage[\"Storage Rekeying & In-Memory Fallback\"]:::warning\n\n    SecPin -->|'Handshake Error > 5.0% (5m)'| Trust[\"System Trust Fallback<br/>(Soft Fail Mode)\"]:::critical\n    Storage -->|'Unrecoverable Read Fault'| Reauth[\"Force Re-Auth & App Context Reset\"]:::critical\n\n    style Nominal stroke-dasharray: 5 5",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 6,
+      "technical_fidelity": 5,
+      "aesthetic_quality": 4,
+      "brand_consistency": 7,
+      "artifacts": 5
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-05/sec-03-enforcing-break-glass-rollback-matrix-an.png"
+  },
+  {
+    "slot_id": "sec-04-automating-remote-configuration-updates-",
+    "is_cover": false,
+    "heading": "Automating Remote Configuration Updates via Signed Feature Flag Pipelines",
+    "core_technical_idea": "The end-to-end verification pipeline showing offline signing, transport, and client-side cryptographic validation with replay and tampering protection.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Offline Build System generating asymmetric signature",
+      "Signed Remote Payload containing payload, signature, and timestamp",
+      "Client-side Replay Protection check (max age seconds)",
+      "Integrity check via embedded public key / HMAC comparison",
+      "Rejection of tampered or expired payloads"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Linear pipeline moving from left (Build System) through transport to right (Client Validation and Decision Engine).",
+    "alt_text": "Architectural diagram of the cryptographically signed remote config engine, illustrating signing, transport, replay check, signature verification, and application.",
+    "caption": "Cryptographic verification pipeline ensuring remote feature flags cannot be tampered with or replayed during transport.",
+    "mermaid_code": "flowchart LR\n    subgraph Build System\n        A[Config Data] -->|Offline Key| B[Generate Signed Payload]\n    end\n    \n    B -->|Signed Envelope JSON| C[Network Transport]\n    \n    subgraph Target Device\n        C --> D[Parse & Unpack JSON]\n        D --> E{Timestamp Check}\n        E -->|Expired > 3600s| F[Reject: PAYLOAD_EXPIRED]\n        E -->|Valid| G{Integrity Check}\n        G -->|Signature Mismatch| H[Reject: INVALID_SIGNATURE]\n        G -->|Signature Valid| I[Apply Config Safely]\n    end",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 10,
+      "technical_fidelity": 9,
+      "aesthetic_quality": 8,
+      "brand_consistency": 8,
+      "artifacts": 9
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-05/sec-04-automating-remote-configuration-updates-.png"
+  },
+  {
+    "slot_id": "sec-05-validating-storage-and-network-defenses-",
+    "is_cover": false,
+    "heading": "Validating Storage and Network Defenses Through Continuous CI/CD Testing",
+    "core_technical_idea": "Automated continuous injection of synthetic storage and network fault vectors within CI/CD pipelines to validate defensive state transitions.",
+    "visual_type": "diagram",
+    "must_show": [
+      "CI/CD Pipeline Runner",
+      "Network Interceptor (Mitmproxy / Toxiproxy)",
+      "Hardware Key Fault Simulator Driver",
+      "Fault: Mismatched Cert Pin Simulation",
+      "Fault: Corrupt Key Engine Access",
+      "Assert Security State Transition Validation"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-down execution flow starting from CI/CD pipeline runner branching into parallel fault injectors and converging on security state validation.",
+    "alt_text": "Architectural diagram showing CI/CD pipeline runner branching into network and hardware fault injectors to validate security state transitions.",
+    "caption": "Continuous fault injection pipelines systematically validate defensive failure modes before release deployment.",
+    "mermaid_code": "flowchart TD\n    A[CI/CD Pipeline Runner] --> B[Network Interceptor: Mitmproxy / Toxiproxy]\n    A --> C[Hardware Key Fault Simulator Driver]\n    B --> D[Fault: Mismatched Cert Pin Simulation]\n    C --> E[Fault: Corrupt Key Engine Access]\n    D --> F[Assert Security State Transition Validation]\n    E --> F",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 10,
+      "technical_fidelity": 10,
+      "aesthetic_quality": 9,
+      "brand_consistency": 9,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-05/sec-05-validating-storage-and-network-defenses-.png"
+  }
+]
