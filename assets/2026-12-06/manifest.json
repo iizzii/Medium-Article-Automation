@@ -1,0 +1,244 @@
+[
+  {
+    "slot_id": "cover",
+    "is_cover": true,
+    "heading": "Chaining BroadcastReceivers for Android Fleet Privilege Escalation",
+    "core_technical_idea": "Demonstrates how an unprivileged third-party app injects implicit intents into an exposed dynamic BroadcastReceiver, which then chains the payload into privileged background services.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Unprivileged Third-Party App",
+      "Exposed Implicit Dynamic BroadcastReceiver",
+      "Privileged Background Services",
+      "Implicit Broadcast Injection",
+      "Repackaged Explicit Intent Forwarding"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Left-to-right process flow showing the progression from untrusted local application input through the intermediary insecure IPC component to the privileged enterprise backend service.",
+    "alt_text": "Architectural diagram showing an unprivileged third-party app sending an implicit broadcast to an exposed dynamic BroadcastReceiver, which repackages it into an explicit intent and calls a privileged background service.",
+    "caption": "Intermediary IPC hijacking: how unexported service access is bypassed by chaining vulnerable BroadcastReceivers.",
+    "mermaid_code": "flowchart TD\n    subgraph Untrusted_Context [Device / Unprivileged Space]\n        A[Unprivileged Third-Party App] -->|Implicit Broadcast Injection| B(Exposed Dynamic BroadcastReceiver)\n    end\n\n    subgraph Enterprise_App [Enterprise Fleet Management App]\n        B -->|Repackaged Explicit Intent| C[Privileged Background Services]\n        C -->|Trigger Jobs & Overwrite Config| D[Location-Sync & Network Endpoints]\n    end\n\n    style A fill:#f9f,stroke:#333,stroke-width:2px\n    style B fill:#ff9,stroke:#333,stroke-width:2px\n    style C fill:#9f9,stroke:#333,stroke-width:2px",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 10,
+      "technical_fidelity": 9,
+      "aesthetic_quality": 7,
+      "brand_consistency": 6,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-06/cover.png"
+  },
+  {
+    "slot_id": "sec-01-unpacking-the-attack-surface-of-modular-",
+    "is_cover": false,
+    "heading": "Unpacking the Attack Surface of Modular Enterprise IPC Workflows",
+    "core_technical_idea": "The security collapse caused by unexported dynamic broadcast receivers handling implicit intents and chaining insecurely to internal execution routines.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Untrusted Third-Party Application dispatching Implicit Intent",
+      "Exposed Dynamic BroadcastReceiver lacking RECEIVER_NOT_EXPORTED",
+      "Internal Execution Routine parsing unauthenticated Bundle data",
+      "Privileged Service chained downstream executing the payload"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "A left-to-right multi-stage data flow highlighting the ingress of untrusted implicit intents through an unprotected dynamic receiver boundary into privileged downstream components.",
+    "alt_text": "Mermaid diagram showing an untrusted third-party app sending an implicit broadcast to an exposed dynamic receiver, which passes unauthenticated data to an internal execution routine and a privileged service.",
+    "caption": "IPC security perimeter collapse: unconstrained implicit broadcasts bypass module boundaries to execute privileged downstream tasks.",
+    "mermaid_code": "flowchart TD\n    A[Untrusted Third-Party Application] -->|Implicit Intent: FLEET_SYNC_UPDATE| B[Exposed Dynamic BroadcastReceiver\nregisterReceiver without RECEIVER_NOT_EXPORTED]\n    B -->|Sanitizes/Parses Extra Fields| C[Internal Execution Routine\nProcesses payload without auth]\n    C -->|Explicit Intent: EXECUTE_SYNC_JOB| D[Privileged Service\nJobIntentService / Worker]\n    style A fill:#ffebee,stroke:#c62828,stroke-width:2px\n    style B fill:#fff3e0,stroke:#ef6c00,stroke-width:2px\n    style C fill:#fff3e0,stroke:#ef6c00,stroke-width:2px\n    style D fill:#ffebee,stroke:#c62828,stroke-width:2px",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 8,
+      "aesthetic_quality": 6,
+      "brand_consistency": 8,
+      "artifacts": 6
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-06/sec-01-unpacking-the-attack-surface-of-modular-.png"
+  },
+  {
+    "slot_id": "sec-02-intercepting-intent-routing-and-ipc-boun",
+    "is_cover": false,
+    "heading": "Intercepting Intent Routing and IPC Boundaries via Frida Hooking",
+    "core_technical_idea": "Demonstrate the real-time interception pipeline where Frida hooks Android Context wrappers to capture, inspect, and evaluate dynamic broadcast intents (both implicit and explicit) before static analysis blind spots can conceal them.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Android Process Memory",
+      "ContextWrapper.sendBroadcast",
+      "Context.registerReceiver",
+      "Intent Action and Component Check",
+      "Exposed Implicit Broadcast vs Secured Explicit Route"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-down sequence flow showing runtime interception from target application context to Frida telemetry logging script.",
+    "alt_text": "Diagram depicting Frida hooking architecture intercepting outbound and inbound Android broadcasts at the ContextWrapper level.",
+    "caption": "Runtime hooking pipeline exposing dynamic IPC routing and hidden implicit broadcasts that evade static manifest inspection.",
+    "mermaid_code": "flowchart TD\n    App[Target Android Application] -->|Calls| CW[android.content.ContextWrapper]\n    CW -->|sendBroadcast / registerReceiver| Hook[Frida JavaScript Hook]\n    \n    subgraph Frida Interception Layer\n        Hook -->|Extracts| Intent[Intent Object]\n        Intent -->|Evaluates| Action[getAction & Extras]\n        Intent -->|Evaluates| Comp[getComponent]\n    end\n\n    Comp -->|Null Component| Implicit[Exposed Implicit Broadcast]\n    Comp -->|Valid Component| Explicit[Internal Secured Component]\n    \n    Implicit -->|Logs payload| Telemetry[Python Telemetry Analysis Logs]",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 10,
+      "technical_fidelity": 9,
+      "aesthetic_quality": 8,
+      "brand_consistency": 8,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-06/sec-02-intercepting-intent-routing-and-ipc-boun.png"
+  },
+  {
+    "slot_id": "sec-03-chaining-vulnerable-broadcastreceivers-t",
+    "is_cover": false,
+    "heading": "Chaining Vulnerable BroadcastReceivers to Hijack Background Services",
+    "core_technical_idea": "An external malicious app sends an unvalidated implicit broadcast to an exported ConfigReceiver, which unsafely parses the Bundle and proxies an intent to an internal unexported FleetJobService.",
+    "visual_type": "diagram",
+    "must_show": [
+      "External App",
+      "ConfigReceiver (Dynamic, Exported)",
+      "SyncRouter (Internal Parser)",
+      "FleetJobService (Exported=false, BIND_JOB_SERVICE)",
+      "Implicit Broadcast Intent with Bundle",
+      "Unsanitized Proxied Intent"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Left-to-right sequence data flow showing the privilege boundary breach where an external actor uses a proxy receiver to bypass the unexported status of a background service.",
+    "alt_text": "Sequence and architecture diagram showing an external app sending an implicit broadcast to an exported ConfigReceiver, which forwards unvalidated Bundle parameters via SyncRouter to hijack an unexported FleetJobService.",
+    "caption": "Attack chain showing how an exported receiver acts as an unintended proxy, bypassing the security boundary of an unexported background service.",
+    "mermaid_code": "flowchart LR\n    subgraph External [Untrusted Environment]\n        ExtApp[External App] -->|1. Implicit Broadcast + Bundle| Receiver\n    end\n\n    subgraph App [Vulnerable Application Context]\n        Receiver[ConfigReceiver\nDynamic / Exported=true] -->|2. Extract Extras| Router[SyncRouter\nUnvalidated Parsing]\n        Router -->|3. Construct & Start Service| Service[FleetJobService\nExported=false / BIND_JOB_SERVICE]\n    end\n\n    style ExtApp fill:#ffebee,stroke:#c62828,stroke-width:2px\n    style Receiver fill:#fff3e0,stroke:#ef6c00,stroke-width:2px\n    style Router fill:#fff3e0,stroke:#ef6c00,stroke-width:2px\n    style Service fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 8,
+      "aesthetic_quality": 6,
+      "brand_consistency": 7,
+      "artifacts": 6
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-06/sec-03-chaining-vulnerable-broadcastreceivers-t.png"
+  },
+  {
+    "slot_id": "sec-04-analyzing-operational-trade-offs-between",
+    "is_cover": false,
+    "heading": "Analyzing Operational Trade-offs Between Strict Filtering and Latency",
+    "core_technical_idea": "Comparing dispatch latency across different IPC architecture patterns from global broadcasts to in-process strict flows.",
+    "visual_type": "table_card",
+    "must_show": [
+      "Architecture Pattern names",
+      "Avg Dispatch Latency values",
+      "Isolation Level descriptions"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Clean, structured tabular layout highlighting trade-offs between isolation level and speed.",
+    "alt_text": "Table comparing IPC architecture patterns, average dispatch latency in milliseconds, and security isolation levels.",
+    "caption": "In-process event buses reduce dispatch overhead while dramatically narrowing the security attack surface.",
+    "mermaid_code": "",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": {
+      "headers": [
+        "Architecture Pattern",
+        "Avg Dispatch Latency",
+        "Isolation Level"
+      ],
+      "rows": [
+        [
+          "Global Implicit Broadcast",
+          "1.24 ms",
+          "None (Global Surface)"
+        ],
+        [
+          "Signature Permission Broadcast",
+          "1.85 ms",
+          "App-Family Only"
+        ],
+        [
+          "LocalBroadcastManager / Flow",
+          "0.12 ms",
+          "Single Process Strict"
+        ]
+      ]
+    },
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 7,
+      "technical_fidelity": 7,
+      "aesthetic_quality": 6,
+      "brand_consistency": 8,
+      "artifacts": 6
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-06/sec-04-analyzing-operational-trade-offs-between.png"
+  },
+  {
+    "slot_id": "sec-05-implementing-context-specific-permission",
+    "is_cover": false,
+    "heading": "Implementing Context-Specific Permissions and LocalBroadcastManager",
+    "core_technical_idea": "Comparison of Android IPC boundaries: internal process-local routing via LocalBroadcastManager/Flow vs. protected cross-app communication via signature-level permissions and explicit export flags.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Process boundary isolation",
+      "LocalBroadcastManager or SharedFlow for intra-process communication",
+      "RECEIVER_NOT_EXPORTED for dynamic registrations in API 34+",
+      "Signature-level permission gating for inter-app communication"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-to-bottom architecture flow showing internal process-isolated communication versus validated cross-app IPC boundaries.",
+    "alt_text": "Architectural diagram showing secure Android IPC routing, distinguishing between internal process-local channels and signature-protected inter-app broadcasts.",
+    "caption": "Enforcing strict process boundaries prevents unauthorized external interception of sensitive broadcast intents.",
+    "mermaid_code": "flowchart TD\n    subgraph AppProcess [\"Android Application Process\"]\n        direction TB\n        InternalComp1[\"Component A (Intra-App)\"] -->|LocalBroadcastManager / SharedFlow| InternalComp2[\"Component B (Intra-App)\"]\n        style InternalComp1 fill:#e1f5fe,stroke:#01579b\n        style InternalComp2 fill:#e1f5fe,stroke:#01579b\n\n        DynReg[\"Dynamic Registration<br/>RECEIVER_NOT_EXPORTED\"] -->|Blocks external IPC| ExtAttack1((Malicious App))\n    end\n\n    subgraph EnterpriseSuite [\"Cross-App Enterprise Suite\"]\n        DriverApp[\"Driver App\"] -->|android:permission='signature'| AssetApp[\"Asset Tracking App\"]\n        style DriverApp fill:#e8f5e9,stroke:#2e7d32\n        style AssetApp fill:#e8f5e9,stroke:#2e7d32\n    end\n\n    style AppProcess fill:#f5f5f5,stroke:#616161,stroke-width:2px\n    style EnterpriseSuite fill:#f5f5f5,stroke:#616161,stroke-width:2px",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 8,
+      "aesthetic_quality": 6,
+      "brand_consistency": 6,
+      "artifacts": 7
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-06/sec-05-implementing-context-specific-permission.png"
+  }
+]
