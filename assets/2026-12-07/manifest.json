@@ -1,0 +1,255 @@
+[
+  {
+    "slot_id": "cover",
+    "is_cover": true,
+    "heading": "Static AST Scanners Fail MASVS Storage Verification",
+    "core_technical_idea": "Contrast the high false-positive rate and architectural blind spots of static AST linters with deterministic hybrid runtime validation.",
+    "visual_type": "diagram",
+    "must_show": [
+      "CI/CD pipeline entry point",
+      "Static AST Linter catching false positives on secure wrappers",
+      "Dynamic analyzer verifying runtime-generated paths",
+      "OWASP MASVS-STORAGE compliance output"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "A left-to-right flowchart contrasting naive static pattern matching with comprehensive runtime verification inside a CI/CD pipeline.",
+    "alt_text": "Flowchart showing how static AST linters fail on dynamic file paths while hybrid runtime analysis achieves true MASVS storage verification.",
+    "caption": "Static pattern-matching creates alert fatigue on safe wrappers, requiring runtime instrumentation to verify actual storage compliance.",
+    "mermaid_code": "flowchart TD\n    A[CI/CD Pipeline Build] --> B{Analysis Method?}\n    B -->|Static AST Linter| C[Regex & String Matching]\n    C --> D[Flag Secure Wrapper as Vulnerable]\n    C --> E[Miss Live Unencrypted SQLite via Concatenation]\n    D --> F[70%+ False Positive Rate / Alert Fatigue]\n    \n    B -->|Hybrid Solution| G[Structural Analysis + Runtime Instrumentation]\n    G --> H[Verify Key Derivation Logic]\n    H --> I[Proved OWASP MASVS-STORAGE Compliance]\n    \n    style D fill:#ffcccc,stroke:#cc0000,stroke-width:2px\n    style E fill:#ffcccc,stroke:#cc0000,stroke-width:2px\n    style I fill:#d4edda,stroke:#28a745,stroke-width:2px",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 8,
+      "aesthetic_quality": 8,
+      "brand_consistency": 8,
+      "artifacts": 9
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-07/cover.png"
+  },
+  {
+    "slot_id": "sec-01-unpacking-the-vendor-myth-of-static-masv",
+    "is_cover": false,
+    "heading": "Unpacking the Vendor Myth of Static MASVS Compliance",
+    "core_technical_idea": "Static AST scanners lack execution context, misinterpreting centralized secure wrappers as unencrypted data leaks while ignoring dynamic directory resolution.",
+    "visual_type": "diagram",
+    "must_show": [
+      "AST Scanner parsing raw source code via regex",
+      "Centralized security wrapper using SQLCipher / AES-256",
+      "Consuming modules generating false-positive high-severity tickets",
+      "Test code pollution and API misattribution paths"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "A left-to-right flowchart showing the divergence between static analysis assumptions and actual secure runtime architecture, highlighting the false positive generation point.",
+    "alt_text": "Architectural diagram contrasting static AST scanner regex pattern matching against a secure centralized wrapper using SQLCipher, illustrating how 50 consuming modules incorrectly generate false-positive compliance tickets.",
+    "caption": "Why line-by-line regex analysis fails: a single encrypted wrapper class is falsely flagged across dozens of safe consumer modules.",
+    "mermaid_code": "flowchart TD\n    A[Mobile Source Code] --> B[Static AST Scanner]\n    subgraph Static Analysis Reality\n        B -->|Regex Pattern Match| C{API Call Found?}\n        C -->|SharedPreferences / NSUserDefaults| D[Flag High-Severity Finding]\n        D --> E[Generate 50 False-Positive Tickets]\n    end\n    subgraph Actual Architecture\n        A --> F[Consuming Module 1..50]\n        F --> G[Centralized Security Wrapper]\n        G --> H[Encrypted SQLite / SQLCipher AES-256]\n    end\n    style D fill:#ffdddd,stroke:#ff0000,stroke-width:2px\n    style H fill:#ddffdd,stroke:#00aa00,stroke-width:2px",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 8,
+      "aesthetic_quality": 7,
+      "brand_consistency": 8,
+      "artifacts": 8
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-07/sec-01-unpacking-the-vendor-myth-of-static-masv.png"
+  },
+  {
+    "slot_id": "sec-02-tracing-dynamic-directory-generation-in-",
+    "is_cover": false,
+    "heading": "Tracing Dynamic Directory Generation in Modern Frameworks",
+    "core_technical_idea": "The blindness of static AST parsers to runtime path concatenation and bridge-layer abstractions when evaluating secure storage implementations like EncryptedFile.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Source code input containing dynamic string interpolation",
+      "Static AST scanner encountering dynamic path resolution",
+      "Inconclusive warning / false positive output",
+      "Actual runtime reality of EncryptedFile wrapper"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Left-to-right flowchart depicting the divergence between static analysis limitations and runtime cryptographic wrappers.",
+    "alt_text": "Diagram showing how static AST scanners fail to evaluate dynamic directory generation, yielding false positives while missing actual EncryptedFile security wrappers.",
+    "caption": "Static AST parsers trigger false positives on dynamic path resolution, remaining blind to downstream runtime encryption wrappers.",
+    "mermaid_code": "flowchart TD\n    A[Code Snippet: Dynamic Path Resolution] --> B[Static AST Scanner]\n    B --> C{Detects string concat / dynamic prop?}\n    C -->|Yes| D[Naive Regex Match: False Positive / Inconclusive Warning]\n    C -->|No| E[Misses Context Entirely]\n    D --> F[Blind to Runtime Reality]\n    E --> F\n    F --> G[Actual Runtime: EncryptedFile.Builder() with AES-GCM]\n    style D fill:#ffcccc,stroke:#cc0000\n    style G fill:#d4edda,stroke:#28a745",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 8,
+      "aesthetic_quality": 7,
+      "brand_consistency": 9,
+      "artifacts": 7
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-07/sec-02-tracing-dynamic-directory-generation-in-.png"
+  },
+  {
+    "slot_id": "sec-03-evaluating-key-derivation-and-storage-co",
+    "is_cover": false,
+    "heading": "Evaluating Key Derivation and Storage Controls at Runtime",
+    "core_technical_idea": "Contrasting limited static AST scanning with comprehensive hybrid verification that ingests runtime hardware-backed keystore attributes and isolation states.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Static Linter / AST Scanner limitations (false positives / missing runtime proof)",
+      "Android Keystore & StrongBox hardware backing check",
+      "Hybrid CI/CD Gate evaluation logic combining static and runtime artifacts"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "A left-to-right flow splitting static analysis limitations from runtime verification, converging into a unified hybrid compliance evaluation gate.",
+    "alt_text": "Architectural diagram comparing static linter behavior with a hybrid CI/CD runtime verification gate for MASVS compliance.",
+    "caption": "Hybrid validation bridges the gap between static AST checks and true hardware-backed runtime enforcement.",
+    "mermaid_code": "flowchart TD\n    A[Source Code] --> B[Static Linter / AST Scan]\n    B -->|Flags Syntax| C{Static Result}\n    C -->|False Positives| D[Public Test Keys / Unverified Paths]\n    \n    E[Runtime Execution] --> F[Android Keystore / StrongBox]\n    F -->|Hardware Enclave Check| G[Runtime Telemetry & Logs]\n    \n    C --> H[Hybrid CI/CD Gate]\n    G --> H\n    \n    H --> I{evaluate_masvs_compliance}\n    I -->|Path Isolated + HW Backed| J[MASVS Compliant Vault]\n    I -->|Fallback / World-Readable| K[Compliance Failure / Non-Compliant]",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 10,
+      "technical_fidelity": 10,
+      "aesthetic_quality": 9,
+      "brand_consistency": 9,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-07/sec-03-evaluating-key-derivation-and-storage-co.png"
+  },
+  {
+    "slot_id": "sec-04-comparing-static-pattern-matching-agains",
+    "is_cover": false,
+    "heading": "Comparing Static Pattern Matching Against Runtime Reachability",
+    "core_technical_idea": "Contrasting the high false-positive overhead of static AST linters with the execution-validated precision of runtime instrumentation verification.",
+    "visual_type": "table_card",
+    "must_show": [
+      "Evaluation dimensions",
+      "Static AST / Linter Engines metrics",
+      "Runtime Instrumentation metrics",
+      "False positive rate comparison (65% to 85%)"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Clean side-by-side comparative layout contrasting static heuristic evaluation against runtime execution validation.",
+    "alt_text": "Comparison table outlining the operational divergence between static AST engines and runtime instrumentation verification across multiple dimensions including false positive rate and path resolution.",
+    "caption": "Operational divergence: static AST linters trade speed for high false-positive rates, whereas runtime engines trade speed for execution-validated accuracy.",
+    "mermaid_code": "",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": {
+      "headers": [
+        "Evaluation Dimension",
+        "Static AST / Linter Engines",
+        "Runtime Instrumentation & Dynamic Analysis"
+      ],
+      "rows": [
+        [
+          "Primary Mechanism",
+          "Regex, AST grammar matching, syntax trees",
+          "API hooking, dynamic tracing, process introspection"
+        ],
+        [
+          "False Positive Rate",
+          "High (typically 65% to 85% in large codebases)",
+          "Low (validates actual execution paths and IO operations)"
+        ],
+        [
+          "Path Resolution",
+          "Fails on dynamic concatenation and framework bridges",
+          "Fully resolves runtime file paths via OS kernel / filesystem hooks"
+        ],
+        [
+          "Key Derivation Check",
+          "Flags hardcoded strings; misses runtime key generation",
+          "Inspects active key material, entropy sources, and Keystore flags"
+        ],
+        [
+          "CI/CD Integration Speed",
+          "Fast (seconds to minutes)",
+          "Slower (requires emulator/device test execution)"
+        ],
+        [
+          "MASVS Reliability",
+          "Surface-level heuristic check only",
+          "Verifiable functional proof of storage security controls"
+        ]
+      ]
+    },
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 6,
+      "aesthetic_quality": 6,
+      "brand_consistency": 8,
+      "artifacts": 4
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-07/sec-04-comparing-static-pattern-matching-agains.png"
+  },
+  {
+    "slot_id": "sec-05-engineering-hybrid-ci-cd-quality-gates-w",
+    "is_cover": false,
+    "heading": "Engineering Hybrid CI/CD Quality Gates with Runtime Checks",
+    "core_technical_idea": "Decoupling static triage from runtime behavioral verification to prevent false-positive blocking in mobile CI/CD pipelines.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Static AST Scanning",
+      "Instrumented Test Run with Frida or Runtime Hooks",
+      "Hybrid Policy Engine",
+      "Deterministic Gate Decision"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-down directed flow showing parallel scanning inputs converging on a centralized hybrid policy engine for deterministic decision making.",
+    "alt_text": "Flowchart illustrating a hybrid mobile CI/CD pipeline where static AST scanning and instrumented test runs feed into a hybrid policy engine, resulting in a deterministic gate decision.",
+    "caption": "A hybrid policy engine merges static triage insights with runtime instrumentation proofs to eliminate false-positive pipeline blocks.",
+    "mermaid_code": "flowchart TD\n    subgraph Pipeline [Mobile CI/CD Pipeline]\n        A[Static AST Scanning] --> C[Hybrid Policy Engine]\n        B[Instrumented Test Run] --> C\n    end\n    C --> D[Deterministic Gate Decision]\n    style A fill:#f9f,stroke:#333,stroke-width:2px\n    style B fill:#f9f,stroke:#333,stroke-width:2px\n    style C fill:#bbf,stroke:#333,stroke-width:2px\n    style D fill:#bfb,stroke:#333,stroke-width:2px",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 8,
+      "aesthetic_quality": 6,
+      "brand_consistency": 4,
+      "artifacts": 9
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-07/sec-05-engineering-hybrid-ci-cd-quality-gates-w.png"
+  }
+]
