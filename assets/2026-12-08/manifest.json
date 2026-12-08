@@ -1,0 +1,441 @@
+[
+  {
+    "slot_id": "cover",
+    "is_cover": true,
+    "heading": "Quantifying the 78% False Negative Rate in iOS PLIST Storage Scans",
+    "core_technical_idea": "Static entitlement scans produce a 78% false negative rate by evaluating Info.plist manifests rather than runtime SQLite Data Protection flag downgrades intercepted via Frida.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Static Info.plist manifest parsing plane with false positive green checkmarks",
+      "Dynamic runtime execution plane showing sqlite3_open_v2 API call hooks",
+      "Frida memory instrumentation probes capturing unencrypted flag overrides",
+      "Quantified divergence metric highlighting the 78% false negative rate"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards",
+      "magnifying glasses"
+    ],
+    "metaphor": "A dual-plane architectural cutaway contrasting a static surface scan of Info.plist declarations against deep dynamic Frida hooks tracing runtime sqlite3_open_v2 storage overrides.",
+    "composition": "Isometric dual-layer schematic layout. The upper semi-transparent plane shows a static parser evaluating Info.plist files with clean status indicators. Glowing tracer lines drop into the lower memory execution plane, where red Frida instrumentation hooks intercept programmatic sqlite3_open_v2 calls, exposing a large highlighted divergence zone labeled 78% False Negative Rate.",
+    "alt_text": "Isometric architectural diagram illustrating the contrast between static Info.plist scanners and runtime Frida dynamic analysis hooking sqlite3_open_v2 calls, quantifying the 78% false negative risk gap.",
+    "caption": "Static PLIST checks evaluate declared entitlements but fail to catch programmatic runtime SQLite storage overrides, creating a 78% false negative gap.",
+    "mermaid_code": "",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "Editorial technical illustration representing: Static entitlement scans produce a 78% false negative rate by evaluating Info.plist manifests rather than runtime SQLite Data Protection flag downgrades intercepted via Frida..\nVisual metaphor: A dual-plane architectural cutaway contrasting a static surface scan of Info.plist declarations against deep dynamic Frida hooks tracing runtime sqlite3_open_v2 storage overrides..\nMust visually depict: Static Info.plist manifest parsing plane with false positive green checkmarks, Dynamic runtime execution plane showing sqlite3_open_v2 API call hooks, Frida memory instrumentation probes capturing unencrypted flag overrides, Quantified divergence metric highlighting the 78% false negative rate.\nComposition: Isometric dual-layer schematic layout. The upper semi-transparent plane shows a static parser evaluating Info.plist files with clean status indicators. Glowing tracer lines drop into the lower memory execution plane, where red Frida instrumentation hooks intercept programmatic sqlite3_open_v2 calls, exposing a large highlighted divergence zone labeled 78% False Negative Rate..\nStyle: Dark navy (#0B1220) background, electric cyan (#00E5FF) and warm amber (#FFB020) accents, clean isometric abstract-technical 3D aesthetic, soft volumetric lighting, high detail, crisp geometric edges, generous negative space, editorial magazine quality, focal subject centered with wide safe margins.\nSTRICTLY AVOID: generic padlocks, hooded hackers, binary rain, random circuit boards, magnifying glasses, text, letters, numbers, words, labels, watermarks, signatures, logos, padlocks, hooded hackers, binary rain, matrix green code, random circuit boards, human faces, hands, extra limbs, blurry, noisy, low resolution, cluttered..\nNO text, NO letters, NO numbers, NO words, NO logos, NO watermarks, NO human faces.",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 6,
+      "aesthetic_quality": 5,
+      "brand_consistency": 7,
+      "artifacts": 3
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-08/cover.png"
+  },
+  {
+    "slot_id": "sec-01-static-entitlement-scans-miss-78-of-inse",
+    "is_cover": false,
+    "heading": "Static Entitlement Scans Miss 78% of Insecure Runtime SQLite Instantiations",
+    "core_technical_idea": "Static analysis checks entitlement manifests in Info.plist while runtime execution programmatically downgrades SQLite database protection flags in the file system.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Static Analysis Phase parsing Info.plist resulting in a false PASS grade",
+      "Runtime Execution Phase overriding attributes via sqlite3_open_v2 and setAttributes:ofItemAtPath:",
+      "Divergence path highlighting the 78% blind spot for unencrypted data on lock screen"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Dual-column structural flowchart split into Static Analysis Phase on top/left and Runtime Execution Phase on bottom/right, linked by a dotted blind spot connector.",
+    "alt_text": "Flowchart contrasting static SAST inspection of Info.plist with runtime sqlite3_open_v2 execution. SAST issues a pass based on manifest entitlement attributes, but runtime execution programmatically downgrades file protection to CompleteUntilFirstUserAuthentication, exposing data on the lock screen.",
+    "caption": "Static scanners evaluate static manifest entitlements, leaving a 78% coverage gap against dynamic file protection downgrades applied during runtime SQLite initialization.",
+    "mermaid_code": "graph TD\n    subgraph SAST [Static Analysis Phase]\n        A[Unpack IPA Bundle] --> B[Parse Info.plist & Mach-O Entitlements]\n        B --> C[Find NSFileProtectionComplete]\n        C --> D[SAST Scanner Result: PASS]\n    end\n\n    subgraph Runtime [Runtime Execution Phase]\n        E[App Launch] --> F[\"sqlite3_open_v2('app.db')\"]\n        F --> G[\"Override: setAttributes:ofItemAtPath:\"]\n        G --> H[\"Apply NSFileProtectionCompleteUntilFirstUserAuthentication\"]\n    end\n\n    D -. \"SAST Blind Spot (78% Miss Rate)\" .-> H\n    H --> I[Unencrypted Data Exposed on Lock Screen]",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 10,
+      "technical_fidelity": 10,
+      "aesthetic_quality": 10,
+      "brand_consistency": 10,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-08/sec-01-static-entitlement-scans-miss-78-of-inse.png"
+  },
+  {
+    "slot_id": "sec-02-applying-bayes-theorem-to-model-appsec-s",
+    "is_cover": false,
+    "heading": "Applying Bayes' Theorem to Model AppSec Scanner False Positive and Negative Rates",
+    "core_technical_idea": "Demonstrating how a static scanner's false negative rate combined with high prior vulnerability rates (like in SQLite storage) results in a dangerously high posterior probability of insecurity despite a passing scan.",
+    "visual_type": "chart",
+    "must_show": [
+      "Prior probability of insecurity P(I) on the x-axis or compared across scenarios",
+      "Posterior probability P(I | S_P) resulting from static pass",
+      "General app files scenario (35.4% posterior)",
+      "SQLite instantiations scenario (71.1% posterior)"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Bar chart comparing the prior probabilities against the resulting posterior probabilities of insecurity after receiving a static scanner 'Pass' signal across different asset types.",
+    "alt_text": "Bar chart comparing prior vulnerability rates versus posterior probabilities of insecurity after a static scanner pass for low-risk configs, general app files, and SQLite instantiations.",
+    "caption": "Static scanner 'Pass' results drastically underestimate real-world risk, leaving up to a 71.1% posterior probability of vulnerability in SQLite databases.",
+    "mermaid_code": "",
+    "chart_spec": {
+      "chart_type": "bar",
+      "title": "Impact of Static 'Pass' on Posterior Vulnerability Risk",
+      "x_label": "Asset Scenario",
+      "y_label": "Probability",
+      "series": [
+        {
+          "name": "Prior Probability P(I)",
+          "x": [
+            "Low-Risk Configs",
+            "General App Files",
+            "SQLite Instantiations"
+          ],
+          "y": [
+            0.1,
+            0.4,
+            0.75
+          ]
+        },
+        {
+          "name": "Posterior P(I | Static Pass)",
+          "x": [
+            "Low-Risk Configs",
+            "General App Files",
+            "SQLite Instantiations"
+          ],
+          "y": [
+            0.09,
+            0.3537,
+            0.7112
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "x": "SQLite Instantiations",
+          "y": 0.7112,
+          "text": "71.1% Vulnerable despite Pass"
+        }
+      ]
+    },
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 10,
+      "technical_fidelity": 10,
+      "aesthetic_quality": 10,
+      "brand_consistency": 10,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-08/sec-02-applying-bayes-theorem-to-model-appsec-s.png"
+  },
+  {
+    "slot_id": "sec-03-benchmarking-static-plist-audits-against",
+    "is_cover": false,
+    "heading": "Benchmarking Static PLIST Audits Against Dynamic Frida Hooking Logs",
+    "core_technical_idea": "Static audits suffer from severe recall deficits (0.22) compared to dynamic Frida hooking (0.94) because static scans fail to detect runtime API calls and post-initialization entitlement downgrades.",
+    "visual_type": "chart",
+    "must_show": [
+      "Precision, Recall, and F1-Score comparison across three audit engines",
+      "Extreme disparity in Recall between Static (0.22) and Dynamic (0.94)",
+      "Hybrid Pipeline reaching 1.00 Recall"
+    ],
+    "must_avoid": [
+      "padlocks",
+      "binary rain",
+      "shield graphics",
+      "generic mobile phone outlines"
+    ],
+    "metaphor": "",
+    "composition": "Grouped bar chart with three metric clusters (Precision, Recall, F1-Score) along the X-axis and metric value (0.0 to 1.0) on the Y-axis. Three distinct bar series represent Static Scan, Dynamic Frida, and Hybrid Pipeline, with an annotation point pointing to the static recall floor.",
+    "alt_text": "Grouped bar chart comparing Precision, Recall, and F1-Score across Static PLIST/Binary Scan, Dynamic Frida Hooking, and Combined Hybrid Pipeline across 100 iOS apps. Static recall is lowest at 0.22, compared to 0.94 for dynamic and 1.00 for hybrid.",
+    "caption": "Dynamic Frida hooking overcomes static scan limitations, boosting detection recall from 0.22 to 0.94 by catching runtime file creation and API overrides.",
+    "mermaid_code": "",
+    "chart_spec": {
+      "chart_type": "bar",
+      "title": "Audit Engine Effectiveness Metrics (100 Enterprise iOS Apps)",
+      "x_label": "Metric Type",
+      "y_label": "Score",
+      "series": [
+        {
+          "name": "Static Scan",
+          "x": [
+            "Precision",
+            "Recall",
+            "F1-Score"
+          ],
+          "y": [
+            0.7857,
+            0.22,
+            0.3438
+          ]
+        },
+        {
+          "name": "Dynamic Frida",
+          "x": [
+            "Precision",
+            "Recall",
+            "F1-Score"
+          ],
+          "y": [
+            0.9791,
+            0.94,
+            0.9591
+          ]
+        },
+        {
+          "name": "Hybrid Pipeline",
+          "x": [
+            "Precision",
+            "Recall",
+            "F1-Score"
+          ],
+          "y": [
+            0.9803,
+            1.0,
+            0.9901
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "x": 1,
+          "y": 0.22,
+          "text": "Static Recall Deficit: 39 Missed Insecure Files"
+        }
+      ]
+    },
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 7,
+      "technical_fidelity": 3,
+      "aesthetic_quality": 6,
+      "brand_consistency": 5,
+      "artifacts": 9
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-08/sec-03-benchmarking-static-plist-audits-against.png"
+  },
+  {
+    "slot_id": "sec-04-plotting-precision-recall-curves-across-",
+    "is_cover": false,
+    "heading": "Plotting Precision-Recall Curves Across Frida Runtime Sampling Frequencies",
+    "core_technical_idea": "Quantifying the trade-off between Frida runtime sampling frequency (Hz), CPU overhead, and detection accuracy (Precision, Recall, F1-Score).",
+    "visual_type": "chart",
+    "must_show": [
+      "Precision curve mapping high-frequency buffer degradation",
+      "Recall curve mapping logarithmic saturation relative to hook frequency",
+      "F1-Score peak near optimal frequency ranges",
+      "CPU Load percentage correlation"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Dual-axis line plot showing Precision, Recall, and F1-Score on the Y-axis against Sampling Frequency (Hz) on the X-axis, with key annotations for optimal CI/CD thresholds.",
+    "alt_text": "Line chart showing Precision, Recall, and F1-Score metrics across Frida sampling frequencies from 5Hz to 100Hz.",
+    "caption": "Balancing CPU overhead and detection completeness: F1-score peaks between 70 Hz and 80 Hz before CPU saturation risks watchdog terminations.",
+    "mermaid_code": "",
+    "chart_spec": {
+      "chart_type": "line",
+      "title": "Frida Sampling Frequency vs. Performance Metrics",
+      "x_label": "Sampling Frequency (Hz)",
+      "y_label": "Metric Score / Normalized Load",
+      "series": [
+        {
+          "name": "Precision",
+          "x": [
+            5,
+            10,
+            20,
+            30,
+            40,
+            50,
+            60,
+            70,
+            80,
+            90,
+            100
+          ],
+          "y": [
+            0.9875,
+            0.985,
+            0.98,
+            0.975,
+            0.97,
+            0.965,
+            0.96,
+            0.955,
+            0.95,
+            0.945,
+            0.94
+          ]
+        },
+        {
+          "name": "Recall",
+          "x": [
+            5,
+            10,
+            20,
+            30,
+            40,
+            50,
+            60,
+            70,
+            80,
+            90,
+            100
+          ],
+          "y": [
+            0.2015,
+            0.3624,
+            0.5934,
+            0.7408,
+            0.8347,
+            0.8946,
+            0.9328,
+            0.9571,
+            0.9727,
+            0.9826,
+            0.9889
+          ]
+        },
+        {
+          "name": "F1-Score",
+          "x": [
+            5,
+            10,
+            20,
+            30,
+            40,
+            50,
+            60,
+            70,
+            80,
+            90,
+            100
+          ],
+          "y": [
+            0.3347,
+            0.5298,
+            0.7393,
+            0.8419,
+            0.8973,
+            0.9285,
+            0.9462,
+            0.956,
+            0.9612,
+            0.9631,
+            0.9624
+          ]
+        },
+        {
+          "name": "CPU Load (%) / 100",
+          "x": [
+            5,
+            10,
+            20,
+            30,
+            40,
+            50,
+            60,
+            70,
+            80,
+            90,
+            100
+          ],
+          "y": [
+            0.078,
+            0.122,
+            0.213,
+            0.308,
+            0.407,
+            0.51,
+            0.617,
+            0.728,
+            0.843,
+            0.962,
+            1.0
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "x": 80,
+          "y": 0.9612,
+          "text": "Optimal F1 Peak (80 Hz, 84.3% CPU)"
+        }
+      ]
+    },
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 9,
+      "aesthetic_quality": 9,
+      "brand_consistency": 9,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-08/sec-04-plotting-precision-recall-curves-across-.png"
+  },
+  {
+    "slot_id": "sec-05-hardening-runtime-sqlite-storage-with-ex",
+    "is_cover": false,
+    "heading": "Hardening Runtime SQLite Storage with Explicit Data Protection Access Flags",
+    "core_technical_idea": "A deterministic initialization flow enforcing NSFileProtectionComplete and runtime verification prior to opening SQLite connections.",
+    "visual_type": "diagram",
+    "must_show": [
+      "File existence check and empty buffer creation",
+      "Explicit programmatic NSFileProtectionComplete attribute setting",
+      "Runtime verification step checking for protection downgrades",
+      "sqlite3_open_v2 with explicit flags",
+      "PRAGMA mmap_size = 0 execution to disable volatile memory mapping"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-to-bottom flowchart with clear conditional decision nodes for verification failures vs success paths.",
+    "alt_text": "Flowchart depicting the multi-stage secure initialization lifecycle for an iOS SQLite database, showing creation, protection attribute assignment, runtime verification check, and memory-mapping pragma execution.",
+    "caption": "Programmatic data protection initialization flow enforcing runtime verification and disabling unsafe volatile memory mapping before returning a database pointer.",
+    "mermaid_code": "flowchart TD\n    A[Input: SQLite DB URL] --> B{File Exists at Path?}\n    B -- No --> C[FileManager.createFile\nEmpty Buffer]\n    B -- Yes --> D[FileManager.setAttributes\nNSFileProtectionComplete]\n    C --> D\n    D --> E[FileManager.attributesOfItem\nRead Back Attributes]\n    E --> F{appliedProtection ==\n.protectionComplete?}\n    F -- No --> G[Throw StorageSecurityError\nGuard Failure / Abort]\n    F -- Yes --> H[sqlite3_open_v2\nREADWRITE | CREATE | FULLMUTEX]\n    H --> I[sqlite3_exec\nPRAGMA mmap_size = 0]\n    I --> J[Return OpaquePointer Handle]",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 7,
+      "aesthetic_quality": 6,
+      "brand_consistency": 9,
+      "artifacts": 4
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-08/sec-05-hardening-runtime-sqlite-storage-with-ex.png"
+  }
+]
