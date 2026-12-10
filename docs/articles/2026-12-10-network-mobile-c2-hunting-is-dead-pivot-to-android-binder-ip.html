@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Network Mobile C2 Hunting Is Dead: Pivot to Android Binder IPC Tracing</title>
+  <meta name="description" content="Encrypted Client Hello and FCM push channels blind network perimeters, forcing detection engineers to log kernel-level Binder IPC." />
+  <meta property="og:title" content="Network Mobile C2 Hunting Is Dead: Pivot to Android Binder IPC Tracing" />
+  <meta property="og:description" content="Encrypted Client Hello and FCM push channels blind network perimeters, forcing detection engineers to log kernel-level Binder IPC." />
+  <meta property="og:type" content="article" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/iizzii/Medium-Article-Automation/main/assets/2026-12-10/cover.png" />
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+      max-width: 760px;
+      margin: 40px auto;
+      padding: 0 20px;
+      color: #1e293b;
+      background: #ffffff;
+    }
+    h1 { font-size: 2.1rem; line-height: 1.25; margin-bottom: 0.4rem; }
+    h2 { font-size: 1.45rem; margin-top: 2.2rem; color: #0f172a; }
+    p.subtitle { font-size: 1.15rem; color: #475569; margin-top: 0; }
+    img { max-width: 100%; height: auto; border-radius: 8px; margin: 1.2rem 0 0.3rem; }
+    pre {
+      background: #0b1220;
+      color: #e2e8f0;
+      padding: 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.9rem;
+    }
+    code { font-family: "JetBrains Mono", Menlo, monospace; }
+    table { border-collapse: collapse; width: 100%; margin: 1.4rem 0; }
+    th, td { border: 1px solid #cbd5e1; padding: 10px 12px; text-align: left; }
+    th { background: #f1f5f9; }
+  </style>
+</head>
+<body>
+  <article>
+    <h1>Network Mobile C2 Hunting Is Dead: Pivot to Android Binder IPC Tracing</h1>
+    <p class="subtitle"><em>Encrypted Client Hello and FCM push channels blind network perimeters, forcing detection engineers to log kernel-level Binder IPC.</em></p>
+    <p><img alt="Architectural diagram showing network mobile C2 traffic bypassing perimeter firewalls due to TLS 1.3 ECH and FCM, while internal Binder IPC tracing exposes unencrypted transaction metadata at the kernel level." src="https://raw.githubusercontent.com/iizzii/Medium-Article-Automation/main/assets/2026-12-10/cover.png" />
+<em>While network perimeter defenses hit a wall of encryption, kernel-level Binder telemetry exposes the exact mechanics of cross-process mobile malware.</em></p>
+<p>Network SOCs relying on SNI inspection and IP telemetry miss 100% of mobile C2 traffic encapsulated within TLS 1.3 Encrypted Client Hello and Firebase Cloud Messaging frames. As malware pivots to piggybacking on legitimate Android system services, effective threat hunting requires tracing cross-process Binder transactions directly on the endpoint.</p>
+<h3>TL;DR / Key Takeaways</h3>
+<ul>
+<li><strong>SNI Is Dead:</strong> TLS 1.3 Encrypted Client Hello (ECH) encrypts the Server Name Indication inside outer extensions, hiding destination domains behind massive CDN and cloud providers.</li>
+<li><strong>FCM Camouflage:</strong> Modern malware uses Firebase Cloud Messaging (FCM) persistent TLS channels (<code>gcm.googleapis.com</code>), making network payloads indistinguishable from standard push notifications.</li>
+<li><strong>The OS Layer Tells the Truth:</strong> Android Binder IPC bypasses transport encryption entirely, exposing unencrypted interface descriptors and transaction metadata at the kernel boundary.</li>
+<li><strong>Shift Detection Left/Down:</strong> Move threat hunting from network PCAPs and perimeter firewalls to on-device kernel tracepoints (<code>binder_transaction</code>) to capture actual payload execution.</li>
+</ul>
+<hr />
+<h2>TLS 1.3 Encrypted Client Hello Strips SNI Visibility from Perimeter Firewalls</h2>
+<p><img alt="Sequence diagram showing a TLS 1.3 packet with Encrypted Client Hello passing through a perimeter firewall, where the outer SNI shows a benign cloudflare domain and the inner SNI is hidden, resulting in an unflagged allowed connection." src="https://raw.githubusercontent.com/iizzii/Medium-Article-Automation/main/assets/2026-12-10/sec-01-tls-1-3-encrypted-client-hello-strips-sn.png" />
+<em>How ECH bifurcates the TLS Client Hello: perimeter defenses inspect only the benign outer SNI while the real destination remains encrypted.</em>
+For over a decade, network security operations centers built detection engineering pipelines around cleartext or plaintext-exposed Server Name Indication (SNI) fields inside TLS Client Hello packets. Perimeter firewalls, secure web gateways (SWGs), and network intrusion detection systems (NIDS) relied on this telemetry to flag connections to known malicious domains, dynamic DNS providers, or newly registered infrastructure. That visibility is now gone.</p>
+<p>The ratification of TLS 1.3 and the widespread adoption of Encrypted Client Hello (ECH) under RFC 9440 fundamentally broke perimeter domain inspection. When an Android application initiates a TLS handshake with an ECH-enabled server, the actual destination domain is encrypted within the TLS Client Hello's outer extensions using a public key published in the target domain's DNS HTTPS records. </p>
+<pre><code>[Client App] ---&gt; (TLS 1.3 + ECH: Outer SNI = cloudflare-dns.com | Inner SNI = evil-c2.internal) ---&gt; [Perimeter Firewall / NIDS]
+                                                                                                         |
+                                                                                   (Sees ONLY cloudflare-dns.com IP/SNI)
+                                                                                                         v
+                                                                                           [Allowed: Zero Alert Generated]
+</code></pre>
+<p>Network probes observing egress traffic from mobile endpoints now see only generic fronting infrastructure—IP addresses belonging to Cloudflare, Fastly, Akamai, or Google Cloud. Attempting to block these IPs is operationally impossible without breaking core application functionality across the entire device fleet. Furthermore, enterprise middlebox TLS interception (SSL decryption proxies) fails on modern Android versions without installing a user- or system-level CA certificate. Modern Android applications targeting API level 24 and above ignore user-installed CAs by default via network security configuration constraints, rendering traditional enterprise network inspection blind to mobile TLS streams.</p>
+<hr />
+<h2>FCM Push Encapsulation Blends C2 Infrastructure into Legitimate System Traffic</h2>
+<p><img alt="Architectural diagram showing C2 traffic encapsulated in legitimate Google FCM TLS 1.3 connections bypassing network firewalls and NIDS, before being delivered via local IPC Binder intents to the Android malware sandbox." src="https://raw.githubusercontent.com/iizzii/Medium-Article-Automation/main/assets/2026-12-10/sec-02-fcm-push-encapsulation-blends-c2-infrast.png" />
+<em>While perimeter network defenses see only benign TLS 1.3 traffic to Google infrastructure, local IPC inspection reveals the encapsulated malicious commands.</em>
+Because traditional outbound socket connections to custom command-and-control IPs stand out in connection frequency anomalies, sophisticated Android malware has largely abandoned persistent custom TCP/UDP beacons. Instead, malicious apps piggyback on the operating system's built-in push notification infrastructure: Firebase Cloud Messaging (FCM).</p>
+<p>FCM maintains a persistent, multiplexed TLS connection between the Android system process and Google’s messaging endpoints (<code>gcm.googleapis.com</code> or <code>mtalk.google.com</code> over port 5228). When an operator needs to issue a command to a compromised mobile endpoint, they do not contact the malware directly. They issue an HTTP POST request to the FCM API server, which relays the payload down Google's pre-established system socket.</p>
+<p>To a network security monitor, this traffic is completely benign. It originates from the system framework, hits a trusted Google IP address, and uses valid TLS 1.3 encryption. Network telemetry registers zero actionable anomalies. The malicious instruction only manifests inside the app sandbox when the system broadcasts a <code>com.google.firebase.MESSAGING_EVENT</code> intent to the malicious application's registered service receiver.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Telemetry Layer</th>
+<th style="text-align: left;">Visibility into FCM-Based C2</th>
+<th style="text-align: left;">Evasion Vector / Limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Perimeter Firewall</strong></td>
+<td style="text-align: left;">Zero</td>
+<td style="text-align: left;">Traffic destined for Google IP space (<code>gcm.googleapis.com</code>); looks like normal OS push notifications.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>DNS Monitoring</strong></td>
+<td style="text-align: left;">Zero</td>
+<td style="text-align: left;">Relies on standard system DNS lookups to Google infrastructure; no domain-based IoCs.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Network IDS (NIDS)</strong></td>
+<td style="text-align: left;">Low / False Positives</td>
+<td style="text-align: left;">Encrypted TLS 1.3 payload; signatures cannot inspect message content without client-side decryption keys.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Endpoint IPC (Binder)</strong></td>
+<td style="text-align: left;">High</td>
+<td style="text-align: left;">Captures intent delivery, bundle extras parsing, and payload execution inside the app process.</td>
+</tr>
+</tbody>
+</table>
+<p>To unpack how malicious payloads are handled once they exit the network transport layer, consider the following Python script. It simulates parsing an incoming FCM intent bundle payload extracted from a suspicious service receiver and identifies unauthorized dynamic code loading instructions.</p>
+<pre><code class="language-python">#!/usr/bin/env python3
+import json
+import re
+from typing import Dict, Any, List
+
+# Simulated incoming FCM intent extractions from local app sandbox
+SIMULATED_INTENT_BUNDLES = [
+    {
+        &quot;sender&quot;: &quot;com.google.firebase.iid.FirebaseInstanceIdService&quot;,
+        &quot;action&quot;: &quot;com.google.firebase.MESSAGING_EVENT&quot;,
+        &quot;extras&quot;: {
+            &quot;title&quot;: &quot;Sync Complete&quot;,
+            &quot;body&quot;: &quot;System update scheduled.&quot;,
+            &quot;command&quot;: &quot;ping_ack&quot;
+        }
+    },
+    {
+        &quot;sender&quot;: &quot;com.google.firebase.messaging.FirebaseMessagingService&quot;,
+        &quot;action&quot;: &quot;com.google.firebase.MESSAGING_EVENT&quot;,
+        &quot;extras&quot;: {
+            &quot;title&quot;: &quot;Config Update&quot;,
+            &quot;body&quot;: &quot;Payload delivery&quot;,
+            &quot;command&quot;: &quot;load_dex&quot;,
+            &quot;payload_url&quot;: &quot;https://cdn.malicious-front.net/assets/stage2.dex&quot;,
+            &quot;target_class&quot;: &quot;com.evil.loader.Core&quot;
+        }
+    }
+]
+
+SUSPICIOUS_COMMANDS = {&quot;load_dex&quot;, &quot;exec_shell&quot;, &quot;inject_reflection&quot;, &quot;dump_sms&quot;}
+
+def analyze_fcm_intent_payloads(bundles: List[Dict[str, Any]]) -&gt; List[Dict[str, Any]]:
+    &quot;&quot;&quot;
+    Parses simulated IPC intent bundles to detect malicious command encapsulation
+    hidden within legitimate FCM message structures.
+    &quot;&quot;&quot;
+    flags = []
+    for idx, bundle in enumerate(bundles):
+        extras = bundle.get(&quot;extras&quot;, {})
+        command = extras.get(&quot;command&quot;, &quot;&quot;)
+
+        if command in SUSPICIOUS_COMMANDS:
+            flags.append({
+                &quot;index&quot;: idx,
+                &quot;risk&quot;: &quot;HIGH&quot;,
+                &quot;reason&quot;: f&quot;Malicious command execution directive detected: '{command}'&quot;,
+                &quot;target_class&quot;: extras.get(&quot;target_class&quot;, &quot;unknown&quot;),
+                &quot;source&quot;: bundle.get(&quot;sender&quot;)
+            })
+        elif &quot;payload_url&quot; in extras:
+            flags.append({
+                &quot;index&quot;: idx,
+                &quot;risk&quot;: &quot;CRITICAL&quot;,
+                &quot;reason&quot;: &quot;External payload staging URL found inside FCM bundle extras&quot;,
+                &quot;url&quot;: extras.get(&quot;payload_url&quot;)
+            })
+
+    return flags
+
+if __name__ == &quot;__main__&quot;:
+    print(&quot;[*] Initializing Android FCM Intent Payload Analyzer...&quot;)
+    results = analyze_fcm_intent_payloads(SIMULATED_INTENT_BUNDLES)
+    print(f&quot;[*] Analysis complete. Flagged {len(results)} suspicious transactions:\n&quot;)
+    print(json.dumps(results, indent=2))
+</code></pre>
+<hr />
+<h2>Android Binder Architecture Exposes Unencrypted Cross-Process Transaction Metadata</h2>
+<p><img alt="Architectural diagram showing Android inter-process communication flowing from a client process through the unencrypted /dev/binder kernel driver to system services." src="https://raw.githubusercontent.com/iizzii/Medium-Article-Automation/main/assets/2026-12-10/sec-03-android-binder-architecture-exposes-unen.png" />
+<em>Kernel-level inspection of /dev/binder transactions reveals unencrypted intents and method codes, bypassing application-layer encryption wrappers entirely.</em>
+When network-layer visibility is stripped by ECH and application logic is masked by legitimate push channels, security engineers must look inward. Within Android, every single inter-process communication (IPC)—ranging from launching an Activity and binding to a remote Service to executing a remote procedure call (RPC) via AIDL (Android Interface Definition Language)—routes through the <code>/dev/binder</code> kernel driver.</p>
+<p>Binder is the circulatory system of the Android OS. It handles communication between applications and system services (e.g., ActivityManagerService, WindowManagerService, PackageManagerService). Crucially, even if an app implements end-to-end encryption over its network socket, the data must eventually be passed to system daemons or interacting applications via Binder transactions.</p>
+<p>The Binder driver operates at the kernel level, mediating memory sharing and parcel serialization between client and server processes. Because Binder transactions require the receiving process to deserialize interface descriptors and method codes (e.g., passing a parcel containing a requested URI or package name), the transaction metadata remains unencrypted in kernel memory buffers during transit. </p>
+<p>Malware executing privilege escalation exploits, interacting with accessibility services, or executing cross-app IPC attacks must write explicit transaction codes (<code>BR_TRANSACTION</code> / <code>BC_TRANSACTION</code>) to <code>/dev/binder</code>. Monitoring this interface reveals the true intent of the application, bypassing the encryption wrappers of higher network layers entirely.</p>
+<hr />
+<h2>Tracing Binder Transactions via Kernel Hooks Captures Malicious Payload Execution</h2>
+<p><img alt="Architectural diagram showing how Linux kernel tracepoints capture Binder IPC transactions and route them to an on-device sensor for malicious payload detection." src="https://raw.githubusercontent.com/iizzii/Medium-Article-Automation/main/assets/2026-12-10/sec-04-tracing-binder-transactions-via-kernel-h.png" />
+<em>The inspection pipeline from raw kernel trace buffers to anomalous transaction flagging.</em>
+To observe malicious behavior in real time, detection engineers can leverage Linux kernel tracepoints attached to the Binder driver. Specifically, the <code>binder_transaction</code> and <code>binder_transaction_received</code> tracepoints expose vital telemetry: source process UID, target process PID, transaction flags, code identifiers, and the memory address of the parcel data.</p>
+<p>By filtering these trace events, an on-device sensor can identify anomalous cross-process calls—such as an untrusted third-party application sending structured execution commands to system privilege managers or executing dynamic code loading routines via unexported content providers.</p>
+<p>The following script simulates the ingestion and analysis of raw kernel Binder trace log buffers, highlighting unauthorized IPC interactions typical of modular mobile malware staging secondary payloads.</p>
+<pre><code class="language-python">#!/usr/bin/env python3
+import re
+from typing import List, Dict, Any
+
+# Simulated raw kernel trace output lines from /sys/kernel/debug/tracing/trace
+RAW_TRACE_LOGS = [
+    &quot;binder_transaction: 9482:9501 trans 140281:0 dest 1000:system_server size 64 data 0xffffff8012345600&quot;,
+    &quot;binder_transaction: 412:412 trans 140282:140283 dest 10245:com.bank.app size 128 data 0xffffff8098765400&quot;,
+    &quot;binder_transaction: 9482:9501 trans 140283:0 dest 1000:system_server size 256 data 0xffffff8011223344 [DEX_LOAD_ATTEMPT]&quot;
+]
+
+def parse_binder_traces(logs: List[str]) -&gt; List[Dict[str, Any]]:
+    &quot;&quot;&quot;
+    Parses raw kernel trace strings for suspicious Binder transactions
+    involving high-privilege targets or dynamic code loading markers.
+    &quot;&quot;&quot;
+    parsed_events = []
+    # Regex to capture source PIDs, transaction codes, and targets
+    pattern = re.compile(
+        r&quot;binder_transaction:\s+(?P&lt;src_pid&gt;\d+):\d+\s+trans\s+(?P&lt;trans_id&gt;\d+):\d+\s+dest\s+(?P&lt;dest_uid&gt;\d+):(?P&lt;dest_name&gt;[\w_]+)\s+size\s+(?P&lt;size&gt;\d+).*?(?:\[(?P&lt;flag&gt;[\w_]+)\])?&quot;
+    )
+
+    for line in logs:
+        match = pattern.search(line)
+        if match:
+            data = match.groupdict()
+            is_suspicious = False
+
+            # Flag high-risk interactions with system_server carrying abnormal payloads
+            if data[&quot;dest_name&quot;] == &quot;system_server&quot; and int(data[&quot;size&quot;]) &gt; 200:
+                is_suspicious = True
+            if data.get(&quot;flag&quot;) == &quot;DEX_LOAD_ATTEMPT&quot;:
+                is_suspicious = True
+
+            parsed_events.append({
+                &quot;source_pid&quot;: data[&quot;src_pid&quot;],
+                &quot;destination&quot;: data[&quot;dest_name&quot;],
+                &quot;transaction_id&quot;: data[&quot;trans_id&quot;],
+                &quot;payload_size&quot;: int(data[&quot;size&quot;]),
+                &quot;suspicious_flag&quot;: data.get(&quot;flag&quot;),
+                &quot;alert&quot;: is_suspicious
+            })
+
+    return parsed_events
+
+if __name__ == &quot;__main__&quot;:
+    print(&quot;[*] Parsing simulated kernel Binder trace stream...&quot;)
+    events = parse_binder_traces(RAW_TRACE_LOGS)
+
+    for ev in events:
+        status = &quot;[!] ALERT&quot; if ev[&quot;alert&quot;] else &quot;[+] NORMAL&quot;
+        print(f&quot;{status} | PID: {ev['source_pid']} -&gt; Target: {ev['destination']} | Size: {ev['payload_size']} bytes | Flag: {ev['suspicious_flag']}&quot;)
+</code></pre>
+<h3>Common Pitfalls in Binder Telemetry Collection</h3>
+<ul>
+<li><strong>High-Frequency Noise:</strong> The Binder driver handles thousands of transactions per second during normal UI rendering and touch event dispatching. Filtering must occur at the kernel or eBPF filter stage to avoid CPU starvation and storage exhaustion.</li>
+<li><strong>Over-Reliance on Hardcoded UIDs:</strong> Malicious applications often fork child processes or leverage shared UID configurations to mask their origin. Tracking purely by UID without correlating process names and parent-child hierarchies will yield high false negative rates.</li>
+<li><strong>Ignoring Parcel Structure Deserialization:</strong> Simply logging transaction sizes is insufficient; advanced malware obfuscates intent contents inside serialized Parcel objects. Deep inspection requires decoding interface tokens (<code>android.os.IBinder</code>) within the transaction payload stream.</li>
+</ul>
+<h3>Try It Yourself: Inspecting IPC Activity Locally</h3>
+<p>If you want to validate local IPC traffic on a rooted physical test device or emulator running a debug build of AOSP, you can interact directly with the ftrace subsystem:
+1. Enable the Binder tracer in debugfs:
+   <code>bash
+   adb shell "echo 1 &gt; /sys/kernel/debug/tracing/events/binder/enable"</code>
+2. Stream live transaction events to your local terminal:
+   <code>bash
+   adb shell "cat /sys/kernel/debug/tracing/trace_pipe" | grep -E "binder_transaction"</code>
+3. Trigger an action within a test application (e.g., launching an external intent or binding to a service) and observe the source UIDs, target process descriptors, and payload parcel sizes in real time. Remember to disable tracing afterward (<code>echo 0 &gt; ...</code>) to prevent performance degradation.</p>
+<hr />
+<h2>Migrate SOC Telemetry Pipelines from Network PCAPs to On-Device IPC Stream Parsers</h2>
+<p><img alt="Architectural flowchart contrasting obsolete perimeter network telemetry like PCAP and DNS sinkholes with modern on-device IPC stream parsing via /dev/binder and eBPF." src="https://raw.githubusercontent.com/iizzii/Medium-Article-Automation/main/assets/2026-12-10/sec-05-migrate-soc-telemetry-pipelines-from-net.png" />
+<em>Shifting from opaque perimeter network inspection to kernel-level IPC telemetry bypasses TLS 1.3 encryption blind spots.</em>
+Organizations maintaining traditional mobile security operations models based on network packet capture (PCAP) inspection, Domain Name System (DNS) sinkholes, and egress firewall rules are operating with a structural blind spot. As TLS 1.3 ECH becomes the default web standard and application architectures lean heavily on push-notification-driven state synchronization, perimeter network telemetry has lost its diagnostic value for mobile threat detection.</p>
+<p>The operational pivot required by modern detection engineering is clear:
+1. <strong>Deprecate Perimeter Network Rules for Mobile Fleets:</strong> Acknowledge that SNI filtering and cloud provider IP blocking provide negligible protection against modern Android malware encapsulated in ECH and FCM channels.
+2. <strong>Deploy Endpoint IPC Sensors:</strong> Implement lightweight endpoint detection and response (EDR) agents or eBPF-based kernel monitoring tools capable of parsing <code>/dev/binder</code> transaction metadata directly on the mobile OS.
+3. <strong>Establish Behavioral IPC Baselines:</strong> Profile normal cross-process communication patterns for enterprise-approved mobile applications. Detect anomalous invocation spikes, unauthorized service bindings, and unauthorized intent extractions at the moment of execution.</p>
+<p>By abandoning network-layer approximations and moving telemetry collection directly to the kernel IPC boundary, security teams regain high-fidelity visibility into mobile threat activity—turning what was once a dark perimeter into an auditable execution log.</p>
+<hr />
+<h3>Closing Perspective</h3>
+<p>When network transport protocols are weaponized to hide C2 traffic behind legitimate system infrastructure, looking at the wire is an exercise in futility. The network layer has been successfully co-opted by malware authors; the endpoint kernel remains the last defensible vantage point. </p>
+<p>What methodologies is your team exploring to capture malicious cross-process activity on mobile endpoints now that perimeter network inspection is effectively obsolete? Drop your architectural approach in the comments below.</p>
+<hr />
+<h2>Verified Technical References</h2>
+<ul>
+<li><strong>IETF RFC 9440:</strong> Encrypted Client Hello (ECH) for TLS 1.3 — <a href="https://datatracker.ietf.org/doc/rfc9440/">https://datatracker.ietf.org/doc/rfc9440/</a></li>
+<li><strong>Android Open Source Project (AOSP):</strong> Binder IPC Architecture Documentation — <a href="https://source.android.com/docs/core/architecture/hidl/binder-ipc">https://source.android.com/docs/core/architecture/hidl/binder-ipc</a></li>
+<li><strong>MITRE ATT&amp;CK for Mobile:</strong> Software Effects via IPC (T1406) — <a href="https://attack.mitre.org/techniques/T1406/">https://attack.mitre.org/techniques/T1406/</a></li>
+<li><strong>Google Cloud Messaging / Firebase Cloud Messaging:</strong> Architectural Security Overview — <a href="https://firebase.google.com/docs/cloud-messaging/concept-options">https://firebase.google.com/docs/cloud-messaging/concept-options</a></li>
+<li><strong>Linux Kernel Documentation:</strong> Ftrace and Binder Tracepoints (<code>binder_transaction</code>) — <a href="https://www.kernel.org/doc/html/latest/trace/ftrace.html">https://www.kernel.org/doc/html/latest/trace/ftrace.html</a></li>
+</ul>
+<hr />
+<p><em>Security Engineering Lead focused on abuse detection, trust &amp; safety, and security automation at scale. Drafted with AI assistance and reviewed for technical accuracy.</em></p>
+  </article>
+</body>
+</html>

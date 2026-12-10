@@ -1,0 +1,224 @@
+[
+  {
+    "slot_id": "cover",
+    "is_cover": true,
+    "heading": "Network Mobile C2 Hunting Is Dead: Pivot to Android Binder IPC Tracing",
+    "core_technical_idea": "Contrast the total blindness of network perimeter interception against the clear visibility of unencrypted IPC transaction telemetry at the Android kernel boundary.",
+    "visual_type": "diagram",
+    "must_show": [
+      "TLS 1.3 ECH and FCM Traffic",
+      "Encrypted Network Perimeter",
+      "Android App Process",
+      "Android System Service",
+      "Kernel Binder IPC Boundary"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-to-bottom flow showing network traffic blocked or encrypted at the perimeter, transitioning down into the transparent internal kernel boundary where IPC transactions are exposed.",
+    "alt_text": "Architectural diagram showing network mobile C2 traffic bypassing perimeter firewalls due to TLS 1.3 ECH and FCM, while internal Binder IPC tracing exposes unencrypted transaction metadata at the kernel level.",
+    "caption": "While network perimeter defenses hit a wall of encryption, kernel-level Binder telemetry exposes the exact mechanics of cross-process mobile malware.",
+    "mermaid_code": "flowchart TD\n    subgraph Perimeter [\"Network Perimeter (Blind)\"]\n        A[\"Malware Mobile App\"] -->|\"TLS 1.3 ECH / FCM Push\"| B(\"Firewall / SOC PCAP\")\n        B -.->|\"100% Blind (Encrypted SNI & Payload)\"| C[\"Threat Detection Fails\"]\n    end\n\n    subgraph Kernel [\"On-Device Endpoint (Transparent)\"]\n        D[\"Malware Process\"] -->|\"Android Binder IPC Transaction\"| E[\"System Service Process\"]\n        E -->|\"Kernel Tracepoint: binder_transaction\"| F[\"Unencrypted Interface Descriptors & Metadata\"]\n    end\n\n    Perimeter ==>|\"Shift Detection Left / Down\"| Kernel",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 10,
+      "technical_fidelity": 10,
+      "aesthetic_quality": 9,
+      "brand_consistency": 9,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-10/cover.png"
+  },
+  {
+    "slot_id": "sec-01-tls-1-3-encrypted-client-hello-strips-sn",
+    "is_cover": false,
+    "heading": "TLS 1.3 Encrypted Client Hello Strips SNI Visibility from Perimeter Firewalls",
+    "core_technical_idea": "Encrypted Client Hello encrypts the inner destination SNI within outer extensions using a public key from DNS HTTPS records, concealing the true C2 domain from perimeter inspection while exposing only generic fronting infrastructure.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Client App",
+      "TLS 1.3 + ECH Packet structure",
+      "Outer SNI (cloudflare-dns.com)",
+      "Inner SNI (evil-c2.internal)",
+      "Perimeter Firewall / NIDS interception point",
+      "Allowed Traffic / Zero Alert Generated"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Horizontal sequence flow from left (Client Application) through the network boundary (Perimeter Firewall/NIDS) to the evaluation result (Allowed/Zero Alert).",
+    "alt_text": "Sequence diagram showing a TLS 1.3 packet with Encrypted Client Hello passing through a perimeter firewall, where the outer SNI shows a benign cloudflare domain and the inner SNI is hidden, resulting in an unflagged allowed connection.",
+    "caption": "How ECH bifurcates the TLS Client Hello: perimeter defenses inspect only the benign outer SNI while the real destination remains encrypted.",
+    "mermaid_code": "sequenceDiagram\n    autonumber\n    participant App as Client App\n    participant Wire as TLS 1.3 + ECH Packet\n    participant Firewall as Perimeter Firewall / NIDS\n    participant Internet as Destination (Cloudflare/C2)\n\n    App->>Wire: Construct Handshake (Outer SNI: cloudflare-dns.com | Inner SNI: evil-c2.internal)\n    Wire->>Firewall: Transmit Egress Traffic\n    Note over Firewall: Inspects plaintext Outer SNI only\n    Firewall->>Internet: Allowed: Zero Alert Generated\n    Note over Internet: Actual connection routed to evil-c2.internal",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 9,
+      "aesthetic_quality": 6,
+      "brand_consistency": 8,
+      "artifacts": 7
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-10/sec-01-tls-1-3-encrypted-client-hello-strips-sn.png"
+  },
+  {
+    "slot_id": "sec-02-fcm-push-encapsulation-blends-c2-infrast",
+    "is_cover": false,
+    "heading": "FCM Push Encapsulation Blends C2 Infrastructure into Legitimate System Traffic",
+    "core_technical_idea": "Demonstrate how C2 commands bypass network security controls by piggybacking on legitimate TLS 1.3 FCM connections to Google endpoints, manifesting as malicious intents only inside the local app sandbox.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Attacker C2 Infrastructure sending HTTP POST to FCM API",
+      "Trusted Google IP space (`gcm.googleapis.com` or `mtalk.google.com` over port 5228)",
+      "Perimeter Firewall / DNS / NIDS showing Zero or Low visibility due to TLS 1.3 encapsulation",
+      "Android System Process and persistent multiplexed system socket",
+      "Local IPC Binder delivery of `com.google.firebase.MESSAGING_EVENT` intent",
+      "Malicious App Sandbox catching the intent and exposing high endpoint visibility"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-down sequence and architecture flow showing the transition from uninspectable encrypted network transport to high-visibility local IPC inspection on the endpoint.",
+    "alt_text": "Architectural diagram showing C2 traffic encapsulated in legitimate Google FCM TLS 1.3 connections bypassing network firewalls and NIDS, before being delivered via local IPC Binder intents to the Android malware sandbox.",
+    "caption": "While perimeter network defenses see only benign TLS 1.3 traffic to Google infrastructure, local IPC inspection reveals the encapsulated malicious commands.",
+    "mermaid_code": "sequenceDiagram\n    autonumber\n    participant Attacker as Attacker C2 Server\n    participant FCM as Google FCM API (Port 5228)\n    participant Perimeter as Perimeter / NIDS (Zero Visibility)\n    participant OS as Android System Process\n    participant Sandbox as Malicious App Sandbox (High IPC Visibility)\n\n    Attacker->>FCM: HTTP POST (Command Payload)\n    Note over Attacker,FCM: Bypasses Firewall & DNS via legitimate TLS 1.3\n    FCM->>Perimeter: Encrypted TLS Traffic to gcm.googleapis.com\n    Perimeter-->OS: Multiplexed System Socket Relay\n    OS->>Sandbox: Broadcast com.google.firebase.MESSAGING_EVENT\n    Note over Sandbox: Endpoint IPC Binder extracts payload & triggers DEX load",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 8,
+      "aesthetic_quality": 7,
+      "brand_consistency": 9,
+      "artifacts": 8
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-10/sec-02-fcm-push-encapsulation-blends-c2-infrast.png"
+  },
+  {
+    "slot_id": "sec-03-android-binder-architecture-exposes-unen",
+    "is_cover": false,
+    "heading": "Android Binder Architecture Exposes Unencrypted Cross-Process Transaction Metadata",
+    "core_technical_idea": "The unencrypted transmission of IPC transaction metadata through the /dev/binder kernel driver between client apps, system services, and server processes, bypassing network-layer encryption.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Client Process executing AIDL or Intent",
+      "/dev/binder kernel driver mediating memory and parcel serialization",
+      "Unencrypted transaction metadata (BR_TRANSACTION / BC_TRANSACTION codes, URIs, package names)",
+      "Server Process / System Services (ActivityManagerService, WindowManagerService)"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-to-bottom system architecture data flow showing client app traversing the kernel driver interface down to system daemons, highlighting the interception point for metadata inspection.",
+    "alt_text": "Architectural diagram showing Android inter-process communication flowing from a client process through the unencrypted /dev/binder kernel driver to system services.",
+    "caption": "Kernel-level inspection of /dev/binder transactions reveals unencrypted intents and method codes, bypassing application-layer encryption wrappers entirely.",
+    "mermaid_code": "flowchart TD\n    subgraph Client[\"Client Process\"]\n        A[\"App Logic / AIDL RPC\"]\n        B[\"Parcel Serialization\"]\n    end\n\n    subgraph Kernel[\"Android Kernel\"]\n        C[\"/dev/binder Driver\"]\n        D[\"Unencrypted Metadata Buffer\\n(BR_TRANSACTION / BC_TRANSACTION)\"]\n    end\n\n    subgraph Server[\"Server Process / System Services\"]\n        E[\"ActivityManagerService /\nWindowManagerService\"]\n        F[\"Interface Descriptors & Method Codes\"]\n    end\n\n    A --> B\n    B -->|Explicit Transaction Codes| C\n    C --> D\n    D -->|Kernel Memory Transit| E\n    E --> F\n\n    style D fill:#f9f,stroke:#333,stroke-width:2px\n    style C fill:#bbf,stroke:#333,stroke-width:1px",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 10,
+      "technical_fidelity": 10,
+      "aesthetic_quality": 9,
+      "brand_consistency": 9,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-10/sec-03-android-binder-architecture-exposes-unen.png"
+  },
+  {
+    "slot_id": "sec-04-tracing-binder-transactions-via-kernel-h",
+    "is_cover": false,
+    "heading": "Tracing Binder Transactions via Kernel Hooks Captures Malicious Payload Execution",
+    "core_technical_idea": "Kernel-level tracepoints intercept raw Binder IPC transactions to detect unauthorized cross-process calls and dynamic payload staging.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Linux kernel tracepoints binder_transaction and binder_transaction_received",
+      "Source process PID and target system_server/com.bank.app",
+      "On-device sensor filtering stage",
+      "DEX_LOAD_ATTEMPT flag and anomalous payload size alerts"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-to-bottom pipeline flow showing raw kernel trace generation, eBPF/kernel-level filtering, parsing logic, and security alert classification.",
+    "alt_text": "Architectural diagram showing how Linux kernel tracepoints capture Binder IPC transactions and route them to an on-device sensor for malicious payload detection.",
+    "caption": "The inspection pipeline from raw kernel trace buffers to anomalous transaction flagging.",
+    "mermaid_code": "flowchart TD\n    A[\"/sys/kernel/debug/tracing/trace\"] --> B[\"Kernel Tracepoints: binder_transaction\"]\n    B --> C[\"Raw IPC Log Buffer\"]\n    C --> D{\"On-Device Sensor Filter\"}\n    D -->|High-Frequency Noise| E[\"Discard / Ignore\"]\n    D -->|Anomalous Call / Size > 200| F[\"Parse Target & Payload\"]\n    F --> G{\"DEX_LOAD_ATTEMPT Flag?\"}\n    G -->|Yes| H[\"[!] ALERT: Staged Payload Execution\"]\n    G -->|No| I[\"[+] NORMAL: Standard IPC Transaction\"]",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 0,
+      "technical_fidelity": 8,
+      "aesthetic_quality": 8,
+      "brand_consistency": 9,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-10/sec-04-tracing-binder-transactions-via-kernel-h.png"
+  },
+  {
+    "slot_id": "sec-05-migrate-soc-telemetry-pipelines-from-net",
+    "is_cover": false,
+    "heading": "Migrate SOC Telemetry Pipelines from Network PCAPs to On-Device IPC Stream Parsers",
+    "core_technical_idea": "Transitioning mobile threat telemetry from blind perimeter network inspection (PCAP/DNS) to high-fidelity on-device kernel IPC parsing (/dev/binder).",
+    "visual_type": "diagram",
+    "must_show": [
+      "Perimeter network layer (PCAP, DNS sinkholes, egress firewalls) with TLS 1.3 ECH and FCM blindness",
+      "Mobile OS kernel boundary",
+      "/dev/binder transaction metadata parser",
+      "Endpoint IPC sensors / eBPF monitoring",
+      "Behavioral IPC baselines and auditable execution log"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-to-bottom pipeline flow showing the shift from the dark perimeter network layer down to the auditable kernel IPC endpoint layer.",
+    "alt_text": "Architectural flowchart contrasting obsolete perimeter network telemetry like PCAP and DNS sinkholes with modern on-device IPC stream parsing via /dev/binder and eBPF.",
+    "caption": "Shifting from opaque perimeter network inspection to kernel-level IPC telemetry bypasses TLS 1.3 encryption blind spots.",
+    "mermaid_code": "flowchart TD\n    subgraph Obsolete_Perimeter [Perimeter Network Layer - Blind Spot]\n        A[TLS 1.3 ECH Traffic] --> B[PCAP & DNS Sinkholes]\n        C[FCM Channels] --> D[Egress Firewall Rules]\n    end\n\n    subgraph Modern_Endpoint [Endpoint Kernel Boundary]\n        E[/dev/binder Transaction Metadata] --> F[eBPF / EDR Sensors]\n        F --> G[Behavioral IPC Baselines]\n    end\n\n    Obsolete_Perimeter -.->|\"Diagnostic Value Lost\"| Modern_Endpoint\n    G --> H[Auditable Execution Log & Threat Detection]\n",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 5,
+      "technical_fidelity": 4,
+      "aesthetic_quality": 3,
+      "brand_consistency": 6,
+      "artifacts": 5
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-10/sec-05-migrate-soc-telemetry-pipelines-from-net.png"
+  }
+]
