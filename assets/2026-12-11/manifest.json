@@ -1,0 +1,252 @@
+[
+  {
+    "slot_id": "cover",
+    "is_cover": true,
+    "heading": "Securing On-Device LLM Tools via Abstract Syntax Tree Guardrails",
+    "core_technical_idea": "Pipeline architecture transforming vulnerable LLM JSON tool outputs into secure native execution through strict AST parsing and deterministic visitor validation.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Deep link / push notification input vector",
+      "Quantized 3-bit LLM (ExecuTorch / MediaPipe)",
+      "Raw JSON output interception",
+      "AST Parsing Pipeline",
+      "Deterministic AST Visitor Policies",
+      "Safe native method execution (Android Intents / iOS APIs)"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Linear horizontal or top-down data flow showing the untrusted input entering the model, generating raw JSON, passing through the security barrier of the AST validator, and finally reaching safe native OS execution.",
+    "alt_text": "Technical data flow diagram showing untrusted deep link inputs passing through an on-device LLM, outputting raw JSON that is intercepted and validated by an AST parsing pipeline before reaching native OS APIs.",
+    "caption": "The AST guardrail pipeline intercepts raw JSON tool calls from local LLMs, enforcing deterministic semantic validation before any native OS method is invoked.",
+    "mermaid_code": "flowchart TD\n    A[Untrusted Deep Link / Push Notification] -->|Injects Payload| B[On-Device LLM (ExecuTorch/MediaPipe)]\n    B -->|Raw JSON Tool Call| C{AST Validation Pipeline}\n    C -->|Bypass / Malformed| D[Drop & Block Execution]\n    C -->|Valid Visitor Policy (<0.4ms)| E[Safe Native OS Execution (Android Intents / iOS APIs)]\n    style A fill:#ffe6e6,stroke:#ff4d4d,stroke-width:2px\n    style B fill:#fff5e6,stroke:#ff9933,stroke-width:2px\n    style C fill:#e6f2ff,stroke:#3399ff,stroke-width:2px\n    style D fill:#ffe6e6,stroke:#ff4d4d,stroke-width:2px\n    style E fill:#e6ffcc,stroke:#33cc33,stroke-width:2px",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 7,
+      "technical_fidelity": 5,
+      "aesthetic_quality": 5,
+      "brand_consistency": 9,
+      "artifacts": 6
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-11/cover.png"
+  },
+  {
+    "slot_id": "sec-01-anatomy-of-insecure-tool-use-in-on-devic",
+    "is_cover": false,
+    "heading": "Anatomy of Insecure Tool-Use in On-Device Mobile LLM Assistants",
+    "core_technical_idea": "The structural security vulnerability pathway from external untrusted inputs through local LLM tool execution to high-privilege native OS API calls.",
+    "visual_type": "diagram",
+    "must_show": [
+      "External Vector input source",
+      "Local LLM Runtime processing",
+      "Raw JSON string generation",
+      "Insecure parser boundary",
+      "OS API / Intents high privilege call",
+      "Native execution target"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Linear horizontal or top-down data flow showing the pipeline from untrusted vector injection to high-privilege OS native execution.",
+    "alt_text": "Technical flowchart demonstrating the insecure tool-use data path from external vectors like deep links into the local LLM runtime, generating raw JSON strings, passing through insecure parsers, and triggering high-privilege native OS APIs.",
+    "caption": "The exploitation pipeline: unvalidated LLM-generated JSON payloads bypass brittle regex filters to directly invoke privileged OS APIs.",
+    "mermaid_code": "flowchart TD\n    EV[External Vector\nDeep Link / Push / Scraping] -->|Injected Instructions| LLM[Local LLM Runtime\nExecuTorch / MediaPipe]\n    LLM -->|Untrusted Payload| JS[Raw JSON String]\n    JS -->|Bypasses Regex| IP[Insecure Parser]\n    IP -->|High Privilege Call| OS[OS API / Intents]\n    OS -->|Native Execution| NE[File System / SMS / Process]",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 10,
+      "technical_fidelity": 10,
+      "aesthetic_quality": 9,
+      "brand_consistency": 10,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-11/sec-01-anatomy-of-insecure-tool-use-in-on-devic.png"
+  },
+  {
+    "slot_id": "sec-02-parsing-raw-json-function-calls-into-abs",
+    "is_cover": false,
+    "heading": "Parsing Raw JSON Function Calls into Abstract Syntax Trees",
+    "core_technical_idea": "Transforming unstructured LLM JSON tool payloads into formal, verifiable Python AST nodes (`ast.Call`) to prevent injection attacks.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Raw JSON string input with dangerous file path",
+      "JSON parser step (`json.loads`)",
+      "AST construction components (`ast.Name` for tool, `ast.Constant` and `ast.keyword` for arguments)",
+      "Final structured `ast.Call` tree output"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-to-bottom pipeline layout showing deterministic transformation from unstructured text to a structured syntax tree.",
+    "alt_text": "Data flow diagram illustrating the conversion of a raw JSON LLM tool payload into a Python ast.Call object using an AST visitor pipeline.",
+    "caption": "Deterministic transformation pipeline replacing fuzzy string matching with formal AST node hierarchy construction.",
+    "mermaid_code": "flowchart TD\n    A[\"Raw JSON Payload (LLM Output)\"] --> B[\"json.loads() Parsing\"]\n    B --> C[\"Extract 'tool' and 'arguments'\"]\n    C --> D[\"Build ast.Name(id=func_name)\"]\n    C --> E[\"Map arguments to ast.Constant & ast.keyword\"]\n    D --> F[\"Assemble into ast.Call Node\"]\n    E --> F\n    F --> G[\"Formal AST Visitor Analysis & Verification\"]\n\n    style A fill:#1e1e2e,stroke:#f38ba8,color:#cdd6f4\n    style G fill:#1e1e2e,stroke:#a6e3a1,color:#cdd6f4\n    style F fill:#313244,stroke:#89b4fa,color:#cdd6f4",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 9,
+      "aesthetic_quality": 9,
+      "brand_consistency": 9,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-11/sec-02-parsing-raw-json-function-calls-into-abs.png"
+  },
+  {
+    "slot_id": "sec-03-enforcing-deterministic-permission-bound",
+    "is_cover": false,
+    "heading": "Enforcing Deterministic Permission Boundaries with AST Visitors",
+    "core_technical_idea": "The step-by-step traversal and guardrail validation pipeline executed by the AST visitor on tool invocation payloads.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Tool invocation payload AST",
+      "NodeVisitor.visit_Call traversal",
+      "Dynamic call & authorization check",
+      "Argument schema & type assertion",
+      "Path traversal & normalization guard"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-down flowchart showing sequential security checkpoints from raw AST input to successful validation or SecurityValidationError.",
+    "alt_text": "Flowchart diagram illustrating the AST Visitor validation pipeline for tool invocations, covering call inspection, schema verification, type assertion, and path normalization guards.",
+    "caption": "Deterministic AST validation pipeline enforcing rigid schema boundaries and blocking path traversal before execution.",
+    "mermaid_code": "flowchart TD\n    A[Tool Invocation AST] --> B{visit_Call Node}\n    B -->|Not ast.Name| C[Raise SecurityValidationError: Dynamic call]\n    B -->|Name found| D{Tool in ALLOWED_SCHEMAS?}\n    D -->|No| E[Raise SecurityValidationError: Unauthorized]\n    D -->|Yes| F[Iterate Keywords & Validate Schema]\n    \n    F --> G{Is Constant Literal?}\n    G -->|No| H[Raise SecurityValidationError: Non-static value]\n    G -->|Yes| I{Type Assertion Check}\n    \n    I -->|Mismatch| J[Raise SecurityValidationError: Type confusion]\n    I -->|Match| K{Contains path/file?}\n    \n    K -->|Yes| L[os.path.abspath & Restricted Zone Check]\n    L -->|In Restricted Zone| M[Raise SecurityValidationError: Path Traversal]\n    L -->|Safe| N[Validation Passed]\n    K -->|No| N",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 10,
+      "technical_fidelity": 10,
+      "aesthetic_quality": 9,
+      "brand_consistency": 10,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-11/sec-03-enforcing-deterministic-permission-bound.png"
+  },
+  {
+    "slot_id": "sec-04-failure-mode-analysis-and-adversarial-ev",
+    "is_cover": false,
+    "heading": "Failure-Mode Analysis and Adversarial Evasion Vectors",
+    "core_technical_idea": "Mapping AST guardrail evasion vectors to their precise architectural countermeasures and parsing failure points",
+    "visual_type": "table_card",
+    "must_show": [
+      "Evasion Vector categories",
+      "Attack Mechanism details",
+      "AST Guardrail Countermeasures"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Clean structured table highlighting security evasion vectors alongside explicit mitigation boundaries.",
+    "alt_text": "Table comparing AST guardrail evasion vectors, attack mechanisms, and corresponding technical countermeasures.",
+    "caption": "Mapping adversarial evasion vectors directly to runtime AST guardrail countermeasures.",
+    "mermaid_code": "",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": {
+      "headers": [
+        "Evasion Vector",
+        "Attack Mechanism",
+        "AST Guardrail Countermeasure"
+      ],
+      "rows": [
+        [
+          "Recursive Argument Nesting",
+          "Deeply nested JSON arrays/objects targeting recursive parsers",
+          "Strict max-depth enforcement (N <= 3) during node visitation"
+        ],
+        [
+          "Null-Byte Path Injection",
+          "Safe path suffix appended after \\0 character",
+          "Strip control characters and sanitize input prior to string literal parsing"
+        ],
+        [
+          "Enum Boundary Violations",
+          "Out-of-bounds integer flags sent to native bitmask APIs",
+          "Validate numeric argument constants against strict boundary bounds"
+        ],
+        [
+          "Unicode Canonicalization Bypass",
+          "Homoglyphs bypass normal string match (/d\u0430ta vs /data)",
+          "NFKC Unicode normalization applied to all AST literal values before policy checks"
+        ]
+      ]
+    },
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 6,
+      "aesthetic_quality": 6,
+      "brand_consistency": 8,
+      "artifacts": 4
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-11/sec-04-failure-mode-analysis-and-adversarial-ev.png"
+  },
+  {
+    "slot_id": "sec-05-balancing-semantic-flexibility-with-stri",
+    "is_cover": false,
+    "heading": "Balancing Semantic Flexibility with Strict Validation Policies",
+    "core_technical_idea": "Enforcing AST-level structural policy checks and containment routines on local LLM tool execution payloads to block malicious injections while permitting valid requests.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Incoming Natural Language Prompt",
+      "Local LLM Inference",
+      "Raw Function Call Payload",
+      "AST Structural Policy Check",
+      "Execute Native Tool",
+      "Safe Fallback Routine with Context Reset and Telemetry"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-down hierarchical flowchart tracing the lifecycle of a tool execution payload from natural language input through AST validation, branching into execution or containment fallback.",
+    "alt_text": "Flowchart detailing the AST structural policy check pipeline, showing how raw function call payloads branch into native tool execution or safe fallback routines.",
+    "caption": "The AST validation gatekeeper: separating valid execution paths from prompt-injected payloads before they hit the secure runtime.",
+    "mermaid_code": "flowchart TD\n    A[Incoming Natural Language Prompt] --> B[Local LLM Inference]\n    B --> C[Raw Function Call Payload]\n    C --> D[AST Structural Policy Check]\n    D -->|Valid Node Tree| E[Execute Native Tool]\n    D -->|Invalid Node Tree| F[Safe Fallback Routine]\n    E --> G[Secure Mobile Runtime]\n    F --> H1[Immediate Execution Containment]\n    F --> H2[Context Reset: Wipe LLM Memory]\n    F --> H3[Generic Error & Telemetry Dispatch]",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 9,
+      "aesthetic_quality": 9,
+      "brand_consistency": 8,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-11/sec-05-balancing-semantic-flexibility-with-stri.png"
+  }
+]
