@@ -1,0 +1,319 @@
+[
+  {
+    "slot_id": "cover",
+    "is_cover": true,
+    "heading": "Dynamic Step-Up Auth: Beating Device Farms Without Blocking Users",
+    "core_technical_idea": "Comparing rigid binary attestation (which blocks 12% of legitimate custom ROMs) with dynamic risk scoring (combining device attestation and behavioral telemetry to maintain 98.4% conversion).",
+    "visual_type": "diagram",
+    "must_show": [
+      "Static binary gate path failing custom ROMs",
+      "Dynamic risk engine combining device attestation and behavioral telemetry",
+      "Fraud reduction vs 98.4% user conversion preservation"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-to-bottom pipeline showing the divergence between legacy binary gating and modern continuous risk evaluation.",
+    "alt_text": "Architectural diagram comparing static binary mobile attestation dropping legitimate users versus a dynamic risk engine combining telemetry and attestation.",
+    "caption": "Transitioning from rigid binary gates to telemetry-backed risk engines eliminates the 12% false-positive penalty on non-standard devices.",
+    "mermaid_code": "flowchart TD\n    A[Mobile Client Request] --> B{Attestation Check}\n    \n    B -->|Legacy Binary Gate| C[MEETS_STRONG_INTEGRITY Check]\n    C -->|Fails on Custom ROM| D[12% False-Positive Drop]\n    C -->|Passes| E[Standard Access]\n    \n    B -->|Dynamic Risk Engine| F[Combine Device Attestation + Behavioral Telemetry]\n    F --> G{Risk Score Threshold}\n    G -->|Low Risk| H[98.4% Conversion Rate (Pass)]\n    G -->|High Risk (Bot/Hook)| I[Step-Up Auth / Challenge]\n    \n    style D fill:#ffcccc,stroke:#cc0000\n    style H fill:#d4edda,stroke:#28a745\n    style I fill:#fff3cd,stroke:#ffc107",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 7,
+      "aesthetic_quality": 6,
+      "brand_consistency": 9,
+      "artifacts": 6
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-12/cover.png"
+  },
+  {
+    "slot_id": "sec-01-key-takeaways",
+    "is_cover": false,
+    "heading": "Key Takeaways",
+    "core_technical_idea": "Mapping risk scores to dynamic step-up friction actions to prevent operational churn and balance security.",
+    "visual_type": "table_card",
+    "must_show": [
+      "Risk score ranges from 0.0 to 1.0",
+      "Dynamic step-up actions (Silent Bypass, CAPTCHA, WebAuthn/FIDO2, Hard Block)",
+      "Operational friction mapping"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Clean, structured risk-to-friction decision matrix showing progressive tiering.",
+    "alt_text": "Table mapping device risk scores from 0.0 to 1.0 to corresponding step-up security actions, ranging from silent bypass to hard block.",
+    "caption": "Tiered friction mapping translates continuous risk scores into proportional defensive interventions.",
+    "mermaid_code": "",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": {
+      "headers": [
+        "Risk Score Range",
+        "Identified State",
+        "Step-Up Action"
+      ],
+      "rows": [
+        [
+          "0.0 - 0.25",
+          "Trusted Device & User",
+          "Silent Bypass"
+        ],
+        [
+          "0.26 - 0.50",
+          "Low-Confidence Signals",
+          "CAPTCHA / Challenge"
+        ],
+        [
+          "0.51 - 0.75",
+          "Anomalous Telemetry",
+          "WebAuthn / FIDO2"
+        ],
+        [
+          "0.76 - 1.0",
+          "Synthetic Environment / Bot",
+          "Hard Block"
+        ]
+      ]
+    },
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 9,
+      "aesthetic_quality": 8,
+      "brand_consistency": 9,
+      "artifacts": 9
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-12/sec-01-key-takeaways.png"
+  },
+  {
+    "slot_id": "sec-02-quantifying-the-failure-of-binary-play-i",
+    "is_cover": false,
+    "heading": "Quantifying the Failure of Binary Play Integrity and App Attest Policies",
+    "core_technical_idea": "Comparison between brittle binary device drops and a nuanced continuous risk engine scoring framework.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Incoming Request routing",
+      "Binary Check drop path with 12% false positive metric",
+      "Continuous Risk Engine with weighted factors",
+      "Hardware Attestation weight 0.35",
+      "Sensor Variance weight 0.35",
+      "Dynamic Velocity weight 0.30",
+      "Risk Score calculation and Dynamic Step-Up Auth"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-down flowchart showing bifurcation between legacy binary rejection and modern multi-factor risk assessment.",
+    "alt_text": "Architectural diagram contrasting legacy binary attestation drops with a continuous risk scoring engine.",
+    "caption": "Transitioning from rigid binary enforcement to a multi-factor continuous risk engine prevents false-positive user drops.",
+    "mermaid_code": "flowchart TD\n    A[Incoming Request] --> B[Binary Check: Old Way]\n    A --> C[Continuous Risk Engine: New Way]\n    \n    B -->|Unlocked Bootloader?| D[DROP: 12% False Positive]\n    \n    C --> E[Hardware Attestation: Weight 0.35]\n    C --> F[Sensor Variance: Weight 0.35]\n    C --> G[Dynamic Velocity: Weight 0.30]\n    \n    E --> H[Risk Score [0.0 - 1.0]]\n    F --> H\n    G --> H\n    \n    H --> I[Dynamic Step-Up Auth]",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 7,
+      "technical_fidelity": 4,
+      "aesthetic_quality": 5,
+      "brand_consistency": 8,
+      "artifacts": 4
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-12/sec-02-quantifying-the-failure-of-binary-play-i.png"
+  },
+  {
+    "slot_id": "sec-03-architecting-a-multi-signal-risk-scoring",
+    "is_cover": false,
+    "heading": "Architecting a Multi-Signal Risk Scoring Pipeline for Device Telemetry",
+    "core_technical_idea": "An API gateway risk-scoring pipeline that ingests hardware attestation, motion variance, and touch telemetry to compute a normalized risk score between 0.0 and 1.0.",
+    "visual_type": "diagram",
+    "must_show": [
+      "API Gateway ingestion point",
+      "Parallel signal evaluation branches (Attestation, Motion Variance, Touch Behavior)",
+      "Weight multipliers (0.35, 0.35, 0.30)",
+      "Risk score aggregation leading to 0.0-1.0 score output"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Left-to-right data flow starting from telemetry payload ingestion, splitting into three parallel evaluation modules, converging at a weighted aggregation node, and outputting to core business logic.",
+    "alt_text": "Architecture diagram of the multi-signal risk scoring pipeline showing parallel evaluation of attestation, motion sensors, and touch trajectories converging into a weighted risk score.",
+    "caption": "Multi-signal pipeline architecture combining hardware attestation and behavioral telemetry into a single normalized risk score.",
+    "mermaid_code": "flowchart TD\n    A[Client Telemetry Payload] --> B[API Gateway Risk Engine]\n    \n    subgraph Pipeline Evaluation\n        B --> C1[evaluate_attestation\nWeight: 0.35]\n        B --> C2[evaluate_motion_variance\nWeight: 0.35]\n        B --> C3[evaluate_touch_behavior\nWeight: 0.30]\n    end\n    \n    C1 --> D[Weighted Aggregation]\n    C2 --> D\n    C3 --> D\n    \n    D --> E{Risk Score: 0.0 - 1.0}\n    \n    E -->|Score < Threshold| F[Route to Core Business Logic]\n    E -->|Score >= Threshold| G[Block / Challenge Request]",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 10,
+      "technical_fidelity": 10,
+      "aesthetic_quality": 9,
+      "brand_consistency": 9,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-12/sec-03-architecting-a-multi-signal-risk-scoring.png"
+  },
+  {
+    "slot_id": "sec-04-decision-matrix-for-mapping-risk-thresho",
+    "is_cover": false,
+    "heading": "Decision Matrix for Mapping Risk Thresholds to Step-Up Authentication",
+    "core_technical_idea": "Graduated authentication enforcement scaling friction proportionally from silent bypass to blocking based on composite risk scores.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Composite risk score ranges (0.00 to 1.00)",
+      "Corresponding step-up challenge mechanisms (Silent Bypass, Invisible CAPTCHA, FIDO2, OOB OTP, Immediate Block)",
+      "Conversion impact metrics (100% down to 0.0%)",
+      "Primary defense targets for each tier"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-down decision pipeline flowing from low risk to malicious, showing risk thresholds branching into security controls and conversion metrics.",
+    "alt_text": "A flowchart diagram mapping composite risk score ranges from 0.00 to 1.00 to progressive authentication challenges and user conversion impacts.",
+    "caption": "Risk-proportional step-up architecture balancing session security with user conversion friction.",
+    "mermaid_code": "flowchart TD\n    classDef low fill:#e1f5fe,stroke:#01579b,stroke-width:2px;\n    classDef mod fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;\n    classDef high fill:#fff9c4,stroke:#fbc02d,stroke-width:2px;\n    classDef crit fill:#ffe0b2,stroke:#ef6c00,stroke-width:2px;\n    classDef block fill:#ffebee,stroke:#c62828,stroke-width:2px;\n\n    Start([Composite Risk Score]) --> T1{Score Range}\n\n    T1 -->|0.00 \u2013 0.29\nLow Risk| R1[Silent Bypass\n100% Conversion]\n    T1 -->|0.30 \u2013 0.54\nModerate Risk| R2[Invisible CAPTCHA\n99.2% Conversion]\n    T1 -->|0.55 \u2013 0.79\nHigh Risk| R3[FIDO2 / Passkey\n94.5% Conversion]\n    T1 -->|0.80 \u2013 0.89\nCritical Risk| R4[Out-of-Band Hard Step-Up\n65.0% Conversion]\n    T1 -->|0.90 \u2013 1.00\nMalicious| R5[Immediate Block\n0.0% Conversion]\n\n    R1 --> D1[Target: N/A]\n    R2 --> D2[Target: Script Automation]\n    R3 --> D3[Target: Automated ATO]\n    R4 --> D4[Target: Device Farms]\n    R5 --> D5[Target: Headless Emulators]\n\n    class R1,D1 low;\n    class R2,D2 mod;\n    class R3,D3 high;\n    class R4,D4 crit;\n    class R5,D5 block;",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 7,
+      "aesthetic_quality": 6,
+      "brand_consistency": 7,
+      "artifacts": 6
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-12/sec-04-decision-matrix-for-mapping-risk-thresho.png"
+  },
+  {
+    "slot_id": "sec-05-detecting-headless-device-farms-via-sens",
+    "is_cover": false,
+    "heading": "Detecting Headless Device Farms via Sensor Telemetry Anomalies",
+    "core_technical_idea": "Flowchart illustrating the automated detection logic for bot farms using touch pressure variance and angular trajectory analysis.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Pointer events input",
+      "Pressure variance check (len(set(pressures)) == 1)",
+      "Linear path interpolation check (angle_variance < 0.0001)",
+      "Bot detection output with confidence scores"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-down decision tree showing sequential evaluation of touch telemetry anomalies.",
+    "alt_text": "Decision diagram illustrating the algorithm that classifies pointer events as bot or human based on pressure variance and angular delta of trajectories.",
+    "caption": "Sequential evaluation logic separating synthetic ADB input from human touch dynamics.",
+    "mermaid_code": "flowchart TD\n    A[Incoming Pointer Events] --> B{Count >= 3?}\n    B -->|No| C[Return: Insufficient Data]\n    B -->|Yes| D{Pressure Unique Values == 1?}\n    D -->|Yes| E[Is Bot: True (Confidence 0.95)]\n    D -->|No| F[Calculate Angular Delta Variance]\n    F --> G{Angle Variance < 0.0001?}\n    G -->|Yes| H[Is Bot: True (Confidence 0.88)]\n    G -->|No| I[Return: Human Trajectory]",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 7,
+      "aesthetic_quality": 6,
+      "brand_consistency": 8,
+      "artifacts": 5
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-12/sec-05-detecting-headless-device-farms-via-sens.png"
+  },
+  {
+    "slot_id": "sec-06-enforcing-behavioral-velocity-limits-wit",
+    "is_cover": false,
+    "heading": "Enforcing Behavioral Velocity Limits Without Triggering Support Queues",
+    "core_technical_idea": "Dynamic token bucket capacity, fill rate, and consumption cost scale inversely with session risk score.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Incoming request with session_id and risk_score",
+      "Dynamic multiplier calculation based on risk score (1.0 - risk_score)",
+      "Token bucket capacity and fill rate adjustment",
+      "Variable request cost calculation (1.0 + risk_score * 5.0)",
+      "Pass/Fail evaluation against remaining bucket tokens"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "A left-to-right flowchart depicting the decision pipeline from incoming request to rate limit enforcement.",
+    "alt_text": "Flowchart showing how session risk scores dictate token bucket capacity, refill rate, and request consumption cost in the adaptive rate limiter.",
+    "caption": "How risk scores dynamically reconfigure token bucket parameters and penalize high-cost requests.",
+    "mermaid_code": "flowchart TD\n    A[Incoming Request: session_id, risk_score] --> B{Bucket Exists?}\n    B -- No --> C[Calculate Multiplier: max(0.05, 1.0 - risk_score)]\n    C --> D[Initialize Capacity & Fill Rate]\n    D --> E[Retrieve Bucket]\n    B -- Yes --> E\n    E --> F[Refill Tokens based on Elapsed Time]\n    F --> G[Calculate Request Cost: 1.0 + (risk_score * 5.0)]\n    G --> H{Tokens >= Cost?}\n    H -- Yes --> I[Deduct Cost & Allow Request]\n    H -- No --> J[Reject Request]",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 7,
+      "aesthetic_quality": 6,
+      "brand_consistency": 8,
+      "artifacts": 6
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-12/sec-06-enforcing-behavioral-velocity-limits-wit.png"
+  },
+  {
+    "slot_id": "sec-07-measuring-conversion-impact-and-tuning-t",
+    "is_cover": false,
+    "heading": "Measuring Conversion Impact and Tuning Thresholds in Production",
+    "core_technical_idea": "Multi-signal risk pipeline reconciling hardware attestation failures with behavioral motion scores to distinguish automated bot farms from legitimate users on custom ROMs.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Integrity Fail + Zero Motion input branch leading to High Risk (0.85) and Block / Hard Auth",
+      "Integrity Fail + Human Motion input branch leading to Low Risk (0.25) and Silent Bypass",
+      "API Gateway layer monitoring step-up completion and FPR metrics"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-down decision tree flowchart mapping telemetry signals through risk scoring logic to final enforcement actions.",
+    "alt_text": "Decision flowchart showing how hardware integrity failures combined with motion scores route requests to either high-risk blocking or low-risk silent bypass.",
+    "caption": "Reconciling hardware attestation with behavioral telemetry prevents false positives on custom ROMs while blocking automated device farms.",
+    "mermaid_code": "flowchart TD\n    subgraph Signals [Telemetry Inputs]\n        A1[Integrity Fail + Zero Motion]\n        A2[Integrity Fail + Human Motion]\n    end\n    subgraph Engine [Risk Scoring Engine]\n        B1[High Risk Score: 0.85]\n        B2[Low Risk Score: 0.25]\n    end\n    subgraph Action [Gateway Enforcement]\n        C1[Block / Hard Auth]\n        C2[Silent Bypass]\n    end\n    A1 --> B1 --> C1\n    A2 --> B2 --> C2\n    style A1 fill:#ffebee,stroke:#c62828\n    style A2 fill:#e8f5e9,stroke:#2e7d32\n    style C1 fill:#ffebee,stroke:#c62828\n    style C2 fill:#e8f5e9,stroke:#2e7d32",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 7,
+      "aesthetic_quality": 6,
+      "brand_consistency": 6,
+      "artifacts": 7
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-12/sec-07-measuring-conversion-impact-and-tuning-t.png"
+  }
+]

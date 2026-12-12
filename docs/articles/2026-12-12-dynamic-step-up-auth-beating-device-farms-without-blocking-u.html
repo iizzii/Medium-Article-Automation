@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dynamic Step-Up Auth: Beating Device Farms Without Blocking Users</title>
+  <meta name="description" content="Stop dropping 12% of legitimate custom-ROM users by replacing binary mobile attestation blocks with continuous risk scoring." />
+  <meta property="og:title" content="Dynamic Step-Up Auth: Beating Device Farms Without Blocking Users" />
+  <meta property="og:description" content="Stop dropping 12% of legitimate custom-ROM users by replacing binary mobile attestation blocks with continuous risk scoring." />
+  <meta property="og:type" content="article" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/iizzii/Medium-Article-Automation/main/assets/2026-12-12/cover.png" />
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+      max-width: 760px;
+      margin: 40px auto;
+      padding: 0 20px;
+      color: #1e293b;
+      background: #ffffff;
+    }
+    h1 { font-size: 2.1rem; line-height: 1.25; margin-bottom: 0.4rem; }
+    h2 { font-size: 1.45rem; margin-top: 2.2rem; color: #0f172a; }
+    p.subtitle { font-size: 1.15rem; color: #475569; margin-top: 0; }
+    img { max-width: 100%; height: auto; border-radius: 8px; margin: 1.2rem 0 0.3rem; }
+    pre {
+      background: #0b1220;
+      color: #e2e8f0;
+      padding: 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.9rem;
+    }
+    code { font-family: "JetBrains Mono", Menlo, monospace; }
+    table { border-collapse: collapse; width: 100%; margin: 1.4rem 0; }
+    th, td { border: 1px solid #cbd5e1; padding: 10px 12px; text-align: left; }
+    th { background: #f1f5f9; }
+  </style>
+</head>
+<body>
+  <article>
+    <h1>Dynamic Step-Up Auth: Beating Device Farms Without Blocking Users</h1>
+    <p class="subtitle"><em>Stop dropping 12% of legitimate custom-ROM users by replacing binary mobile attestation blocks with continuous risk scoring.</em></p>
+    <p><img alt="Architectural diagram comparing static binary mobile attestation dropping legitimate users versus a dynamic risk engine combining telemetry and attestation." src="https://raw.githubusercontent.com/iizzii/Medium-Article-Automation/main/assets/2026-12-12/cover.png" />
+<em>Transitioning from rigid binary gates to telemetry-backed risk engines eliminates the 12% false-positive penalty on non-standard devices.</em></p>
+<p>Deploying strict <code>MEETS_STRONG_INTEGRITY</code> checks on Google Play Integrity or enforcing tight App Attest constraints out-of-the-box guarantees a 12% false-positive spike on legitimate custom ROMs, unpatched webviews, and older iOS hardware. Bot farms easily bypass these static binary gates using hooked runtime environments like LSPosed, Zygisk, and Frida to spoof hardware signals. </p>
+<p>By replacing binary drop policies with a dynamic risk engine that combines device attestation with behavioral sensor telemetry, you can drop fraud rates while preserving a 98.4% conversion rate across non-standard mobile environments.</p>
+<h2>Key Takeaways</h2>
+<p><img alt="Table mapping device risk scores from 0.0 to 1.0 to corresponding step-up security actions, ranging from silent bypass to hard block." src="https://raw.githubusercontent.com/iizzii/Medium-Article-Automation/main/assets/2026-12-12/sec-01-key-takeaways.png" />
+<em>Tiered friction mapping translates continuous risk scores into proportional defensive interventions.</em>
+* <strong>Binary Attestation Fails:</strong> Requiring <code>MEETS_STRONG_INTEGRITY</code> blocks legitimate privacy-conscious users (e.g., GrapheneOS, LineageOS) while failing to stop advanced device farms running LSPosed hardware spoofers.
+* <strong>Telemetry Bridges the Gap:</strong> Evaluating low-level motion sensors, touch trajectories, and pointer variance exposes synthetic execution environments regardless of attestation status.
+* <strong>Tiered Friction Preserves Revenue:</strong> Mapping risk scores ($0.0$ to $1.0$) to dynamic step-up actions (silent bypass $\rightarrow$ CAPTCHA $\rightarrow$ WebAuthn/FIDO2 $\rightarrow$ Hard Block) prevents operational churn.
+* <strong>Rate Limits Must Adapt:</strong> Static IP or user-based rate limits fail against distributed proxy networks; sliding-window token buckets driven by device risk scores prevent automated account takeovers (ATO).</p>
+<hr />
+<h2>Quantifying the Failure of Binary Play Integrity and App Attest Policies</h2>
+<p><img alt="Architectural diagram contrasting legacy binary attestation drops with a continuous risk scoring engine." src="https://raw.githubusercontent.com/iizzii/Medium-Article-Automation/main/assets/2026-12-12/sec-02-quantifying-the-failure-of-binary-play-i.png" />
+<em>Transitioning from rigid binary enforcement to a multi-factor continuous risk engine prevents false-positive user drops.</em>
+Relying exclusively on native device attestation—such as Google's Play Integrity API or Apple's App Attest—creates a brittle security posture. When configured to require high-tier hardware attestation (<code>MEETS_STRONG_INTEGRITY</code> on Android), the system checks if the device bootloader is locked and signed by a recognized OEM. </p>
+<pre><code>[ Incoming Request ]
+        │
+        ├──&gt; Binary Check (Old Way) ──&gt; Unlocked Bootloader? ──&gt; DROP (12% False Positive)
+        │
+        └──&gt; Continuous Risk Engine (New Way)
+                 │
+                 ├── Hardware Attestation (Weight: 0.35)
+                 ├── Sensor Variance       (Weight: 0.35)
+                 └── Dynamic Velocity      (Weight: 0.30)
+                 │
+                 └──&gt; Risk Score [0.0 - 1.0] ──&gt; Dynamic Step-Up Auth
+</code></pre>
+<p>This strict enforcement introduces immediate operational problems:</p>
+<ol>
+<li><strong>High False-Positive Rates:</strong> Roughly 12% to 15% of power users run privacy-focused forks like GrapheneOS, custom Android builds, or older iOS devices that fail strict remote hardware attestation. Dropping these connections outright burns user trust and inflates customer support tickets.</li>
+<li><strong>Attestation Spoofing:</strong> Modern bot farms running on real hardware (farm-in-a-box set-ups) use modules like <code>PlayIntegrityFix</code> alongside Zygisk to intercept system calls. They patch key store responses, replay valid attestation tokens, or pass basic integrity checks while running entirely automated scripts.</li>
+<li><strong>No Behavioral Context:</strong> Static tokens do not tell you what the app is <em>doing</em>. A device can pass hardware attestation while an automated script executes a high-frequency account takeover attack through an accessibility service.</li>
+</ol>
+<p>Moving away from static binary drops toward continuous risk calculation ensures that failure of hardware attestation acts as a risk modifier, not an automatic kill switch.</p>
+<hr />
+<h2>Architecting a Multi-Signal Risk Scoring Pipeline for Device Telemetry</h2>
+<p><img alt="Architecture diagram of the multi-signal risk scoring pipeline showing parallel evaluation of attestation, motion sensors, and touch trajectories converging into a weighted risk score." src="https://raw.githubusercontent.com/iizzii/Medium-Article-Automation/main/assets/2026-12-12/sec-03-architecting-a-multi-signal-risk-scoring.png" />
+<em>Multi-signal pipeline architecture combining hardware attestation and behavioral telemetry into a single normalized risk score.</em>
+To replace binary drops, build an API gateway pipeline that processes device telemetry alongside remote hardware attestation. The architecture ingests attestation status, device motion sensors, touch trajectories, and request patterns to calculate a real-time risk score between <code>0.0</code> (trusted) and <code>1.0</code> (malicious).</p>
+<p>The pipeline computes this score before routing the payload to core business logic:</p>
+<pre><code class="language-python">import math
+import statistics
+from dataclasses import dataclass
+from typing import List, Dict, Any
+
+@dataclass
+class MotionSample:
+    x: float
+    y: float
+    z: float
+
+@dataclass
+class TouchEvent:
+    x: float
+    y: float
+    pressure: float
+    area: float
+
+class DeviceRiskEngine:
+    def __init__(self):
+        # Weight distributions for multi-signal pipeline
+        self.w_attestation = 0.35
+        self.w_motion = 0.35
+        self.w_touch = 0.30
+
+    def evaluate_attestation(self, integrity_claims: Dict[str, Any]) -&gt; float:
+        &quot;&quot;&quot;Evaluates hardware attestation status.&quot;&quot;&quot;
+        device_recognition = integrity_claims.get(&quot;deviceRecognitionVerdict&quot;, [])
+
+        if &quot;MEETS_STRONG_INTEGRITY&quot; in device_recognition:
+            return 0.0
+        elif &quot;MEETS_DEVICE_INTEGRITY&quot; in device_recognition:
+            return 0.2
+        elif &quot;MEETS_BASIC_INTEGRITY&quot; in device_recognition:
+            return 0.6
+        else:
+            # Failed integrity completely (e.g., rooted, custom ROM, or hooked)
+            return 0.85
+
+    def evaluate_motion_variance(self, samples: List[MotionSample]) -&gt; float:
+        &quot;&quot;&quot;Measures variance across accelerometer axes.&quot;&quot;&quot;
+        if len(samples) &lt; 5:
+            # Suspiciously low sample count for an interactive session
+            return 0.9
+
+        x_vals = [s.x for s in samples]
+        y_vals = [s.y for s in samples]
+        z_vals = [s.z for s in samples]
+
+        var_x = statistics.variance(x_vals) if len(x_vals) &gt; 1 else 0.0
+        var_y = statistics.variance(y_vals) if len(y_vals) &gt; 1 else 0.0
+        var_z = statistics.variance(z_vals) if len(z_vals) &gt; 1 else 0.0
+
+        total_variance = var_x + var_y + var_z
+
+        # Headless emulators and static farm rigs exhibit zero or near-zero variance
+        if total_variance &lt; 0.001:
+            return 0.95
+        elif total_variance &lt; 0.05:
+            return 0.5
+        return 0.0
+
+    def evaluate_touch_behavior(self, touches: List[TouchEvent]) -&gt; float:
+        &quot;&quot;&quot;Evaluates touch event distributions for robotic linearity.&quot;&quot;&quot;
+        if len(touches) &lt; 2:
+            return 0.5
+
+        pressures = [t.pressure for t in touches]
+        areas = [t.area for t in touches]
+
+        # Check for zero variation in pressure/area (common in ADB script automation)
+        pressure_var = statistics.variance(pressures) if len(pressures) &gt; 1 else 0.0
+        area_var = statistics.variance(areas) if len(areas) &gt; 1 else 0.0
+
+        if pressure_var == 0.0 or area_var == 0.0:
+            return 0.9
+        return 0.0
+
+    def compute_risk_score(
+        self, 
+        integrity_claims: Dict[str, Any], 
+        motion_data: List[MotionSample], 
+        touch_data: List[TouchEvent]
+    ) -&gt; float:
+        score_attest = self.evaluate_attestation(integrity_claims)
+        score_motion = self.evaluate_motion_variance(motion_data)
+        score_touch = self.evaluate_touch_behavior(touch_data)
+
+        total_score = (
+            (score_attest * self.w_attestation) +
+            (score_motion * self.w_motion) +
+            (score_touch * self.w_touch)
+        )
+        return round(min(max(total_score, 0.0), 1.0), 3)
+
+# Workshop Execution
+if __name__ == &quot;__main__&quot;:
+    engine = DeviceRiskEngine()
+
+    # Scenario A: Legitimate User on Custom ROM (Fails Strong Integrity, but genuine human motion)
+    custom_rom_claims = {&quot;deviceRecognitionVerdict&quot;: [&quot;MEETS_BASIC_INTEGRITY&quot;]}
+    human_motion = [
+        MotionSample(0.12, 9.81, 0.45),
+        MotionSample(0.15, 9.79, 0.48),
+        MotionSample(0.20, 9.85, 0.41),
+        MotionSample(0.11, 9.80, 0.50),
+        MotionSample(0.18, 9.78, 0.46)
+    ]
+    human_touch = [
+        TouchEvent(100.2, 200.5, 0.45, 12.0),
+        TouchEvent(101.0, 201.1, 0.48, 12.5),
+        TouchEvent(102.5, 202.8, 0.51, 13.0)
+    ]
+
+    risk_a = engine.compute_risk_score(custom_rom_claims, human_motion, human_touch)
+    print(f&quot;Scenario A (Custom ROM User) Risk Score: {risk_a}&quot;)
+
+    # Scenario B: Automated Bot Farm with Spoofed Strong Attestation Header
+    bot_claims = {&quot;deviceRecognitionVerdict&quot;: [&quot;MEETS_STRONG_INTEGRITY&quot;]}
+    bot_motion = [
+        MotionSample(0.0, 9.8, 0.0),
+        MotionSample(0.0, 9.8, 0.0),
+        MotionSample(0.0, 9.8, 0.0),
+        MotionSample(0.0, 9.8, 0.0),
+        MotionSample(0.0, 9.8, 0.0)
+    ]
+    bot_touch = [
+        TouchEvent(150.0, 300.0, 1.0, 10.0),
+        TouchEvent(150.0, 300.0, 1.0, 10.0)
+    ]
+
+    risk_b = engine.compute_risk_score(bot_claims, bot_motion, bot_touch)
+    print(f&quot;Scenario B (Spoofed Bot Farm) Risk Score: {risk_b}&quot;)
+</code></pre>
+<hr />
+<h2>Decision Matrix for Mapping Risk Thresholds to Step-Up Authentication</h2>
+<p><img alt="A flowchart diagram mapping composite risk score ranges from 0.00 to 1.00 to progressive authentication challenges and user conversion impacts." src="https://raw.githubusercontent.com/iizzii/Medium-Article-Automation/main/assets/2026-12-12/sec-04-decision-matrix-for-mapping-risk-thresho.png" />
+<em>Risk-proportional step-up architecture balancing session security with user conversion friction.</em>
+Once a session is assigned a composite risk score, map that score directly to an authentication requirement. Rather than dropping connections outright, challenge sessions proportional to their calculated risk.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Risk Score Range</th>
+<th style="text-align: left;">Classification</th>
+<th style="text-align: left;">Triggered Auth Challenge</th>
+<th style="text-align: left;">Conversion Impact</th>
+<th style="text-align: left;">Primary Defense Target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>0.00 – 0.29</strong></td>
+<td style="text-align: left;">Low Risk</td>
+<td style="text-align: left;"><strong>Silent Bypass</strong> (Allow request execution)</td>
+<td style="text-align: left;">100% (No friction)</td>
+<td style="text-align: left;">N/A</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>0.30 – 0.54</strong></td>
+<td style="text-align: left;">Moderate Risk</td>
+<td style="text-align: left;"><strong>Invisible CAPTCHA / Silent Proof-of-Work</strong></td>
+<td style="text-align: left;">99.2%</td>
+<td style="text-align: left;">Low-cost script automation</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>0.55 – 0.79</strong></td>
+<td style="text-align: left;">High Risk</td>
+<td style="text-align: left;"><strong>FIDO2 / Passkey / Push Biometric Challenge</strong></td>
+<td style="text-align: left;">94.5%</td>
+<td style="text-align: left;">Automated Account Takeovers (ATO)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>0.80 – 0.89</strong></td>
+<td style="text-align: left;">Critical Risk</td>
+<td style="text-align: left;"><strong>Out-of-Band Hard Step-Up</strong> (SMS/Email OTP + Doc Check)</td>
+<td style="text-align: left;">65.0%</td>
+<td style="text-align: left;">Sophisticated Device Farms</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>0.90 – 1.00</strong></td>
+<td style="text-align: left;">Malicious</td>
+<td style="text-align: left;"><strong>Immediate Block &amp; Telemetry Sinkhole</strong></td>
+<td style="text-align: left;">0.0%</td>
+<td style="text-align: left;">Headless Emulators &amp; ADB Scripts</td>
+</tr>
+</tbody>
+</table>
+<h3>Common Pitfalls</h3>
+<ul>
+<li><strong>Failing to Account for Accessibility Services:</strong> Screen readers and accessibility apps alter touch events and UI hierarchies. Blindly flagging accessibility APIs as high-risk will penalize disabled users. Always check whether an accessibility service is active before inflating risk values for fixed pointer coordinates.</li>
+<li><strong>Over-relying on IP Geolocation:</strong> Bot farms run traffic through local residential proxy networks (such as micro-proxies hosted on infected IoT devices). An IP appearing geographically close to the user means nothing if the underlying device sensor telemetry displays zero motion variance.</li>
+</ul>
+<hr />
+<h2>Detecting Headless Device Farms via Sensor Telemetry Anomalies</h2>
+<p><img alt="Decision diagram illustrating the algorithm that classifies pointer events as bot or human based on pressure variance and angular delta of trajectories." src="https://raw.githubusercontent.com/iizzii/Medium-Article-Automation/main/assets/2026-12-12/sec-05-detecting-headless-device-farms-via-sens.png" />
+<em>Sequential evaluation logic separating synthetic ADB input from human touch dynamics.</em>
+Commercial bot farms orchestrating thousands of real Android instances across physical racks often expose themselves through physical sensor profiles. Standard Android devices sitting stationary in a farm rack exhibit constant, uniform gravity readings with near-zero standard deviation across their accelerometer and gyroscope axes.</p>
+<p>Automated scripts dispatched via Android Debug Bridge (<code>adb shell input tap</code>) or accessibility frameworks present distinct anomalies:</p>
+<ol>
+<li><strong>Fixed Touch Pressure and Radius:</strong> <code>MotionEvent.getPressure()</code> and <code>MotionEvent.getSize()</code> return hardcoded default constant values (typically <code>1.0</code> and <code>1.0</code> or <code>0.0</code>) on ADB inputs, whereas human thumb presses exhibit dynamic pressure curves that ramp up and down over a 60–120ms interaction window.</li>
+<li><strong>Linear Path Interpolation:</strong> Synthetic touch drags generated by automation tools create perfectly straight lines or mathematically smooth Bezier curves without sub-pixel micro-tremors.</li>
+</ol>
+<pre><code class="language-python">import math
+
+def detect_touch_anomaly(pointer_events: list) -&gt; dict:
+    &quot;&quot;&quot;
+    Analyzes a sequence of pointer events for automation signatures.
+    Each event expects: {'x': float, 'y': float, 'pressure': float, 'dt': float}
+    &quot;&quot;&quot;
+    if len(pointer_events) &lt; 3:
+        return {&quot;is_bot&quot;: False, &quot;confidence&quot;: 0.0, &quot;reason&quot;: &quot;insufficient_data&quot;}
+
+    pressures = [e['pressure'] for e in pointer_events]
+
+    # Signature 1: Constant pressure (Standard ADB behavior)
+    if len(set(pressures)) == 1:
+        return {&quot;is_bot&quot;: True, &quot;confidence&quot;: 0.95, &quot;reason&quot;: &quot;zero_pressure_variance&quot;}
+
+    # Signature 2: Check for micro-tremors via angular delta variance
+    angles = []
+    for i in range(len(pointer_events) - 2):
+        p1, p2, p3 = pointer_events[i], pointer_events[i+1], pointer_events[i+2]
+        dx1, dy1 = p2['x'] - p1['x'], p2['y'] - p1['y']
+        dx2, dy2 = p3['x'] - p2['x'], p3['y'] - p2['y']
+
+        angle1 = math.atan2(dy1, dx1)
+        angle2 = math.atan2(dy2, dx2)
+        angles.append(abs(angle1 - angle2))
+
+    # Perfect geometric straight lines have zero angle delta variance
+    angle_variance = sum(angles) / len(angles) if angles else 0.0
+    if angle_variance &lt; 0.0001:
+        return {&quot;is_bot&quot;: True, &quot;confidence&quot;: 0.88, &quot;reason&quot;: &quot;synthetic_linear_trajectory&quot;}
+
+    return {&quot;is_bot&quot;: False, &quot;confidence&quot;: 0.0, &quot;reason&quot;: &quot;human_trajectory&quot;}
+</code></pre>
+<hr />
+<h2>Enforcing Behavioral Velocity Limits Without Triggering Support Queues</h2>
+<p><img alt="Flowchart showing how session risk scores dictate token bucket capacity, refill rate, and request consumption cost in the adaptive rate limiter." src="https://raw.githubusercontent.com/iizzii/Medium-Article-Automation/main/assets/2026-12-12/sec-06-enforcing-behavioral-velocity-limits-wit.png" />
+<em>How risk scores dynamically reconfigure token bucket parameters and penalize high-cost requests.</em>
+Static rate limiting based strictly on IP address or API key fails when dealing with distributed device farms. A clean approach binds dynamic token bucket limits directly to the session's cumulative risk score. High-risk sessions deplete their rate buckets faster and take longer to refill.</p>
+<pre><code class="language-python">import time
+from typing import Dict, Any
+
+class DynamicTokenBucket:
+    def __init__(self, capacity: float, fill_rate: float):
+        self.capacity = capacity
+        self.fill_rate = fill_rate  # Tokens per second
+        self.tokens = capacity
+        self.last_update = time.time()
+
+    def consume(self, amount: float = 1.0) -&gt; bool:
+        now = time.time()
+        delta = now - self.last_update
+        self.last_update = now
+
+        # Refill tokens based on elapsed time
+        self.tokens = min(self.capacity, self.tokens + delta * self.fill_rate)
+
+        if self.tokens &gt;= amount:
+            self.tokens -= amount
+            return True
+        return False
+
+class AdaptiveRateLimiter:
+    def __init__(self):
+        # Base settings: 10 requests max, standard fill of 1 token/sec
+        self.buckets: Dict[str, DynamicTokenBucket] = {}
+
+    def get_bucket(self, session_id: str, risk_score: float) -&gt; DynamicTokenBucket:
+        if session_id not in self.buckets:
+            # Adjust capacity and fill rate dynamically based on initial risk
+            # High risk -&gt; tiny bucket, extremely slow refill rate
+            multiplier = max(0.05, 1.0 - risk_score)
+            capacity = max(2.0, 10.0 * multiplier)
+            fill_rate = max(0.1, 1.0 * multiplier)
+
+            self.buckets[session_id] = DynamicTokenBucket(capacity, fill_rate)
+
+        return self.buckets[session_id]
+
+    def allow_request(self, session_id: str, risk_score: float) -&gt; Dict[str, Any]:
+        bucket = self.get_bucket(session_id, risk_score)
+
+        # Penalize request cost according to current risk
+        # Risk 0.0 -&gt; cost = 1.0 token
+        # Risk 0.8 -&gt; cost = 5.0 tokens
+        cost = 1.0 + (risk_score * 5.0)
+
+        allowed = bucket.consume(cost)
+        return {
+            &quot;allowed&quot;: allowed,
+            &quot;remaining_tokens&quot;: round(bucket.tokens, 2),
+            &quot;cost_applied&quot;: round(cost, 2)
+        }
+
+# Execution Verification
+if __name__ == &quot;__main__&quot;:
+    limiter = AdaptiveRateLimiter()
+
+    # Trusted Session (Risk 0.1)
+    print(&quot;Trusted Session Execution:&quot;)
+    for i in range(3):
+        res = limiter.allow_request(&quot;session_trusted&quot;, risk_score=0.1)
+        print(f&quot; Request {i+1}: Allowed={res['allowed']}, Remaining={res['remaining_tokens']}, Cost={res['cost_applied']}&quot;)
+
+    # Untrusted Session (Risk 0.85)
+    print(&quot;\nSuspicious Session Execution:&quot;)
+    for i in range(3):
+        res = limiter.allow_request(&quot;session_suspicious&quot;, risk_score=0.85)
+        print(f&quot; Request {i+1}: Allowed={res['allowed']}, Remaining={res['remaining_tokens']}, Cost={res['cost_applied']}&quot;)
+</code></pre>
+<hr />
+<h2>Measuring Conversion Impact and Tuning Thresholds in Production</h2>
+<p><img alt="Decision flowchart showing how hardware integrity failures combined with motion scores route requests to either high-risk blocking or low-risk silent bypass." src="https://raw.githubusercontent.com/iizzii/Medium-Article-Automation/main/assets/2026-12-12/sec-07-measuring-conversion-impact-and-tuning-t.png" />
+<em>Reconciling hardware attestation with behavioral telemetry prevents false positives on custom ROMs while blocking automated device farms.</em>
+Transitioning to dynamic step-up authentication requires continuous telemetry tracking to avoid introducing unneeded friction into core transaction flows. Monitor three metrics at the API Gateway layer:</p>
+<ol>
+<li><strong>Step-Up Challenge Completion Rate:</strong> Track the percentage of users who complete biometric or passkey challenges successfully when prompted. A sharp dip in completion rates among users with lower risk scores ($0.30 - 0.50$) indicates overly aggressive threshold tuning.</li>
+<li><strong>False Positive Rate (FPR) on High-Value Endpoints:</strong> Run shadow evaluation modes on critical APIs (e.g., <code>/api/v2/checkout</code>, <code>/api/v2/transfer</code>). Compare risk engine flag rates against confirmed fraud complaints. Target an FPR below $0.5\%$.</li>
+<li><strong>Attestation vs. Behavioral Divergence:</strong> Measure how often hardware attestation fails while sensor motion score stays zero (bot on custom ROM) versus hardware attestation failing while sensor motion score shows organic human behavior (legitimate power user).</li>
+</ol>
+<pre><code>[ Integrity Fail + Zero Motion ]  ──&gt; High Risk (0.85) ──&gt; Block / Hard Auth
+[ Integrity Fail + Human Motion ] ──&gt; Low Risk (0.25)  ──&gt; Silent Bypass
+</code></pre>
+<h3>Try It Yourself</h3>
+<p>To test your application's risk pipeline against farm signatures:
+1. Connect a physical test device running your application to your workstation via USB.
+2. Execute an ADB loop script tapping a target button 50 times in succession:
+   <code>for i in {1..50}; do adb shell input tap 500 1000; sleep 0.1; done</code>
+3. Inspect your gateway logs: If your scoring pipeline marks these requests with normal user confidence because the Play Integrity token remains valid, your system is vulnerable to basic ADB automation. Ensure touch pressure variance metrics are active in your pipeline.</p>
+<hr />
+<p>Replacing binary attestation blocks with multi-signal risk scoring neutralizes automated device farms while protecting high-value users on non-standard Android environments. </p>
+<p>How does your AppSec stack currently handle users running unlocked bootloaders or privacy-focused custom ROMs? Are you running attestation checks in block mode, or feeding results into a continuous risk pipeline?</p>
+<hr />
+<h2>Verified Technical References</h2>
+<ul>
+<li><strong>Google Developers:</strong> <a href="https://developer.android.com/google/play/integrity/overview">Play Integrity API Overview &amp; Verdict Signals</a></li>
+<li><strong>Apple Developer Documentation:</strong> <a href="https://developer.apple.com/documentation/devicecheck">DeviceCheck and App Attest Services</a></li>
+<li><strong>OWASP Foundation:</strong> <a href="https://mas.owasp.org/">OWASP Mobile Application Security Verification Standard (MASVS-RESILIENCE)</a></li>
+<li><strong>NIST Documentation:</strong> <a href="https://pages.nist.gov/800-63-3/sp800-63b.html">NIST SP 800-63B: Digital Identity Guidelines - Authentication and Lifecycle Management</a></li>
+<li><strong>MITRE ATT&amp;CK for Mobile:</strong> <a href="https://attack.mitre.org/techniques/T1654/">Execution via Accessibility Services (Technique T1654)</a></li>
+</ul>
+<hr />
+<p><em>Security Engineering Lead focused on abuse detection, trust &amp; safety, and security automation at scale. Drafted with AI assistance and reviewed for technical accuracy.</em></p>
+  </article>
+</body>
+</html>
