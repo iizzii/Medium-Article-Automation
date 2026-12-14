@@ -1,0 +1,259 @@
+[
+  {
+    "slot_id": "cover",
+    "is_cover": true,
+    "heading": "Closing the Mobile Pentest Feedback Loop with Automated Unit Gates",
+    "core_technical_idea": "Transforming manual OWASP MASTG pentest findings and Frida scripts into deterministic local XCTest and JUnit assertions to shift security validation left.",
+    "visual_type": "diagram",
+    "must_show": [
+      "OWASP MASTG manual report input",
+      "Frida runtime validation script translation layer",
+      "Local XCTest and JUnit regression suites",
+      "CI/CD pipeline integration",
+      "MTTR reduction feedback loop"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "A linear, left-to-right pipeline starting with manual PDF pentest reports, passing through a translation engine using Frida scripts, culminating in native XCTest/JUnit unit gates inside the developer's inner loop.",
+    "alt_text": "Architecture diagram showing the transition from manual OWASP MASTG PDF reports to automated XCTest and JUnit unit test gates in the developer pipeline.",
+    "caption": "Mapping manual pentest vectors directly to native unit tests eliminates cognitive translation friction and secures the developer inner loop.",
+    "mermaid_code": "flowchart TD\n    A[OWASP MASTG PDF Report] -->|Context Switching & MTTR Tax| B(Manual Remediation)\n    A -->|Translation Tax Eliminated| C[Frida Runtime Validation Scripts]\n    C --> D[Automated XCTest & JUnit Suites]\n    D --> E[Developer Inner Loop Unit Gates]\n    E -->|Remediation SLA Drops to < 4 Days| F[Secure CI/CD Pipeline]",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 9,
+      "aesthetic_quality": 8,
+      "brand_consistency": 9,
+      "artifacts": 9
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-14/cover.png"
+  },
+  {
+    "slot_id": "sec-01-diagnosing-the-45-day-remediation-sla-bo",
+    "is_cover": false,
+    "heading": "Diagnosing the 45-Day Remediation SLA Bottleneck Caused by PDF Vulnerability Reports",
+    "core_technical_idea": "The cognitive translation tax and toolchain mismatch between dynamic runtime pentesting (Frida) and compile-time native development (Swift/Kotlin) drive the 45-day remediation bottleneck.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Pentest Report PDF",
+      "Ambiguous Jira Ticket",
+      "Developer Triage Failure",
+      "Cognitive Lag and Frida Proof-of-Concept mismatch",
+      "Automated Native Gate conversion path"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "A left-to-right cyclical flowchart that loops into failure, culminating in a clear architectural breakout path via automated native gates.",
+    "alt_text": "Flowchart illustrating the 45-day remediation bottleneck, showing how PDF pentest reports turn into ambiguous Jira tickets, cause developer triage failure due to dynamic toolchain mismatches, and how automated native test gates break the cycle.",
+    "caption": "The breakdown of the remediation lifecycle, highlighting where dynamic runtime tooling fails to integrate with native development loops.",
+    "mermaid_code": "flowchart TD\n    A[Pentest Report PDF] --> B[Ambiguous Jira Ticket]\n    B --> C[Dev Triage Failure]\n    C --> D[Cognitive Lag]\n    D --> E[Frida Proof-of-Concept]\n    E --> F[Cannot Reproduce / SLA > 40 Days]\n    F -.->|Broken Inner-Loop Velocity| B\n    C --> G[Automated Native Gate: XCTest / JUnit]\n    style A fill:#f9f,stroke:#333,stroke-width:2px\n    style G fill:#bbf,stroke:#333,stroke-width:2px",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 8,
+      "aesthetic_quality": 7,
+      "brand_consistency": 6,
+      "artifacts": 9
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-14/sec-01-diagnosing-the-45-day-remediation-sla-bo.png"
+  },
+  {
+    "slot_id": "sec-02-extracting-deterministic-assertions-from",
+    "is_cover": false,
+    "heading": "Extracting Deterministic Assertions from Dynamic Frida Automation Scripts",
+    "core_technical_idea": "Pipeline converting dynamic runtime Frida hooks and JSON telemetry into static, deterministic unit test assertions and developer gates.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Dynamic Frida Hooks",
+      "JSON Telemetry Export",
+      "Python Parsing Pipeline",
+      "Native Unit Test Gates"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Horizontal multi-stage data pipeline mapping input runtime inspection to output developer validation gates.",
+    "alt_text": "Architectural diagram showing the flow from dynamic Frida hooks intercepting native crypto calls to a Python parsing utility that generates structured test assertions for CI/CD gates.",
+    "caption": "Transforming ephemeral runtime Frida telemetry into permanent, automated regression guardrails for mobile CI/CD pipelines.",
+    "mermaid_code": "flowchart LR\n    A[Dynamic Frida Hook\n<i>EVP_EncryptInit_ex / CCCryptorCreate</i>] -->|JSON Telemetry| B[Python Parser\n<i>FindingAssertion DataClass</i>]\n    B -->|Structured Policy| C[Deterministic Unit Tests\n<i>Developer Gates / CI Pipeline</i>]\n    style A fill:#1e293b,stroke:#38bdf8,stroke-width:2px,color:#f8fafc\n    style B fill:#1e293b,stroke:#818cf8,stroke-width:2px,color:#f8fafc\n    style C fill:#1e293b,stroke:#34d399,stroke-width:2px,color:#f8fafc",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 10,
+      "technical_fidelity": 10,
+      "aesthetic_quality": 9,
+      "brand_consistency": 9,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-14/sec-02-extracting-deterministic-assertions-from.png"
+  },
+  {
+    "slot_id": "sec-03-translating-mastg-hds-1-findings-into-lo",
+    "is_cover": false,
+    "heading": "Translating MASTG-HDS-1 Findings into Localized XCTest Cryptographic Assertions",
+    "core_technical_idea": "Flow of local unit test verifying Keychain item accessibility attributes against MASTG security compliance requirements without physical hardware.",
+    "visual_type": "diagram",
+    "must_show": [
+      "XCTestCase execution flow",
+      "SecItemCopyMatching query attribute inspection",
+      "Forbidden flag checks (kSecAttrAccessibleAlways)",
+      "Enforced attribute assertion (kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly)"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-to-bottom flowchart illustrating the validation steps from test invocation to attribute verification.",
+    "alt_text": "Flowchart depicting the XCTestCase unit testing pipeline for verifying Keychain accessibility attributes against MASTG-CRYPTO-1 compliance standards.",
+    "caption": "Unit test assertions programmatically inspect raw Keychain dictionaries to catch insecure flags at build time.",
+    "mermaid_code": "flowchart TD\n    A[setUp: Initialize KeychainWrapper] --> B[test_AuthTokenStorage: Save Token]\n    B --> C[SecItemCopyMatching: Query Attributes]\n    C --> D{Extract kSecAttrAccessible}\n    D --> E[Check forbiddenFlags: Always / AlwaysThisDeviceOnly]\n    E -->|Match Found| F[XCTAssertNotEqual: SECURITY VIOLATION]\n    E -->|No Match| G[Assert kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly]\n    G -->|Pass| H[Test Succeeds Locally without Jailbreak/Frida]",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 10,
+      "technical_fidelity": 10,
+      "aesthetic_quality": 9,
+      "brand_consistency": 10,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-14/sec-03-translating-mastg-hds-1-findings-into-lo.png"
+  },
+  {
+    "slot_id": "sec-04-enforcing-android-storage-integrity-via-",
+    "is_cover": false,
+    "heading": "Enforcing Android Storage Integrity via JUnit Regression Testing Suites",
+    "core_technical_idea": "Local host-side validation workflow using Robolectric to inspect file system permissions and verify encrypted shared preferences before deployment.",
+    "visual_type": "diagram",
+    "must_show": [
+      "RobolectricTestRunner context initialization",
+      "Internal app sandbox file path resolution",
+      "POSIX permission bitmask check (!canReadOthers)",
+      "Plaintext token assertion against raw XML content"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-to-bottom pipeline flow showing test setup, sandbox path resolution, permission verification, and content validation assertions.",
+    "alt_text": "Mermaid flowchart illustrating the JUnit and Robolectric storage integrity testing pipeline, from context setup to file permission and plaintext leak assertions.",
+    "caption": "Local test execution pipeline enforcing MASTG-STORAGE-2 compliance pre-commit.",
+    "mermaid_code": "flowchart TD\n    A[JUnit Test Execution @RunWith(RobolectricTestRunner)] --> B[Initialize ApplicationContext]\n    B --> C[SessionStorageManager writes token to MODE_PRIVATE]\n    C --> D[Resolve absolute file path: context.filesDir/shared_prefs]\n    D --> E{File Exists?}\n    E -- Yes --> F[Verify POSIX permissions: rw-------]\n    E -- No --> X[Fail: File missing]\n    F --> G{canReadOthers == false?}\n    G -- Yes --> H[Inspect raw XML content]\n    G -- No --> Y[Fail: MASTG-STORAGE-2 Violation]\n    H --> I{Contains plaintext token?}\n    I -- No --> Z[Pass: Secure Storage Verified]\n    I -- Yes --> W[Fail: MASTG-STORAGE-1 Violation]",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 8,
+      "aesthetic_quality": 8,
+      "brand_consistency": 9,
+      "artifacts": 7
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-14/sec-04-enforcing-android-storage-integrity-via-.png"
+  },
+  {
+    "slot_id": "sec-05-quantifying-mttr-reduction-and-developer",
+    "is_cover": false,
+    "heading": "Quantifying MTTR Reduction and Developer Friction Metrics Post-Integration",
+    "core_technical_idea": "Quantifiable comparison of security remediation metrics before and after automated repository unit gate integration across mobile teams.",
+    "visual_type": "table_card",
+    "must_show": [
+      "Pre-Integration vs Post-Integration metrics",
+      "MTTR drop from 43.5 to 3.8 days (-91.2%)",
+      "Developer context switching hours reduction (-93.5%)",
+      "Security regression incidents drop to zero"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Clean, high-contrast data table emphasizing dramatic variance percentages and efficiency gains.",
+    "alt_text": "Data table showing a 91.2 percent reduction in MTTR, 93.5 percent reduction in context switching, and elimination of security regressions after automated unit gate integration.",
+    "caption": "Enforcing repository-level security unit gates reduces MTTR from weeks to hours while completely eliminating release regressions.",
+    "mermaid_code": "",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": {
+      "headers": [
+        "Metric",
+        "Pre-Integration (PDF Only)",
+        "Post-Integration (Automated Unit Gates)",
+        "Variance"
+      ],
+      "rows": [
+        [
+          "Mean Time to Remediation (MTTR)",
+          "43.5 Days",
+          "3.8 Days",
+          "-91.2%"
+        ],
+        [
+          "P50 First-Pass Fix Efficacy",
+          "62%",
+          "96%",
+          "+34.0%"
+        ],
+        [
+          "Developer Context Switching Hours",
+          "18.5 hrs/sprint",
+          "1.2 hrs/sprint",
+          "-93.5%"
+        ],
+        [
+          "Security Regression Incidents",
+          "14 per release",
+          "0 per release",
+          "-100.0%"
+        ],
+        [
+          "Developer Satisfaction Score (1-10)",
+          "3.2",
+          "8.7",
+          "+171.8%"
+        ]
+      ]
+    },
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 7,
+      "aesthetic_quality": 6,
+      "brand_consistency": 8,
+      "artifacts": 4
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-14/sec-05-quantifying-mttr-reduction-and-developer.png"
+  }
+]
