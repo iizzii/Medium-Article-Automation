@@ -1,0 +1,258 @@
+[
+  {
+    "slot_id": "cover",
+    "is_cover": true,
+    "heading": "Network Security Config Won't Stop Frida SSL Pinning Bypasses",
+    "core_technical_idea": "Demonstrate how programmatic TrustManagers and runtime Frida hooks bypass declarative XML network security configs.",
+    "visual_type": "diagram",
+    "must_show": [
+      "network_security_config.xml handling standard platform APIs",
+      "Custom TrustManager and third-party SDK overrides",
+      "Frida runtime classloader hooking JVM checkServerTrusted methods",
+      "TLS Handshake interception"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-to-bottom data flow illustrating the split between declarative XML policies and runtime programmatic overrides.",
+    "alt_text": "Architectural diagram showing how Android network security configuration XML is bypassed by custom TrustManagers, SDK overrides, and Frida runtime hooks during TLS handshakes.",
+    "caption": "Declarative XML policies are systematically bypassed at runtime when applications and SDKs instantiate custom trust logic or when Frida hooks the JVM classloader.",
+    "mermaid_code": "flowchart TD\n    A[App Network Request] --> B{Configuration Type?}\n    B -->|Standard Platform API| C[network_security_config.xml]\n    C --> D[Default SSLSocketFactory]\n    B -->|Custom Implementation| E[Programmatic TrustManager / SDK Overrides]\n    E --> F[Custom checkServerTrusted / verify]\n    \n    subgraph Runtime Injection\n        G[Frida Hook] -->|Redefines at Runtime| F\n    end\n    \n    D --> H[TLS Handshake (Enforced)]\n    F --> I[TLS Handshake (Intercepted / Bypassed)]\n\n    style C fill:#f9f,stroke:#333,stroke-width:2px\n    style E fill:#ff9,stroke:#333,stroke-width:2px\n    style G fill:#f99,stroke:#333,stroke-width:2px\n    style I fill:#f99,stroke:#333,stroke-width:2px",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 8,
+      "aesthetic_quality": 7,
+      "brand_consistency": 9,
+      "artifacts": 9
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-15/cover.png"
+  },
+  {
+    "slot_id": "sec-01-deconstructing-the-false-security-guaran",
+    "is_cover": false,
+    "heading": "Deconstructing the False Security Guarantee of network_security_config",
+    "core_technical_idea": "The structural bypass of declarative XML framework policies by programmatic networking libraries and custom TrustManagers at runtime.",
+    "visual_type": "diagram",
+    "must_show": [
+      "AndroidManifest.xml referencing network_security_config.xml",
+      "Package Manager parsing XML at install time",
+      "Android Runtime TrustManagerImpl vs OkHttp/BoringSSL custom programmatic SSLSocketFactory",
+      "Bypass path to interception proxies like Burp Suite"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-down flowchart split into two parallel execution paths: the static declarative XML path (framework level) and the dynamic programmatic path (runtime libraries), demonstrating how the latter completely circumvents the former.",
+    "alt_text": "Architectural flowchart contrasting the declarative network_security_config.xml installation flow with the runtime programmatic OkHttp and SSLSocketFactory bypass path.",
+    "caption": "Declarative XML policies enforce trust at the framework level, but custom programmatic socket factories easily route traffic around them.",
+    "mermaid_code": "flowchart TD\n    subgraph CompileTime [Install Time - Package Manager]\n        A[AndroidManifest.xml] -->|References| B(res/xml/network_security_config.xml)\n        B -->|Parses Static Rules| C[TrustManagerImpl / libjavacrypto]\n    end\n\n    subgraph RunTime [Runtime Execution]\n        D[App Bytecode / Third-Party SDKs] -->|Initializes Custom SSLContext| E[OkHttp / Retrofit / BoringSSL]\n        E -->|Programmatic sslSocketFactory| F[Custom X509TrustManager]\n    end\n\n    C -.->|Bypassed By| F\n    F --> G[Interception Proxy e.g., Burp Suite]\n",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 10,
+      "technical_fidelity": 10,
+      "aesthetic_quality": 9,
+      "brand_consistency": 9,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-15/sec-01-deconstructing-the-false-security-guaran.png"
+  },
+  {
+    "slot_id": "sec-02-enumerating-overridden-trustmanagers-in-",
+    "is_cover": false,
+    "heading": "Enumerating Overridden TrustManagers in Enterprise SDK Dependencies",
+    "core_technical_idea": "Pipeline showing how a compiled APK is decompiled into smali bytecode and scanned via regex patterns to flag insecure X509TrustManager implementations across third-party SDK dependencies.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Enterprise APK Target",
+      "Decompiled Smali Directory",
+      "Python Scanner Pattern Matching",
+      "Findings List (Custom TrustManager, Empty CheckServerTrusted, Allow-All Hostname)"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Left-to-right flowchart depicting the static analysis pipeline from raw APK extraction to programmatic vulnerability identification.",
+    "alt_text": "Architectural diagram of the static analysis pipeline, showing APK decompilation into smali files, pattern matching against insecure TrustManager signatures, and outputting structured Finding objects.",
+    "caption": "Static analysis pipeline for detecting programmatic trust bypasses buried within deeply nested third-party SDK dependencies.",
+    "mermaid_code": "flowchart TD\n    A[Enterprise APK / App Module] -->|Decompile| B(Smali Codebase Directory)\n    subgraph Scanner [Python Static Analysis Engine]\n        B --> C{Scan .smali Files}\n        C -->|Match Patterns| D1[Custom_TrustManager]\n        C -->|Match Patterns| D2[Empty_CheckServerTrusted]\n        C -->|Match Patterns| D3[Allow_All_Hostname]\n        C -->|Match Patterns| D4[Insecure_SSLContext]\n    end\n    D1 --> E[Structured Finding Objects]\n    D2 --> E\n    D3 --> E\n    D4 --> E\n    E --> F[Console / CI Output: Vulnerable SDK Identified]",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 10,
+      "technical_fidelity": 10,
+      "aesthetic_quality": 9,
+      "brand_consistency": 9,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-15/sec-02-enumerating-overridden-trustmanagers-in-.png"
+  },
+  {
+    "slot_id": "sec-03-writing-a-universal-frida-hook-to-bypass",
+    "is_cover": false,
+    "heading": "Writing a Universal Frida Hook to Bypass Custom TrustManagers",
+    "core_technical_idea": "Dynamic instrumentation architecture intercepting Java cryptographic APIs, custom TrustManagers, OkHttp pinning, and hostname verifiers at runtime.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Target Application (Java VM)",
+      "Frida Script Injection",
+      "SSLContext.init() hook injecting custom TrustManager",
+      "OkHttp3 CertificatePinner check bypass",
+      "HttpsURLConnection HostnameVerifier override"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-down execution flow showing how Frida hooks into three distinct validation layers of the target application runtime.",
+    "alt_text": "Architectural diagram showing Frida intercepting SSLContext, OkHttp3 CertificatePinner, and HostnameVerifier to force acceptance of proxy CA certificates.",
+    "caption": "Frida runtime instrumentation hijacks core verification layers, bypassing both standard and custom certificate pinning checks.",
+    "mermaid_code": "flowchart TD\n    A[Frida Injection Engine] --> B[Java.perform Runtime]\n    B --> C[1. SSLContext.init Hook]\n    B --> D[2. OkHttp3 CertificatePinner Hook]\n    B --> E[3. HostnameVerifier Override]\n    \n    C --> F[Inject Custom TrustManager\n(Accepts all certs)]\n    D --> G[Intercept check()\n(Returns silently)]\n    E --> F\n    \n    F --> H[Interception Proxy CA Accepted]\n    G --> H",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 7,
+      "technical_fidelity": 6,
+      "aesthetic_quality": 5,
+      "brand_consistency": 8,
+      "artifacts": 6
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-15/sec-03-writing-a-universal-frida-hook-to-bypass.png"
+  },
+  {
+    "slot_id": "sec-04-contrasting-declarative-xml-policies-ver",
+    "is_cover": false,
+    "heading": "Contrasting Declarative XML Policies Versus Programmatic Pinning Realities",
+    "core_technical_idea": "Comparison of network security layers, configuration methods, and their vulnerability to runtime hooks and SDK overrides.",
+    "visual_type": "table_card",
+    "must_show": [
+      "Security Layer categories",
+      "Configuration methods",
+      "Vulnerability to Frida Runtime Hooks",
+      "SDK Override Risk",
+      "Operational Failure Modes"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Structured data table mapping security layers against operational risks and vulnerabilities.",
+    "alt_text": "A structured security matrix comparing Network Security Config, OkHttp CertificatePinner, Custom X509TrustManager, and Native BoringSSL Pinning across runtime hook vulnerability, SDK override risk, and operational failure modes.",
+    "caption": "Mapping runtime security layers against bypass vectors reveals why static XML policies routinely fail under active instrumentation.",
+    "mermaid_code": "",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": {
+      "headers": [
+        "Security Layer",
+        "Configuration Method",
+        "Vulnerability to Frida",
+        "SDK Override Risk",
+        "Operational Failure Mode"
+      ],
+      "rows": [
+        [
+          "Network Security Config",
+          "Declarative XML (res/xml/)",
+          "High (System trust anchors reparented)",
+          "Critical (Ignored by custom TrustManagers)",
+          "App relies on OS defaults while third-party SDKs disable validation."
+        ],
+        [
+          "OkHttp CertificatePinner",
+          "Programmatic Kotlin/Java builder",
+          "Medium (Requires hooking check() methods)",
+          "High (Multiple client instances per SDK)",
+          "Pinned on main API, secondary analytics unpinned."
+        ],
+        [
+          "Custom X509TrustManager",
+          "Programmatic implementation",
+          "Low (Trivial to hook via SSLContext.init)",
+          "Critical (Weak checkServerTrusted logic)",
+          "Incorrect custom pinning exposed to reflection/hooking."
+        ],
+        [
+          "Native BoringSSL Pinning",
+          "C/C++ JNI implementation",
+          "Very Low (Requires native function hooking)",
+          "Low (Harder to integrate casually)",
+          "Rare in standard apps; high engineering overhead."
+        ]
+      ]
+    },
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 7,
+      "technical_fidelity": 6,
+      "aesthetic_quality": 5,
+      "brand_consistency": 6,
+      "artifacts": 4
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-15/sec-04-contrasting-declarative-xml-policies-ver.png"
+  },
+  {
+    "slot_id": "sec-05-hardening-applications-against-runtime-i",
+    "is_cover": false,
+    "heading": "Hardening Applications Against Runtime Instrumentation Attacks",
+    "core_technical_idea": "Defense-in-depth architecture bridging compile-time declarative XML configurations with runtime native integrity checks and environment verification.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Declarative XML Configuration",
+      "IntegrityVerifier (detectInstrumentation)",
+      "Native JNI Layer Pin Validation",
+      "Process Termination / Defense Action"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-down security pipeline showing transition from static XML configurations down to runtime file artifact checks and native JNI layer pin enforcement.",
+    "alt_text": "Flowchart diagram mapping the multi-layered security architecture from declarative XML to programmatic integrity checks and native JNI validation.",
+    "caption": "A defense-in-depth pipeline combining static configuration, runtime environment inspection, and native validation to block instrumentation frameworks.",
+    "mermaid_code": "flowchart TD\n    A[Declarative XML Config] --> B[Programmatic Integrity Checks]\n    B --> C{detectInstrumentation()}\n    C -->|Frida Artifacts Found| D[Trigger Defensive Action: killProcess]\n    C -->|Environment Clean| E[Native JNI Pin Validation]\n    E --> F[Secure Execution Environment]",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 8,
+      "aesthetic_quality": 5,
+      "brand_consistency": 9,
+      "artifacts": 6
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-15/sec-05-hardening-applications-against-runtime-i.png"
+  }
+]
