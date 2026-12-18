@@ -1,0 +1,296 @@
+[
+  {
+    "slot_id": "cover",
+    "is_cover": true,
+    "heading": "Why PR-Level Mobile SAST Fails: The Rise of DEX Binary Diffing",
+    "core_technical_idea": "Contrasting the high false-positive, uncompiled source analysis of PR-level SAST with high-precision differential bytecode analysis against production baselines.",
+    "visual_type": "diagram",
+    "must_show": [
+      "PR-level source code analysis",
+      "R8/ProGuard compiler transformations",
+      "Production baseline comparison",
+      "Differential bytecode analysis (DEX/Mach-O)"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "A parallel pipeline architecture showing traditional PR SAST diverging into high noise versus the new differential bytecode analysis comparing against production baselines.",
+    "alt_text": "A technical architecture diagram comparing PR-level source code SAST pipelines with modern production baseline differential bytecode analysis.",
+    "caption": "Transitioning from uncompiled PR source scanning to differential bytecode analysis isolates actual shipped structural deltas.",
+    "mermaid_code": "flowchart TD\n    subgraph Traditional_PR_SAST [\"Traditional PR-Level SAST (Fails)\"]\n        A[\"Uncompiled Source Code\"] -->|70% Compute Cycles| B(\"Static Analysis Engine\")\n        B --> C[\"R8/ProGuard Code Folding Blindspot\"]\n        C --> D[\"High False-Positive Noise\"]\n    end\n\n    subgraph Modern_Binary_Diffing [\"Differential Bytecode Analysis (2027 Standard)\"]\n        E[\"Production Baseline Artifacts\"] --> G(\"Differential Bytecode Engine\")\n        F[\"Release Candidate DEX / Mach-O\"] --> G\n        G --> H[\"Exact Structural Delta Isolation\"]\n        H --> I[\"Targeted OWASP MASVS Enforcement\"]\n    end\n\n    Style Traditional_PR_SAST fill:#ffebee,stroke:#c62828,stroke-width:2px\n    Style Modern_Binary_Diffing fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 7,
+      "aesthetic_quality": 6,
+      "brand_consistency": 8,
+      "artifacts": 7
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-18/cover.png"
+  },
+  {
+    "slot_id": "sec-01-the-architectural-blind-spots-of-pull-re",
+    "is_cover": false,
+    "heading": "The Architectural Blind Spots of Pull Request Source Scanners",
+    "core_technical_idea": "Demonstrating how raw source analysis misses critical transformations like macro expansion, annotation processing, and dependency mutations that occur before the final build artifact.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Pull Request Source Trees",
+      "AST Parsers",
+      "Annotation Processors & Code Generation (Room, Dagger, KSP)",
+      "Gradle Build Scripts & Transitive Dependencies",
+      "Final Execution Artifact vs Raw Source Findings"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-to-bottom pipeline flow showing the divergence between raw source code scanning and actual compiler transformations leading to the final binary.",
+    "alt_text": "A technical architecture diagram contrasting the superficial view of pull request source scanners with the complex multi-stage mobile build pipeline.",
+    "caption": "Source scanners analyze static repositories, completely blind to how annotation processors, macro expansion, and dependency mutations reshape the final binary.",
+    "mermaid_code": "flowchart TD\n    subgraph PR_Scanner [Pull Request Source Scanner] \n        A[Raw Source Trees\nKotlin, Swift, Java] --> B[AST Parsers]\n        B --> C[Source-Level Findings\n(Ghost Vulnerabilities)]\n    end\n\n    subgraph Build_Pipeline [Mobile Build Pipeline]\n        D[Source Code] --> E[Annotation Processors & KSP\n(Room, Dagger, Retrofit)]\n        E --> F[Gradle Build Scripts\n& Dependency Substitutions]\n        F --> G[Dead-Code Removal\n& Obfuscation]\n        G --> H[Final Bytecode Artifact]\n    end\n\n    C -.->|Blind to transformations| H\n    style PR_Scanner fill:#ffe6e6,stroke:#ff4d4d,stroke-width:2px\n    style Build_Pipeline fill:#e6f2ff,stroke:#3399ff,stroke-width:2px",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 7,
+      "technical_fidelity": 6,
+      "aesthetic_quality": 6,
+      "brand_consistency": 8,
+      "artifacts": 7
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-18/sec-01-the-architectural-blind-spots-of-pull-re.png"
+  },
+  {
+    "slot_id": "sec-02-how-r8-and-proguard-transformations-obsc",
+    "is_cover": false,
+    "heading": "How R8 and ProGuard Transformations Obscure Code-Level SAST Findings",
+    "core_technical_idea": "The divergence and loss of traceability between source-level repository classes and the final compiled DEX structure caused by R8 optimization and obfuscation transformations.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Source-level repository structures with human-readable signatures (e.g., com/app/auth/LoginManager)",
+      "R8/ProGuard transformation pipeline (dead code stripping, inlining, identifier renaming)",
+      "Final DEX output structures with obfuscated symbols (e.g., La/b/c/a;->f0)",
+      "The mapping barrier and broken static analysis control flow graphs"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "A left-to-right data flow starting with the uncompiled source codebase, passing through the R8 build chain transformation box, and ending in the obfuscated runtime binary structure with a severed feedback loop from raw source scanners.",
+    "alt_text": "Architectural diagram showing how R8 build transformations convert readable source methods into obfuscated single-character DEX bytecodes, breaking static analysis paths.",
+    "caption": "R8 compilation translates readable package hierarchies into compressed DEX structures, breaking line-number traceability and blinding static analyzers.",
+    "mermaid_code": "flowchart LR\n    subgraph Source[\"Source Codebase (SAST Target)\"]\n        S1[\"com/app/auth/LoginManager->validateToken\"]\n        S2[\"com/app/debug/DebugLogger->dumpMemory\"]\n        S3[\"com/app/network/ApiClient->sendPayload\"]\n    end\n\n    subgraph R8[\"R8 / ProGuard Build Chain\"]\n        B1[\"Dead Code Elimination\"]\n        B2[\"Method Inlining & Merging\"]\n        B3[\"Identifier Renaming\"]\n    end\n\n    subgraph DEX[\"Compiled DEX Runtime Binary\"]\n        D1[\"La/b/c/a;->f0\"]\n        D3[\"La/b/c/b;->f2\"]\n    end\n\n    subgraph SAST[\"Static Application Security Testing\"]\n        X[\"Broken Control Flow Graph & Missing Mapping\"]\n    end\n\n    S1 --> B1\n    S2 --> B1\n    S3 --> B1\n    B1 --> B2 --> B3\n    B3 --> D1\n    B3 --> D3\n    \n    D1 -.->|Mapping Failure| X\n    D3 -.->|Missing Line Numbers| X\n\n    style R8 fill:#f9f,stroke:#333,stroke-width:2px\n    style DEX fill:#bbf,stroke:#333,stroke-width:1px\n    style SAST fill:#ff9999,stroke:#333,stroke-width:1px",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 10,
+      "technical_fidelity": 10,
+      "aesthetic_quality": 8,
+      "brand_consistency": 7,
+      "artifacts": 9
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-18/sec-02-how-r8-and-proguard-transformations-obsc.png"
+  },
+  {
+    "slot_id": "sec-03-how-dex-differential-analysis-against-ap",
+    "is_cover": false,
+    "heading": "How DEX Differential Analysis Against App Store Baselines Works",
+    "core_technical_idea": "Isolating structural bytecode deltas between production baseline binaries and candidate builds allows MASVS security scanners to focus strictly on modified and newly introduced code.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Production baseline (v2.4.1) vs candidate build (v2.4.2) binary inputs",
+      "Symbol table extraction of method signatures and instruction hashes",
+      "Differential engine categorizing added, modified, and removed methods",
+      "Bytecode delta feeding directly into the MASVS rule compliance gate"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards",
+      "source code git trees"
+    ],
+    "metaphor": "",
+    "composition": "Top-to-bottom architecture flowchart featuring four sequential subgraphs: Build Ingestion, Symbol Parsing, DEX Differential Engine, and Targeted Compliance Gate.",
+    "alt_text": "Flowchart illustrating DEX differential analysis. Production baseline v2.4.1 and candidate build v2.4.2 DEX binaries are parsed into symbol tables containing signatures and instruction hashes. The differential engine compares these to isolate added and modified methods into a bytecode delta set, which is then evaluated by the MASVS compliance scanner.",
+    "caption": "DEX differential analysis narrows down security compliance scanning to modified and newly introduced bytecode deltas instead of re-auditing unchanged production code.",
+    "mermaid_code": "flowchart TD\n    subgraph Inputs [\"Build Ingestion\"]\n        A[\"Production Baseline v2.4.1 (DEX)\"]\n        B[\"Candidate Release v2.4.2 (DEX)\"]\n    end\n\n    subgraph Extractor [\"Symbol Parsing\"]\n        A --> A_Sym[\"Extract Baseline Symbols<br/>(Signatures, Access Flags, Hashes)\"]\n        B --> B_Sym[\"Extract Candidate Symbols<br/>(Signatures, Access Flags, Hashes)\"]\n    end\n\n    subgraph Engine [\"DEX Differential Engine\"]\n        A_Sym --> Diff{\"Compare Instruction Hashes\"}\n        B_Sym --> Diff\n        Diff -->|\"Signature Missing in Baseline\"| Added[\"Added: KeyStoreHelper->generateKey()\"]\n        Diff -->|\"Instruction Hash Mismatch\"| Mod[\"Modified: ApiClient->postData()\"]\n        Diff -->|\"Signature Missing in Candidate\"| Rem[\"Removed Methods\"]\n    end\n\n    subgraph Audit [\"Targeted Compliance Gate\"]\n        Added --> Delta[\"Bytecode Delta Set\"]\n        Mod --> Delta\n        Delta --> MASVS[\"MASVS Rule Engine<br/>(Insecure Crypto / Storage Check)\"]\n        MASVS --> Report[\"Flagged Violations / Release Gate\"]\n    end",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 10,
+      "technical_fidelity": 10,
+      "aesthetic_quality": 9,
+      "brand_consistency": 9,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-18/sec-03-how-dex-differential-analysis-against-ap.png"
+  },
+  {
+    "slot_id": "sec-04-comparing-mach-o-and-dex-binary-diffing-",
+    "is_cover": false,
+    "heading": "Comparing Mach-O and DEX Binary Diffing Across iOS and Android Pipelines",
+    "core_technical_idea": "Unified differential analysis pipeline reconciling Android DEX bytecode structures and iOS Mach-O compiled binaries into a single security release gate.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Android artifacts (classes.dex, AAB) leading to method-level instruction hash comparisons",
+      "iOS artifacts (Mach-O, IPA) leading to function-level disassembly graph and symbol offset deltas",
+      "Unified app store release gating step"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Parallel branch flow from Android and iOS left-hand inputs converging into a centralized differential analysis engine and unified release gate on the right.",
+    "alt_text": "Flowchart contrasting Android DEX and iOS Mach-O differential analysis pipelines as they process platform-specific artifacts into a unified security release gate.",
+    "caption": "Dual-pipeline differential analysis feeds heterogeneous artifact deltas into a single platform-agnostic release gate.",
+    "mermaid_code": "flowchart TD\n    subgraph Android [Android Pipeline]\n        A1[\"Primary Artifact: .aab / classes.dex\"]\\ --> A2[\"Parsing: Method Signatures & Bytecode\"]\n        A2 --> A3[\"Obfuscation: mapping.txt\"]\n        A3 --> A4[\"Delta: Method Instruction Hashes\"]\n    end\n\n    subgraph iOS [iOS Pipeline]\n        B1[\"Primary Artifact: .app / Mach-O\"]\\ --> B2[\"Parsing: Load Commands & Symbol Tables\"]\n        B2 --> B3[\"Obfuscation: Symbol Mangling & Cryptographic Segments\"]\n        B3 --> B4[\"Delta: Function Disassembly & Symbol Offsets\"]\n    end\n\n    A4 --> C[\"Unified App Store Release Gating\"]\n    B4 --> C\n\n    style C fill:#2b2d42,stroke:#edf2f4,stroke-width:2px,color:#fff",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 5,
+      "technical_fidelity": 4,
+      "aesthetic_quality": 4,
+      "brand_consistency": 6,
+      "artifacts": 4
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-18/sec-04-comparing-mach-o-and-dex-binary-diffing-.png"
+  },
+  {
+    "slot_id": "sec-05-quantifying-false-positive-reduction-and",
+    "is_cover": false,
+    "heading": "Quantifying False-Positive Reduction and Developer Velocity Gains",
+    "core_technical_idea": "Comparing traditional source SAST triage overhead and scan times against cached artifact differential analysis.",
+    "visual_type": "chart",
+    "must_show": [
+      "Source SAST operational bandwidth overhead at 60%",
+      "Artifact differential scan times dropping from hours to seconds",
+      "Clear comparative metrics for developer feedback loops"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Bar chart comparing operational bandwidth consumption and scan durations between source-level SAST and artifact-level differential verification.",
+    "alt_text": "Bar chart comparing security triage overhead and scan runtimes, showing a drop from 60% operational bandwidth and hours of scanning down to seconds using artifact diffing.",
+    "caption": "Shifting analysis from source trees to compiled release artifacts drops triage overhead and reduces scan times from hours to seconds.",
+    "mermaid_code": "",
+    "chart_spec": {
+      "chart_type": "bar",
+      "title": "Source SAST vs. Artifact Differential Verification",
+      "x_label": "Metric Dimension",
+      "y_label": "Normalized Scale (Hours / %)",
+      "series": [
+        {
+          "name": "Traditional Source SAST",
+          "x": [
+            "Triage Bandwidth (%)",
+            "Scan Runtime (Hours)"
+          ],
+          "y": [
+            60,
+            2.5
+          ]
+        },
+        {
+          "name": "Artifact Differential Verification",
+          "x": [
+            "Triage Bandwidth (%)",
+            "Scan Runtime (Hours)"
+          ],
+          "y": [
+            5,
+            0.01
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "x": 0,
+          "y": 60,
+          "text": "60% Triage Overhead"
+        },
+        {
+          "x": 1,
+          "y": 0.01,
+          "text": "Seconds via Delta Cache"
+        }
+      ]
+    },
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 8,
+      "aesthetic_quality": 9,
+      "brand_consistency": 10,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-18/sec-05-quantifying-false-positive-reduction-and.png"
+  },
+  {
+    "slot_id": "sec-06-architecting-2027-app-store-release-gati",
+    "is_cover": false,
+    "heading": "Architecting 2027 App Store Release Gating and Compliance Baselines",
+    "core_technical_idea": "Automated CI/CD deployment gating via compiled binary hash verification, differential compliance checks against OWASP MASVS controls, and immutable registry indexing.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Production build submission from Google Play or Apple App Store pipelines",
+      "Cryptographic hashing and indexing in internal AppSec database",
+      "CI/CD deployment gate with automated differential checks",
+      "Blocking mechanism for unverified third-party SDKs or modified security controls",
+      "Automated compliance reporting mapped to OWASP MASVS controls (MASVS-CRYPTO, MASVS-CODE, MASVS-RESILIENCE)"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "A left-to-right directed acyclic graph detailing the deterministic pipeline from build output, through cryptographic registration, differential bytecode analysis, policy gating, and continuous audit mapping.",
+    "alt_text": "Architectural flowchart of the 2027 release gating pipeline, showing binary compilation, cryptographic hashing in an AppSec database, CI/CD differential checks, and automated OWASP MASVS compliance reporting.",
+    "caption": "Shifting compliance from source assumptions to physical bytecode execution ensures complete integrity verification prior to app store deployment.",
+    "mermaid_code": "flowchart TD\n    A[Production Build] -->|Cryptographic Hashing| B(Internal AppSec Database)\n    A --> C{CI/CD Deployment Gate}\n    C -->|Differential Check: Unverified SDKs or Control Alterations| D[Halt Pipeline]\n    C -->|Passes Bytecode Inspection| E[Store Submission]\n    B --> F[Automated Compliance Engine]\n    F -->|Map Binary Deltas| G[OWASP MASVS Controls]\n    G --> H[MASVS-CRYPTO / CODE / RESILIENCE]\n    H --> I[Continuous Audit Readiness]",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 9,
+      "aesthetic_quality": 8,
+      "brand_consistency": 9,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-18/sec-06-architecting-2027-app-store-release-gati.png"
+  }
+]
