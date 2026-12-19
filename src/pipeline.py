@@ -84,32 +84,53 @@ def run_pipeline(
         write_step_summary(f"## Skipped ({date_str})\nArticle already published today.")
         return {"status": "skipped", "date": date_str}
 
-    gemini_client = client or genai.Client(
-        http_options=types.HttpOptions(
-            timeout=90_000,
-            retry_options=types.HttpRetryOptions(attempts=1),
-        )
-    )
+    candidate_keys: list[str] = []
+    if client is None:
+        for _ek in ("GEMINI_API_KEY", "GOOGLE_API_KEY", "IZAZ246_GEM_API_KEY", "DEVIZZIE_GEM_API_KEY"):
+            _ev = (os.environ.get(_ek) or "").strip()
+            if _ev and _ev not in candidate_keys:
+                candidate_keys.append(_ev)
+
+    def _make_client(api_key: str | None) -> genai.Client:
+        kwargs: dict[str, Any] = {
+            "http_options": types.HttpOptions(
+                timeout=90_000,
+                retry_options=types.HttpRetryOptions(attempts=1),
+            )
+        }
+        if api_key:
+            kwargs["api_key"] = api_key
+        return genai.Client(**kwargs)
+
+    gemini_client = client or _make_client(candidate_keys[0] if candidate_keys else None)
 
     # Stage 1–3: Topic -> Outline -> Writer + Grounding + Text Critic (retry new topic if quality fails)
     proposal = None
     outline = None
     draft = None
+    key_idx = 0
     for topic_attempt in range(1, 4):
-        proposal = select_topic(
-            gemini_client,
-            history,
-            forced_topic=force_topic,
-            forced_format=forced_format,
-        )
-        outline = generate_outline(gemini_client, proposal)
         try:
+            proposal = select_topic(
+                gemini_client,
+                history,
+                forced_topic=force_topic,
+                forced_format=forced_format,
+            )
+            outline = generate_outline(gemini_client, proposal)
             draft = write_and_critique_article(gemini_client, proposal, outline)
             break
         except ArticleQualityError as exc:
             logger.warning("Topic attempt %d rejected by text critic: %s", topic_attempt, exc)
             if topic_attempt == 3:
                 raise
+        except Exception as exc:
+            if client is None and key_idx + 1 < len(candidate_keys):
+                key_idx += 1
+                logger.warning("Gemini key failed (%s); switching to fallback key #%d.", exc, key_idx + 1)
+                gemini_client = _make_client(candidate_keys[key_idx])
+                continue
+            raise
 
     assert proposal is not None and outline is not None and draft is not None
 
