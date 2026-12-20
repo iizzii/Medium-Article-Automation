@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bypassing Mobile Identity Models via TFLite Extraction</title>
+  <meta name="description" content="Unpacking embedded FlatBuffers to execute offline Projected Gradient Descent attacks without triggering API rate limits." />
+  <meta property="og:title" content="Bypassing Mobile Identity Models via TFLite Extraction" />
+  <meta property="og:description" content="Unpacking embedded FlatBuffers to execute offline Projected Gradient Descent attacks without triggering API rate limits." />
+  <meta property="og:type" content="article" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/iizzii/Medium-Article-Automation/main/assets/2026-12-20/cover.png" />
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+      max-width: 760px;
+      margin: 40px auto;
+      padding: 0 20px;
+      color: #1e293b;
+      background: #ffffff;
+    }
+    h1 { font-size: 2.1rem; line-height: 1.25; margin-bottom: 0.4rem; }
+    h2 { font-size: 1.45rem; margin-top: 2.2rem; color: #0f172a; }
+    p.subtitle { font-size: 1.15rem; color: #475569; margin-top: 0; }
+    img { max-width: 100%; height: auto; border-radius: 8px; margin: 1.2rem 0 0.3rem; }
+    pre {
+      background: #0b1220;
+      color: #e2e8f0;
+      padding: 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.9rem;
+    }
+    code { font-family: "JetBrains Mono", Menlo, monospace; }
+    table { border-collapse: collapse; width: 100%; margin: 1.4rem 0; }
+    th, td { border: 1px solid #cbd5e1; padding: 10px 12px; text-align: left; }
+    th { background: #f1f5f9; }
+  </style>
+</head>
+<body>
+  <article>
+    <h1>Bypassing Mobile Identity Models via TFLite Extraction</h1>
+    <p class="subtitle"><em>Unpacking embedded FlatBuffers to execute offline Projected Gradient Descent attacks without triggering API rate limits.</em></p>
+    <p><img alt="Architectural diagram showing the extraction of a TFLite FlatBuffer from a mobile app, local Projected Gradient Descent optimization bypassing cloud rate limits, and memory injection via Frida into the biometric verification pipeline." src="https://raw.githubusercontent.com/iizzii/Medium-Article-Automation/main/assets/2026-12-20/cover.png" />
+<em>From binary extraction to memory injection: how attackers bypass API rate limits by executing Projected Gradient Descent entirely offline.</em></p>
+<p>Mobile AppSec teams routinely treat embedded TensorFlow Lite binaries as compiled assets, assuming binary obscurity protects on-device biometric and identity verification models. However, the open-source nature of the FlatBuffer schema allows attackers to effortlessly reconstruct the computational graph, instantiate a local surrogate, and generate white-box adversarial perturbations entirely offline. When an identity verification pipeline relies entirely on client-side inference without server-side validation checks or hardware-backed root-of-trust execution, the binary becomes an open book for local model extraction.</p>
+<h3>Executive TL;DR / Key Takeaways</h3>
+<ul>
+<li><strong>Binary Transparency:</strong> TFLite models are stored as FlatBuffers, meaning structural metadata, tensor dimensions, and weights are easily parsed without custom disassemblers.</li>
+<li><strong>Zero Network Footprint:</strong> Attackers can clone the model locally and execute thousands of Projected Gradient Descent (PGD) iterations offline, entirely bypassing cloud-side rate limiting or API anomaly detection.</li>
+<li><strong>Memory Injection:</strong> Once a perturbation is computed, it can be patched directly into the app's runtime memory via hooking frameworks like Frida, tricking biometric checks.</li>
+<li><strong>Defense Reality:</strong> Obfuscation and string encryption fail against memory dumps; true defense requires TEE/StrongBox isolation or server-side model execution.</li>
+</ul>
+<hr />
+<h2>Unpacking the APK to Locate and Extract Embedded FlatBuffer TFLite Binaries</h2>
+<p><img alt="Flowchart depicting the APK extraction and TFLite FlatBuffer discovery pipeline." src="https://raw.githubusercontent.com/iizzii/Medium-Article-Automation/main/assets/2026-12-20/sec-01-unpacking-the-apk-to-locate-and-extract-.png" />
+<em>Automated discovery of embedded machine learning models relies on parsing uncompressed APK assets for the 'TFL3' magic identifier.</em>
+Android application packages are uncompressed ZIP archives. Developers frequently drop pre-trained machine learning models directly into the <code>assets/</code> directory or package them within raw resource folders (<code>res/raw/</code>) to ensure fast initialization during application startup. Reverse engineers can automate the discovery phase by scanning unpacked APK directories for files possessing the magic identifier bytes of a TFLite FlatBuffer (<code>TFL3</code> at offset 4).</p>
+<pre><code>[APK Archive] 
+       │
+       ├──&gt; Unzip via Apktool / Unzip
+       │          │
+       │          ├──&gt; assets/*.tflite (Unencrypted Model)
+       │          └──&gt; res/raw/*.bin (Obfuscated Model Asset)
+       │
+       ▼
+[Magic Byte Inspection] ──&gt; Offset 4: [0x54, 0x46, 0x4C, 0x33] (&quot;TFL3&quot;)
+       │
+       ▼
+[FlatBuffer Schema Validation] ──&gt; Extract Root Table Offset &amp; Buffer Pointers
+</code></pre>
+<h3>Common Pitfalls in Asset Packaging</h3>
+<ul>
+<li><strong>Static Naming Conventions:</strong> Developers store models with descriptive names like <code>face_embedder_v2.tflite</code> or <code>kyc_liveness_model.tflite</code>, directly advertising their function to automated triage scripts.</li>
+<li><strong>Unencrypted Asset Storage:</strong> Storing raw FlatBuffers in <code>assets/</code> bypasses Android's asset encryption mechanisms. Even when assets are compressed into the APK, extraction takes seconds.</li>
+</ul>
+<h3>Try It Yourself: Automated TFLite Hunter</h3>
+<p>Below is a pure Python script using only standard library modules (<code>os</code>, <code>struct</code>) to recursively scan an extracted APK directory, verify TFLite magic headers, and extract model metadata.</p>
+<pre><code class="language-python">import os
+import struct
+
+def scan_for_tflite_binaries(target_dir: str):
+    &quot;&quot;&quot;
+    Recursively scans an extracted APK directory for TFLite FlatBuffers
+    by checking the 'TFL3' magic bytes at offset 4.
+    &quot;&quot;&quot;
+    tflite_files = []
+    print(f&quot;[*] Scanning directory: {target_dir}&quot;)
+
+    for root, _, files in os.walk(target_dir):
+        for file in files:
+            file_path = os.path.join(root, file)
+            try:
+                with open(file_path, &quot;rb&quot;) as f:
+                    header = f.read(8)
+                    if len(header) &gt;= 8:
+                        # FlatBuffer file identifier is located at offset 4 (4 bytes: TFL3)
+                        magic = header[4:8]
+                        if magic == b&quot;TFL3&quot;:
+                            print(f&quot;[+] Found valid TFLite FlatBuffer: {file_path}&quot;)
+                            tflite_files.append(file_path)
+            except (IOError, OSError):
+                continue
+
+    print(f&quot;[*] Scan complete. Total models extracted: {len(tflite_files)}&quot;)
+    return tflite_files
+
+if __name__ == &quot;__main__&quot;:
+    # Simulated execution against an unpacked test directory
+    mock_dir = &quot;./unpacked_apk&quot;
+    os.makedirs(os.path.join(mock_dir, &quot;assets&quot;), exist_ok=True)
+
+    # Create a dummy file with TFL3 magic for demonstration
+    dummy_path = os.path.join(mock_dir, &quot;assets&quot;, &quot;biometric_net.tflite&quot;)
+    with open(dummy_path, &quot;wb&quot;) as f:
+        f.write(b&quot;\x00\x00\x00\x00TFL3\x01\x02\x03\x04&quot;)
+
+    scan_for_tflite_binaries(mock_dir)
+</code></pre>
+<hr />
+<h2>Parsing the TFLite FlatBuffer Schema to Reconstruct the Complete Computational Graph</h2>
+<p><img alt="Flowchart diagram illustrating FlatBuffer schema offset traversal: starting at offset 4 (TFL3 identifier), resolving the Root Table to Subgraphs, Tensors, and Buffers, and linking buffer indices to reconstruct a surrogate PyTorch or JAX model." src="https://raw.githubusercontent.com/iizzii/Medium-Article-Automation/main/assets/2026-12-20/sec-02-parsing-the-tflite-flatbuffer-schema-to-.png" />
+<em>Direct offset dereferencing in TFLite FlatBuffers enables instant extraction of graph topology and raw weight matrices without full data deserialization.</em>
+Once the <code>.tflite</code> binary is extracted, analyzing its internal topology requires parsing the FlatBuffer schema (<code>schema.fbs</code>). Unlike traditional serialized formats, FlatBuffers allow random access to data without parsing or unpacking, meaning tools can read tensor dimensions, quantization parameters, and layer weights instantly.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Component</th>
+<th style="text-align: left;">FlatBuffer Offset / Field</th>
+<th style="text-align: left;">Security Significance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Model Identifier</strong></td>
+<td style="text-align: left;">Offset 4 (<code>TFL3</code>)</td>
+<td style="text-align: left;">Confirms valid TensorFlow Lite container format.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Subgraphs Array</strong></td>
+<td style="text-align: left;">Root Table -&gt; <code>subgraphs</code></td>
+<td style="text-align: left;">Maps the execution flow, input nodes, and output nodes.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Tensors Array</strong></td>
+<td style="text-align: left;">Subgraph -&gt; <code>tensors</code></td>
+<td style="text-align: left;">Exposes tensor shapes, data types (INT8, FLOAT32), and quantization scales.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Buffers Array</strong></td>
+<td style="text-align: left;">Root Table -&gt; <code>buffers</code></td>
+<td style="text-align: left;">Contains the raw weight data used to reconstruct local model surrogates.</td>
+</tr>
+</tbody>
+</table>
+<h3>Extracting Tensor Metadata</h3>
+<p>The schema defines how weights are stored inside the <code>buffers</code> vector. By reading the <code>buffer</code> index of a given tensor, an attacker extracts the exact floating-point or quantized weight matrices. These matrices initialize a local surrogate model in frameworks like PyTorch or JAX, laying the groundwork for white-box gradient calculations.</p>
+<hr />
+<h2>Executing Offline Projected Gradient Descent Attacks on Reconstructed Local Surrogates</h2>
+<p><img alt="Flowchart illustrating the offline Projected Gradient Descent (PGD) iterative optimization loop on a local surrogate model, detailing forward pass, gradient calculation, step application, L-infinity projection, and complete isolation from the remote backend." src="https://raw.githubusercontent.com/iizzii/Medium-Article-Automation/main/assets/2026-12-20/sec-03-executing-offline-projected-gradient-des.png" />
+<em>Offline PGD iteratively calculates input gradients and clips perturbations within an L-infinity bounding box, completely bypassing API rate limits and detection mechanisms.</em>
+With a local clone of the neural network running on an attacker-controlled machine, the security posture collapses from black-box to white-box. The attacker can execute Projected Gradient Descent (PGD)—a powerful iterative adversarial attack—without making a single network call to the mobile backend API.</p>
+<p>The optimization problem for generating an adversarial input $x_{adv}$ bounded by an $L_\infty$ norm constraint $\epsilon$ is formulated as:</p>
+<p>$$\mathbf{x}^{(t+1)} = \Pi_{\mathbf{x} + \mathcal{S}} \left( \mathbf{x}^{(t)} + \alpha \cdot \text{sign}\left(\nabla_{\mathbf{x}} \mathcal{L}(\theta, \mathbf{x}^{(t)}, y)\right) \right)$$</p>
+<p>Where $\mathcal{L}$ represents the loss function of the local surrogate model, $\alpha$ is the step size, and $\Pi$ projects the perturbed tensor back into the $\epsilon$-ball around the original biometric sample.</p>
+<h3>Try It Yourself: Pure-Python PGD Attack Simulation</h3>
+<p>This workshop script implements a simplified, pure Python (stdlib only) demonstration of iterative gradient perturbation on a mock linear layer, illustrating how noise is refined locally to maximize misclassification confidence.</p>
+<pre><code class="language-python">import math
+import random
+
+class MockLinearSurrogate:
+    def __init__(self, weights, bias):
+        self.weights = weights
+        self.bias = bias
+
+    def forward(self, x):
+        # Simple dot product simulation
+        return sum(w * inp for w, inp in zip(self.weights, x)) + self.bias
+
+    def gradient(self, x, target_class):
+        # Simulated analytical gradient of loss w.r.t input x
+        # In a real framework, this is computed via backward pass
+        return [w * (target_class * 0.5) for w in self.weights]
+
+def projected_gradient_descent(model, x_orig, target_class, epsilon=0.1, alpha=0.02, iterations=5):
+    &quot;&quot;&quot;
+    Executes offline PGD to perturb input tensor x_orig under L_infinity constraints.
+    Uses pure Python standard library.
+    &quot;&quot;&quot;
+    x_adv = list(x_orig)
+    print(f&quot;[*] Starting offline PGD optimization. Target class: {target_class}&quot;)
+
+    for i in range(iterations):
+        grad = model.gradient(x_adv, target_class)
+
+        # Apply sign gradient step and project back to epsilon ball
+        for j in range(len(x_adv)):
+            perturbation = alpha * (1.0 if grad[j] &gt; 0 else -1.0 if grad[j] &lt; 0 else 0.0)
+            x_adv[j] += perturbation
+
+            # L_infinity projection
+            upper_bound = x_orig[j] + epsilon
+            lower_bound = x_orig[j] - epsilon
+            if x_adv[j] &gt; upper_bound:
+                x_adv[j] = upper_bound
+            elif x_adv[j] &lt; lower_bound:
+                x_adv[j] = lower_bound
+
+        output = model.forward(x_adv)
+        print(f&quot;[-] Iteration {i+1}/{iterations} | Perturbed Output: {output:.4f}&quot;)
+
+    return x_adv
+
+if __name__ == &quot;__main__&quot;:
+    # Initialize mock surrogate weights and sample input tensor
+    weights = [0.45, -0.12, 0.89, -0.34]
+    bias = 0.05
+    model = MockLinearSurrogate(weights, bias)
+
+    original_sample = [0.5, 0.5, 0.5, 0.5]
+    adversarial_sample = projected_gradient_descent(model, original_sample, target_class=1)
+    print(f&quot;[+] Final Adversarial Tensor: {[round(v, 4) for v in adversarial_sample]}&quot;)
+</code></pre>
+<hr />
+<h2>Bypassing Mobile Identity Verification Pipelines Without Triggering API Rate Limits</h2>
+<p><img alt="Sequence and architecture diagram illustrating how runtime instrumentation frameworks intercept local TFLite input tensors before evaluation, sending a forged pass/fail flag to the backend without triggering cloud rate limiters." src="https://raw.githubusercontent.com/iizzii/Medium-Article-Automation/main/assets/2026-12-20/sec-04-bypassing-mobile-identity-verification-p.png" />
+<em>Local memory interception decouples adversarial manipulation from network telemetry, rendering cloud-based rate limits and WAFs ineffective.</em>
+Client-side machine learning inference engines suffer from a fundamental architectural flaw: the execution context resides entirely on the user's device. When an application validates facial geometry, fingerprint embeddings, or document authenticity via an embedded TFLite model, the ultimate decision hook often depends on a boolean return value evaluated within native or managed code.</p>
+<h3>Failure Modes of Client-Side Inference</h3>
+<ol>
+<li><strong>Unprotected Memory Buffers:</strong> Input tensors populated by camera frames sit in accessible memory regions before being passed to the <code>Interpreter.run()</code> method.</li>
+<li><strong>Deterministic Thresholds:</strong> Verification routines compare output probabilities against hardcoded thresholds (e.g., <code>confidence &gt; 0.85</code>).</li>
+<li><strong>Absence of Server Re-validation:</strong> Many mobile applications trust the local model's output, transmitting only a signed token or a binary pass/fail flag to the backend instead of raw or encrypted sensor telemetry.</li>
+</ol>
+<p>Using runtime instrumentation frameworks like Frida, an attacker can hook the memory allocation routines of the TFLite interpreter, intercepting the input tensor right before inference and substituting it with the offline-crafted adversarial perturbation. Because this entire cycle occurs in local memory, cloud-based rate limiters, web application firewalls (WAFs), and behavioral telemetry engines remain completely blind to the attack.</p>
+<hr />
+<h2>Hardening On-Device Model Security Through Weight Obfuscation and Trusted Execution</h2>
+<p><img alt="Architecture diagram illustrating secure dynamic model loading, hardware-backed decryption via TEE, runtime integrity attestation, and input anomaly monitoring." src="https://raw.githubusercontent.com/iizzii/Medium-Article-Automation/main/assets/2026-12-20/sec-05-hardening-on-device-model-security-throu.png" />
+<em>Transitioning from static asset bundling to a zero-trust architecture utilizing hardware-backed TEEs and runtime attestation.</em>
+Mitigating local model extraction and white-box adversarial manipulation requires moving away from static asset bundling. Security teams must treat on-device machine learning models with the same cryptographic rigor applied to API keys and cryptographic material.</p>
+<h3>Production Hardening Checklist</h3>
+<ul>
+<li><strong>Dynamic Model Loading:</strong> Remove <code>.tflite</code> files from static APK assets. Fetch encrypted model segments from the backend post-authentication using TLS pinning.</li>
+<li><strong>Hardware-Backed Cryptography:</strong> Decrypt model weights into secure memory using keys bound to the Android KeyStore or iOS Secure Enclave, utilizing hardware-backed TEE/StrongBox environments where available.</li>
+<li><strong>Runtime Integrity Attestation:</strong> Implement SafetyNet / Play Integrity API checks combined with native root/jailbreak detection to verify that the app execution environment has not been hooked or debugged.</li>
+<li><strong>Input Distribution Monitoring:</strong> Implement lightweight anomaly detection layers before the primary model to flag unnatural tensor distributions characteristic of PGD or gradient-based perturbations.</li>
+</ul>
+<hr />
+<h2>References</h2>
+<ul>
+<li><strong>Google TensorFlow Lite Documentation:</strong> <em>TensorFlow Lite FlatBuffer Schema and Model Overview.</em> Available at: <a href="https://www.tensorflow.org/lite/guide/schema">https://www.tensorflow.org/lite/guide/schema</a></li>
+<li><strong>OWASP Mobile Top 10:</strong> <em>M10: Extraneous Functionality / Reverse Engineering.</em> Available at: <a href="https://owasp.org/www-project-mobile-top-10/">https://owasp.org/www-project-mobile-top-10/</a></li>
+<li><strong>NIST SP 800-218:</strong> <em>Secure Software Development Framework (SSDF) v1.1: Recommendations for Mitigating the Risk of Software Vulnerabilities.</em> Available at: <a href="https://csrc.nist.gov/publications/detail/sp/800-218/final">https://csrc.nist.gov/publications/detail/sp/800-218/final</a></li>
+<li><strong>Goodfellow, I. J., Shlens, J., &amp; Szegedy, C. (2015):</strong> <em>Explaining and Harnessing Adversarial Examples.</em> International Conference on Learning Representations (ICLR). Available at: <a href="https://arxiv.org/abs/1412.6572">https://arxiv.org/abs/1412.6572</a></li>
+<li><strong>MITRE ATT&amp;CK for Mobile:</strong> <em>T1633 / T1430: Application Reverse Engineering and Binary Analysis Techniques.</em> Available at: <a href="https://attack.mitre.org/matrices/mobile/">https://attack.mitre.org/matrices/mobile/</a></li>
+</ul>
+<hr />
+<p><em>Security Engineering Lead focused on abuse detection, trust &amp; safety, and security automation at scale. Drafted with AI assistance and reviewed for technical accuracy.</em></p>
+  </article>
+</body>
+</html>

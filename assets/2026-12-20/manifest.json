@@ -1,0 +1,224 @@
+[
+  {
+    "slot_id": "cover",
+    "is_cover": true,
+    "heading": "Bypassing Mobile Identity Models via TFLite Extraction",
+    "core_technical_idea": "The structural transparency of embedded TFLite FlatBuffers enables offline surrogate model cloning, unlimited Projected Gradient Descent iterations bypassing API rate limits, and subsequent runtime memory injection via Frida.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Embedded TFLite FlatBuffer extraction from mobile binary",
+      "Local surrogate model reconstruction",
+      "Offline Projected Gradient Descent (PGD) attack loop",
+      "Frida runtime memory injection into biometric pipeline"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Left-to-right data flow tracking the pipeline from mobile app asset extraction to local adversarial perturbation generation and final runtime memory patching.",
+    "alt_text": "Architectural diagram showing the extraction of a TFLite FlatBuffer from a mobile app, local Projected Gradient Descent optimization bypassing cloud rate limits, and memory injection via Frida into the biometric verification pipeline.",
+    "caption": "From binary extraction to memory injection: how attackers bypass API rate limits by executing Projected Gradient Descent entirely offline.",
+    "mermaid_code": "flowchart TD\n    A[Mobile App Binary] -->|Extract Embedded Asset| B[TFLite FlatBuffer]\n    B -->|Parse Schema & Weights| C[Local Surrogate Model]\n    C -->|Execute Offline PGD Loop| D[Adversarial Perturbation]\n    D -->|Bypass Cloud Rate Limits| E[Frida Hooking Framework]\n    E -->|Patch Runtime Memory| F[Bypassed Biometric Check]\n    style A fill:#1e1e2e,stroke:#f38ba8,stroke-width:2px,color:#cdd6f4\n    style B fill:#1e1e2e,stroke:#fab387,stroke-width:2px,color:#cdd6f4\n    style C fill:#1e1e2e,stroke:#f9e2af,stroke-width:2px,color:#cdd6f4\n    style D fill:#1e1e2e,stroke:#a6e3a1,stroke-width:2px,color:#cdd6f4\n    style E fill:#1e1e2e,stroke:#89b4fa,stroke-width:2px,color:#cdd6f4\n    style F fill:#1e1e2e,stroke:#cba6f7,stroke-width:2px,color:#cdd6f4",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 9,
+      "aesthetic_quality": 8,
+      "brand_consistency": 8,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-20/cover.png"
+  },
+  {
+    "slot_id": "sec-01-unpacking-the-apk-to-locate-and-extract-",
+    "is_cover": false,
+    "heading": "Unpacking the APK to Locate and Extract Embedded FlatBuffer TFLite Binaries",
+    "core_technical_idea": "The automated extraction pipeline from raw ZIP extraction to TFLite FlatBuffer magic byte verification at offset 4.",
+    "visual_type": "diagram",
+    "must_show": [
+      "APK Archive input",
+      "Unzip via Apktool or Unzip",
+      "assets/ and res/raw/ directories",
+      "Magic Byte Inspection checking offset 4 for TFL3",
+      "FlatBuffer validation and metadata extraction"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-down sequential flowchart displaying the transformation and filtering of files from compressed archive to validated machine learning model assets.",
+    "alt_text": "Flowchart depicting the APK extraction and TFLite FlatBuffer discovery pipeline.",
+    "caption": "Automated discovery of embedded machine learning models relies on parsing uncompressed APK assets for the 'TFL3' magic identifier.",
+    "mermaid_code": "flowchart TD\n    A[APK Archive] -->|Unzip / Apktool| B[Extracted Directory]\n    B --> C1[assets/*.tflite]\n    B --> C2[res/raw/*.bin]\n    C1 --> D[Magic Byte Inspection]\n    C2 --> D\n    D -->|Offset 4: 0x54464C33 'TFL3'| E[FlatBuffer Schema Validation]\n    E --> F[Extracted Model Metadata]",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 10,
+      "technical_fidelity": 10,
+      "aesthetic_quality": 9,
+      "brand_consistency": 9,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-20/sec-01-unpacking-the-apk-to-locate-and-extract-.png"
+  },
+  {
+    "slot_id": "sec-02-parsing-the-tflite-flatbuffer-schema-to-",
+    "is_cover": false,
+    "heading": "Parsing the TFLite FlatBuffer Schema to Reconstruct the Complete Computational Graph",
+    "core_technical_idea": "FlatBuffer schema traversal allows zero-copy direct offset reading from the TFLite binary to locate subgraphs, tensor metadata, and raw weight buffers for model reconstruction.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Offset 4 magic identifier TFL3",
+      "Root Table pointers to Subgraphs and Buffers",
+      "Tensor metadata mapping (shapes, INT8/FLOAT32 types, quantization scales)",
+      "Buffer index pointer link between Tensor metadata and raw Buffer data",
+      "Extraction target: PyTorch/JAX surrogate model"
+    ],
+    "must_avoid": [
+      "padlocks",
+      "hooded hackers",
+      "binary rain",
+      "generic circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Horizontal left-to-right workflow with distinct structural blocks: Binary Header on the far left, FlatBuffer schema tables in the center, and the extracted surrogate model target on the right.",
+    "alt_text": "Flowchart diagram illustrating FlatBuffer schema offset traversal: starting at offset 4 (TFL3 identifier), resolving the Root Table to Subgraphs, Tensors, and Buffers, and linking buffer indices to reconstruct a surrogate PyTorch or JAX model.",
+    "caption": "Direct offset dereferencing in TFLite FlatBuffers enables instant extraction of graph topology and raw weight matrices without full data deserialization.",
+    "mermaid_code": "flowchart LR\n    subgraph Binary [\"TFLite Binary Data\"]\n        Magic[\"Offset 0x04: Identifier 'TFL3'\"]\n        Root[\"Root Table Offset\"]\n    end\n\n    subgraph Schema [\"FlatBuffer Schema Traversals (schema.fbs)\"]\n        Subgraphs[\"Subgraphs Array<br/>(Execution Flow & Nodes)\"]\n        Tensors[\"Tensors Array<br/>(DataType, Shapes, Quant Scales)\"]\n        Buffers[\"Buffers Array<br/>(Raw Weight Bytes)\"]\n    end\n\n    subgraph Extraction [\"Surrogate Reconstruction\"]\n        Surrogate[\"Local PyTorch / JAX Model<br/>(White-Box Gradients)\"]\n    end\n\n    Magic --> Root\n    Root --> Subgraphs\n    Root --> Buffers\n    Subgraphs --> Tensors\n    Tensors -- \"Buffer Index Mapping\" --> Buffers\n    Buffers --> Surrogate",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 10,
+      "technical_fidelity": 10,
+      "aesthetic_quality": 9,
+      "brand_consistency": 9,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-20/sec-02-parsing-the-tflite-flatbuffer-schema-to-.png"
+  },
+  {
+    "slot_id": "sec-03-executing-offline-projected-gradient-des",
+    "is_cover": false,
+    "heading": "Executing Offline Projected Gradient Descent Attacks on Reconstructed Local Surrogates",
+    "core_technical_idea": "Iterative PGD optimization loop executed entirely offline on a cloned local surrogate model using zero remote API calls.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Local surrogate model gradient computation",
+      "Sign gradient direction step",
+      "L-infinity epsilon clipping projection",
+      "Iterative loop state transition",
+      "Isolation from remote backend (zero API calls)"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Central contained box representing the attacker's local environment containing the iterative math loop, with a visual disconnect to the untouched remote backend API.",
+    "alt_text": "Flowchart illustrating the offline Projected Gradient Descent (PGD) iterative optimization loop on a local surrogate model, detailing forward pass, gradient calculation, step application, L-infinity projection, and complete isolation from the remote backend.",
+    "caption": "Offline PGD iteratively calculates input gradients and clips perturbations within an L-infinity bounding box, completely bypassing API rate limits and detection mechanisms.",
+    "mermaid_code": "flowchart TD\n    subgraph LocalEnv [Attacker Machine: Zero API Calls]\n        X0[\"Original Input x_orig\"] --> Init[\"Set x(0) = x_orig\"]\n        Init --> LoopStart[\"Iteration t\"]\n        \n        subgraph PGDStep [Iterative Perturbation Step]\n            Grad[\"1. Compute Gradient<br/>\u2207_x L(\u03b8, x(t), y)\"]\n            Step[\"2. Sign Step<br/>x_step = x(t) + \u03b1 \u00b7 sign(\u2207_x L)\"]\n            Proj[\"3. Projection (\u03a0)<br/>Clip to [x_orig - \u03b5, x_orig + \u03b5]\"]\n            \n            Grad --> Step --> Proj\n        end\n        \n        LoopStart --> Grad\n        Proj --> Check{\"t < Max Iterations?\"}\n        Check -- Yes (Iterate) --> LoopStart\n        Check -- No (Complete) --> XAdv[\"Final Adversarial Input x_adv\"]\n    end\n    \n    RemoteBackend[\"Remote Backend API<br/>(Never Contacted)\"]\n    LocalEnv -. \"No Network Traffic\" .-> RemoteBackend",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 10,
+      "technical_fidelity": 9,
+      "aesthetic_quality": 9,
+      "brand_consistency": 9,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-20/sec-03-executing-offline-projected-gradient-des.png"
+  },
+  {
+    "slot_id": "sec-04-bypassing-mobile-identity-verification-p",
+    "is_cover": false,
+    "heading": "Bypassing Mobile Identity Verification Pipelines Without Triggering API Rate Limits",
+    "core_technical_idea": "The local memory interception path where Frida hooks the TFLite interpreter and bypasses cloud-based rate limiters entirely.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Camera Frame / Input Tensors",
+      "Frida Runtime Hook",
+      "TFLite Interpreter.run()",
+      "Local Memory Buffer",
+      "Boolean Pass/Fail Flag",
+      "Cloud WAF & Rate Limiters (Bypassed)"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Horizontal data flow showing the split between local client-side memory execution (vulnerable to memory hooking) and remote backend defenses (which remain blind).",
+    "alt_text": "Sequence and architecture diagram illustrating how runtime instrumentation frameworks intercept local TFLite input tensors before evaluation, sending a forged pass/fail flag to the backend without triggering cloud rate limiters.",
+    "caption": "Local memory interception decouples adversarial manipulation from network telemetry, rendering cloud-based rate limits and WAFs ineffective.",
+    "mermaid_code": "flowchart LR\n    subgraph Device [Client Device Memory Context]\n        direction LR\n        Camera[Camera Frame] --> Tensor[Input Tensors]\n        Tensor -->|Frida Memory Hook| Intercept[Adversarial Perturbation]\n        Intercept --> TFLite[TFLite Interpreter.run]\n        TFLite --> Eval[Deterministic Threshold > 0.85]\n        Eval --> Flag[Boolean Pass/Fail Flag]\n    end\n\n    subgraph Cloud [Backend Infrastructure]\n        WAF[WAF & Rate Limiters]\n    end\n\n    Flag -->|Transmitted Signed Token| WAF\n    style Frida fill:#ffdddd,stroke:#ff0000,stroke-width:2px\n    style WAF fill:#eef,stroke:#999,stroke-dasharray: 5 5",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 8,
+      "aesthetic_quality": 6,
+      "brand_consistency": 7,
+      "artifacts": 6
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-20/sec-04-bypassing-mobile-identity-verification-p.png"
+  },
+  {
+    "slot_id": "sec-05-hardening-on-device-model-security-throu",
+    "is_cover": false,
+    "heading": "Hardening On-Device Model Security Through Weight Obfuscation and Trusted Execution",
+    "core_technical_idea": "Secure end-to-end pipeline for on-device model delivery, hardware-backed decryption, and runtime integrity validation.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Dynamic fetch of encrypted model segments via TLS pinning",
+      "Hardware-backed TEE / StrongBox decryption",
+      "Android KeyStore / iOS Secure Enclave key binding",
+      "Runtime integrity attestation (Play Integrity / root detection)",
+      "Input distribution monitoring for adversarial perturbation defense"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-down secure pipeline showing network ingestion, hardware boundary isolation, execution memory, and runtime anomaly checks.",
+    "alt_text": "Architecture diagram illustrating secure dynamic model loading, hardware-backed decryption via TEE, runtime integrity attestation, and input anomaly monitoring.",
+    "caption": "Transitioning from static asset bundling to a zero-trust architecture utilizing hardware-backed TEEs and runtime attestation.",
+    "mermaid_code": "flowchart TD\n    Backend[Encrypted Model Segments] -->|TLS Pinning| App[Mobile Application]\n    subgraph TEE [Hardware-Backed TEE / StrongBox]\n        KeyStore[KeyStore / Secure Enclave] -->|Decryption Key| Decrypt[In-Memory Weight Decryption]\n    end\n    App --> Decrypt\n    Decrypt --> Model[Secure Runtime Model Execution]\n    Attestation[Play Integrity & Root Detection] -->|Environment Validated| Model\n    Model --> Anomaly[Input Distribution Monitoring] --> Output[Inference Result]",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 9,
+      "aesthetic_quality": 8,
+      "brand_consistency": 9,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-20/sec-05-hardening-on-device-model-security-throu.png"
+  }
+]
