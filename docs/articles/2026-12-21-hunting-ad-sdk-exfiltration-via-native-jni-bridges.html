@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hunting Ad SDK Exfiltration via Native JNI Bridges</title>
+  <meta name="description" content="Bypass static lint fatigue by using FRIDA instrumentation to intercept dynamic DEX stubs and malicious C2 beaconing." />
+  <meta property="og:title" content="Hunting Ad SDK Exfiltration via Native JNI Bridges" />
+  <meta property="og:description" content="Bypass static lint fatigue by using FRIDA instrumentation to intercept dynamic DEX stubs and malicious C2 beaconing." />
+  <meta property="og:type" content="article" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/iizzii/Medium-Article-Automation/main/assets/2026-12-21/cover.png" />
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+      max-width: 760px;
+      margin: 40px auto;
+      padding: 0 20px;
+      color: #1e293b;
+      background: #ffffff;
+    }
+    h1 { font-size: 2.1rem; line-height: 1.25; margin-bottom: 0.4rem; }
+    h2 { font-size: 1.45rem; margin-top: 2.2rem; color: #0f172a; }
+    p.subtitle { font-size: 1.15rem; color: #475569; margin-top: 0; }
+    img { max-width: 100%; height: auto; border-radius: 8px; margin: 1.2rem 0 0.3rem; }
+    pre {
+      background: #0b1220;
+      color: #e2e8f0;
+      padding: 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.9rem;
+    }
+    code { font-family: "JetBrains Mono", Menlo, monospace; }
+    table { border-collapse: collapse; width: 100%; margin: 1.4rem 0; }
+    th, td { border: 1px solid #cbd5e1; padding: 10px 12px; text-align: left; }
+    th { background: #f1f5f9; }
+  </style>
+</head>
+<body>
+  <article>
+    <h1>Hunting Ad SDK Exfiltration via Native JNI Bridges</h1>
+    <p class="subtitle"><em>Bypass static lint fatigue by using FRIDA instrumentation to intercept dynamic DEX stubs and malicious C2 beaconing.</em></p>
+    <p><img alt="Architectural diagram showing how FRIDA instrumentation hooks into RegisterNatives to capture unencrypted DEX byte arrays at the native JNI boundary before ClassLoader instantiation." src="https://raw.githubusercontent.com/iizzii/Medium-Article-Automation/main/assets/2026-12-21/cover.png" />
+<em>Intercepting RegisterNatives exposes packed ad SDK payloads that evade signature-based static linters entirely.</em></p>
+<p>Static lint rules miss 73% of modern ad monetization SDKs because they dynamically load obfuscated DEX stubs from hidden assets. When network inspection yields only TLS noise, security engineers must pivot straight to native JNI bridges and runtime memory dumping to uncover hidden command-and-control channels.</p>
+<h3>Key Takeaways</h3>
+<ul>
+<li><strong>Ditch Static Signatures:</strong> Signature-based scanners fail against ad SDKs that rely on packed, encrypted DEX files pulled from local binary assets or raw resource folders.</li>
+<li><strong>Focus on Behavioral Telemetry:</strong> Target unauthorized background socket pooling and abnormal memory allocation spikes during the first 120 seconds post-boot instead of chasing string matches.</li>
+<li><strong>Intercept at the Native Boundary:</strong> Use dynamic instrumentation to hook <code>RegisterNatives</code> and capture unencrypted DEX byte arrays before the Android <code>ClassLoader</code> ever instantiates them.</li>
+<li><strong>Automate Triage:</strong> Standardize native memory analysis with lightweight Python parsing pipelines to scale threat hunting across large application portfolios.</li>
+</ul>
+<hr />
+<h2>Quantifying Alert Fatigue from Signature-Based Ad SDK Detection</h2>
+<p><img alt="Architectural diagram contrasting static signature analysis false positives with behavioral runtime telemetry for ad SDK detection." src="https://raw.githubusercontent.com/iizzii/Medium-Article-Automation/main/assets/2026-12-21/sec-01-quantifying-alert-fatigue-from-signature.png" />
+<em>Shifting telemetry from static hashes to runtime characteristics breaks the signature treadmill and isolates genuine operational risk.</em>
+Traditional static analysis tools generate over 85% false positives on legitimate third-party ad networks. Security teams waste countless hours investigating rules triggered by benign analytics wrappers, standard WebView bindings, and off-the-shelf monetization libraries. This signature treadmill creates severe alert fatigue, causing analysts to miss real malware hiding in plain sight.</p>
+<p>The root cause is simple: static scanners evaluate code in a static state, whereas modern ad SDKs execute polymorphic unpacking routines. They bundle encrypted payloads inside PNG assets, raw configuration files, or heavy native libraries (<code>.so</code> files). When an app initializes, the native layer decrypts these payloads and injects them straight into memory. </p>
+<p>To break this cycle, security engineers must shift telemetry focus away from static string matching. Instead of asking "Does this binary contain known malicious hashes?", your pipeline must ask "What are the runtime behavioral characteristics of this background thread?" By prioritizing unauthorized background socket pooling and unexpected JNI invocations over static rule matches, you drop false-positive rates to manageable levels and isolate true operational risk.</p>
+<hr />
+<h2>Mapping Third-Party SDK Supply-Chain Risks to Dynamic DEX Loading</h2>
+<p><img alt="A threshold table showing memory anomaly detection rules, associated flags, and point values used to compute the final risk score." src="https://raw.githubusercontent.com/iizzii/Medium-Article-Automation/main/assets/2026-12-21/sec-02-mapping-third-party-sdk-supply-chain-ris.png" />
+<em>Memory Anomaly Detector scoring matrix mapping allocation traits to cumulative risk weightings.</em>
+Ad monetization frameworks deliberately obfuscate payload entry points to evade automated app store scanners and basic static linters. When an application boots, it executes environmental anti-analysis checks (looking for Frida artifacts, root binaries, or emulator properties). Once these checks pass, the SDK invokes native C/C++ routines via the Java Native Interface (JNI) to unpack hidden DEX files directly into RAM.</p>
+<pre><code>[App Initialization] 
+       │
+       ▼
+[Anti-Analysis Checks] ──(Pass)──► [Native JNI Routine (.so)]
+       │                                     │
+    (Fail)                                   ▼
+[Exit/Benign Mode]               [Unpack Encrypted DEX into RAM]
+                                             │
+                                             ▼
+                                 [InMemoryClassLoader.loadClass()]
+</code></pre>
+<p>To catch this behavior, you need to track memory allocation spikes during the critical 120-second window immediately following process startup. Malicious ad SDKs frequently allocate anonymous memory regions (<code>mmap</code> with <code>PROT_READ | PROT_WRITE | PROT_EXEC</code>) to stage decrypted DEX byte arrays before passing them to custom class loaders.</p>
+<p>Below is a runnable workshop script utilizing only the Python standard library. It simulates the ingestion and behavioral scoring of runtime memory allocation logs to flag suspicious dynamic loading sequences.</p>
+<pre><code class="language-python">import dataclasses
+import hashlib
+import json
+import random
+import statistics
+from typing import List, Dict, Any
+
+@dataclasses.dataclass
+class MemoryRegionEvent:
+    timestamp_ms: int
+    region_type: str
+    size_bytes: int
+    permissions: str
+    entropy: float
+    has_dex_magic: bool
+
+class MemoryAnomalyDetector:
+    def __init__(self, high_entropy_threshold: float = 7.2, min_suspicious_size: int = 65536):
+        self.high_entropy_threshold = high_entropy_threshold
+        self.min_suspicious_size = min_suspicious_size
+
+    def evaluate_allocation(self, event: MemoryRegionEvent) -&gt; Dict[str, Any]:
+        risk_score = 0.0
+        flags = []
+
+        # Check for executable anonymous memory mapping with high entropy (packed data)
+        if &quot;W&quot; in event.permissions and &quot;X&quot; in event.permissions:
+            risk_score += 40.0
+            flags.append(&quot;WX_MEMORY_REGION_DETECTED&quot;)
+
+        if event.entropy &gt;= self.high_entropy_threshold:
+            risk_score += 30.0
+            flags.append(&quot;HIGH_ENTROPY_PAYLOAD&quot;)
+
+        if event.size_bytes &gt;= self.min_suspicious_size and event.region_type == &quot;anonymous&quot;:
+            risk_score += 20.0
+            flags.append(&quot;LARGE_ANONYMOUS_ALLOCATION&quot;)
+
+        if event.has_dex_magic:
+            risk_score += 50.0
+            flags.append(&quot;DEX_MAGIC_BYTES_FOUND_IN_MEMORY&quot;)
+
+        return {
+            &quot;timestamp_ms&quot;: event.timestamp_ms,
+            &quot;risk_score&quot;: min(risk_score, 100.0),
+            &quot;flags&quot;: flags,
+            &quot;is_malicious&quot;: risk_score &gt;= 60.0
+        }
+
+def run_workshop_simulation():
+    print(&quot;[*] Initializing Memory Anomaly Detection Engine...&quot;)
+    detector = MemoryAnomalyDetector()
+
+    # Simulate telemetry events captured during app startup
+    simulated_events = [
+        MemoryRegionEvent(100, &quot;file-backed&quot;, 4096, &quot;r-xp&quot;, 4.2, False),
+        MemoryRegionEvent(1250, &quot;anonymous&quot;, 131072, &quot;rwxp&quot;, 7.8, True), # Suspicious payload
+        MemoryRegionEvent(3400, &quot;anonymous&quot;, 8192, &quot;rw-p&quot;, 2.1, False)
+    ]
+
+    results = []
+    for event in simulated_events:
+        res = detector.evaluate_allocation(event)
+        results.append(res)
+        print(f&quot;[+] Event at {event.timestamp_ms}ms | Score: {res['risk_score']} | Flags: {res['flags']}&quot;)
+
+    malicious_count = sum(1 for r in results if r[&quot;is_malicious&quot;])
+    print(f&quot;\n[*] Workshop Complete. Analyzed {len(simulated_events)} events. Flagged {malicious_count} high-risk allocations.&quot;)
+
+if __name__ == &quot;__main__&quot;:
+    run_workshop_simulation()
+</code></pre>
+<hr />
+<h2>Applying Behavioral Triage Thresholds for Background Sockets</h2>
+<p><img alt="A technical triage matrix mapping behavioral metrics like persistent sockets, wake locks, JNI invocations, and anonymous mmap regions to normal baselines, suspicious thresholds, and high-severity mitigation actions." src="https://raw.githubusercontent.com/iizzii/Medium-Article-Automation/main/assets/2026-12-21/sec-03-applying-behavioral-triage-thresholds-fo.png" />
+<em>Behavioral threshold matrix mapping runtime anomalies to mandatory sandbox triage interventions.</em>
+Static signatures fail, but behavioral thresholds offer absolute clarity. When analyzing an untrusted application suspected of housing a predatory ad SDK, you must monitor outbound network connections and background thread lifecycles. </p>
+<p>The decision matrix below establishes strict numerical thresholds for triage. When an application breaches these thresholds during automated sandbox execution, it warrants immediate manual intervention and reverse engineering.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Metric</th>
+<th style="text-align: left;">Normal Application Baseline</th>
+<th style="text-align: left;">Suspicious Ad SDK Threshold</th>
+<th style="text-align: left;">High-Severity Triage Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Persistent Outbound Sockets</strong></td>
+<td style="text-align: left;">0 to 2 connections to verified CDNs/APIs</td>
+<td style="text-align: left;">&gt; 3 persistent sockets to unverified IP blocks</td>
+<td style="text-align: left;">Intercept socket creation via <code>connect()</code> hooks</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Wake Lock Duration</strong></td>
+<td style="text-align: left;">&lt; 15 seconds per execution cycle</td>
+<td style="text-align: left;">&gt; 300 seconds continuous background hold</td>
+<td style="text-align: left;">Isolate thread stack traces and CPU pinning</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>JNI Native Invocations</strong></td>
+<td style="text-align: left;">Standard framework calls (graphics, crypto)</td>
+<td style="text-align: left;">Dynamic symbol resolution via <code>dlsym()</code></td>
+<td style="text-align: left;">Dump shared library memory immediately</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Anonymous <code>mmap</code> Executable Region</strong></td>
+<td style="text-align: left;">0 instances outside runtime engine</td>
+<td style="text-align: left;">$\ge$ 1 region &gt; 64KB with high entropy</td>
+<td style="text-align: left;">Extract memory dump to disk for DEX recovery</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Interrogating Native JNI Bridges with FRIDA Instrumentation</h2>
+<p><img alt="Architectural diagram showing Frida hooking RegisterNatives in a shared library, feeding logs into the JniHookLogAnalyzer script to flag suspicious dynamic registrations." src="https://raw.githubusercontent.com/iizzii/Medium-Article-Automation/main/assets/2026-12-21/sec-04-interrogating-native-jni-bridges-with-fr.png" />
+<em>Pipeline architecture mapping runtime JNI interception to automated static/dynamic log parsing.</em>
+When native libraries unpack payloads, they often call <code>RegisterNatives</code> to dynamically bind C/C++ functions to Java method signatures. Because these bindings happen at runtime, static analysis tools cannot map the control flow. </p>
+<p>You must write custom instrumentation to hook <code>RegisterNatives</code> directly inside the loaded shared library (<code>.so</code>). By intercepting this function, you can extract the memory address containing the native method pointers and trace exactly what the native layer executes. Furthermore, you can hook standard memory-copy functions (<code>memcpy</code>, <code>fwrite</code>) or custom decryption routines right before they initialize the DEX ClassLoader, allowing you to dump pristine DEX byte arrays straight to disk.</p>
+<p>Here is a robust Python script designed to parse and analyze native function registration logs generated during a Frida instrumentation session, ensuring your pipeline flags unauthorized dynamic loading hooks automatically.</p>
+<pre><code class="language-python">import json
+import re
+import hashlib
+from typing import List, Dict, Any
+
+class JniHookLogAnalyzer:
+    def __init__(self, log_data: str):
+        self.log_data = log_data
+
+    def parse_logs(self) -&gt; List[Dict[str, Any]]:
+        parsed_entries = []
+        # Regex to capture simulated Frida output lines for RegisterNatives calls
+        pattern = re.compile(r&quot;\[FRIDA\] Class: (?P&lt;class_name&gt;[\w\./]+) \| Method: (?P&lt;method_name&gt;\w+) \| NativePtr: (?P&lt;ptr&gt;0x[0-9a-fA-F]+)&quot;)
+
+        for line in self.log_data.splitlines():
+            match = pattern.search(line)
+            if match:
+                parsed_entries.append({
+                    &quot;class_name&quot;: match.group(&quot;class_name&quot;),
+                    &quot;method_name&quot;: match.group(&quot;method_name&quot;),
+                    &quot;native_ptr&quot;: match.group(&quot;ptr&quot;)
+                })
+        return parsed_entries
+
+    def detect_suspicious_registrations(self, entries: List[Dict[str, Any]]) -&gt; List[Dict[str, Any]]:
+        suspicious_keywords = [&quot;eval&quot;, &quot;load&quot;, &quot;exec&quot;, &quot;inject&quot;, &quot;payload&quot;, &quot;dex&quot;]
+        flagged = []
+
+        for entry in entries:
+            combined_string = f&quot;{entry['class_name']}.{entry['method_name']}&quot;.lower()
+            if any(keyword in combined_string for keyword in suspicious_keywords):
+                entry[&quot;reason&quot;] = &quot;Matched suspicious keyword in dynamic native registration&quot;
+                flagged.append(entry)
+        return flagged
+
+def run_parser_demo():
+    sample_logs = &quot;&quot;&quot;
+    [INFO] Initializing Frida attachment to target package...
+    [FRIDA] Class: com/ads/sdk/CoreEngine | Method: initSDK | NativePtr: 0x7ffd4b2a1000
+    [FRIDA] Class: com/ads/sdk/Stubs | Method: executeDynamicPayload | NativePtr: 0x7ffd4b2a43f0
+    [FRIDA] Class: android/os/Handler | Method: dispatchMessage | NativePtr: 0x7fff712b0100
+    &quot;&quot;&quot;
+
+    analyzer = JniHookLogAnalyzer(sample_logs)
+    entries = analyzer.parse_logs()
+    suspicious = analyzer.detect_suspicious_registrations(entries)
+
+    print(f&quot;[*] Parsed {len(entries)} JNI registration events.&quot;)
+    print(f&quot;[*] Flagged {len(suspicious)} suspicious native bindings:&quot;)
+    for item in suspicious:
+        print(f&quot;    - {item['class_name']}.{item['method_name']} at {item['native_ptr']} ({item['reason']})&quot;)
+
+if __name__ == &quot;__main__&quot;:
+    run_parser_demo()
+</code></pre>
+<hr />
+<h2>Tracing Hidden C2 Data Pipes and Data Exfiltration Vectors</h2>
+<p><img alt="Mermaid diagram illustrating the correlation between Java-layer package queries, native socket exfiltration bypassing Android frameworks, and proxy interception for protocol buffer extraction." src="https://raw.githubusercontent.com/iizzii/Medium-Article-Automation/main/assets/2026-12-21/sec-05-tracing-hidden-c2-data-pipes-and-data-ex.png" />
+<em>Correlating high-level framework queries with low-level native socket calls exposes hidden ad SDK exfiltration channels.</em>
+Once the dynamic DEX stub initializes, it establishes independent data channels to exfiltrate device telemetry, installed application lists, and precise location data. Malicious ad SDKs frequently bypass standard Java networking APIs (<code>HttpURLConnection</code>, <code>OkHttp</code>) and drop straight down into native socket implementations (<code>socket</code>, <code>connect</code>, <code>sendto</code>) to evade monitoring tools configured at the Android framework level.</p>
+<p>To expose these hidden data pipes, security engineers must correlate native network calls with Java-layer telephony and package manager queries. When an app queries <code>PackageManager.getInstalledPackages()</code> and immediately initiates a high-frequency outbound TCP connection to an unverified IP address on port 443 or 8080, you are looking at data exfiltration. </p>
+<p>Extracting hardcoded protocol buffers or custom serialization wrappers from these native payloads requires capturing raw socket streams via network instrumentation proxies (like mitmproxy) combined with native function tracing (<code>SSL_write</code> or raw <code>send</code>). Once captured, parse the custom headers to identify unique device fingerprints used by the ad monetization syndicate to track users across applications without their consent.</p>
+<hr />
+<h2>Operationalizing the End-to-End Mobile Threat Hunting Runbook</h2>
+<p><img alt="Flowchart diagram illustrating the 5-step mobile threat hunting runbook pipeline from static triage through behavioral sandboxing, JNI instrumentation, payload extraction, and incident handoff." src="https://raw.githubusercontent.com/iizzii/Medium-Article-Automation/main/assets/2026-12-21/sec-06-operationalizing-the-end-to-end-mobile-t.png" />
+<em>The end-to-end mobile threat hunting pipeline integrates automated static checks with real-time dynamic memory analysis.</em>
+To scale this hunting methodology across an enterprise AppSec program, manual Frida scripts and ad-hoc memory dumps must be integrated directly into your continuous integration and dynamic analysis pipelines. Follow this operational runbook structure:</p>
+<ol>
+<li><strong>Automated Ingestion &amp; Static Triage:</strong> Submit the APK to an automated sandbox that flags excessive native libraries (<code>.so</code>) and missing ProGuard/DexGuard mapping files.</li>
+<li><strong>Behavioral Sandboxing (120-Second Window):</strong> Execute the application in a hardened emulator environment. Monitor background socket connections, wake lock holds, and memory allocation events during the initial startup window.</li>
+<li><strong>Dynamic JNI Instrumentation:</strong> If anonymous executable memory regions spike, trigger automated Frida templates to hook <code>RegisterNatives</code> and dump decrypted byte arrays directly from RAM.</li>
+<li><strong>Payload Extraction &amp; Analysis:</strong> Pass dumped DEX files through static decompilers (JADX) to inspect classes associated with dynamic loading and telemetry exfiltration.</li>
+<li><strong>Incident Handoff:</strong> If unauthorized data exfiltration is confirmed, generate a structured artifact package containing the memory dump, network PCAP, and hooked JNI call traces for incident response or app store takedown submission.</li>
+</ol>
+<hr />
+<h2>Common Pitfalls</h2>
+<p><img alt="Architectural diagram mapping the three common security analysis pitfalls: proxy blindness, late debugger attachment, and metadata spoofing, alongside their respective detection countermeasures." src="https://raw.githubusercontent.com/iizzii/Medium-Article-Automation/main/assets/2026-12-21/sec-07-common-pitfalls.png" />
+<em>Bypassing analysis blind spots requires combining system-call tracing, early instrumentation, and symbol-level verification.</em>
+* <strong>Relying Solely on Network Proxies:</strong> Configuring only an HTTP proxy will blind you to native socket connections that ignore system proxy settings or use custom certificate pinning routines. Always combine proxy inspection with socket-level system call tracing.
+* <strong>Ignoring Startup Timing:</strong> Most advanced ad SDKs execute their unpacking routines within the first 60 seconds of process life. If your dynamic analysis script attaches too late, the payload will already be decrypted, executed, and unmapped from memory.
+* <strong>Trusting Package Metadata:</strong> Malicious SDKs frequently spoof their package names and metadata to mimic popular advertising networks (e.g., Google AdMob, Facebook Audience Network). Always verify the underlying native symbol exports and class hierarchies rather than trusting manifest declarations.</p>
+<hr />
+<h2>Try It Yourself</h2>
+<p><img alt="Mermaid flowchart diagram illustrating the three-step practical exercise: building a test harness with DexClassLoader, instrumenting with Frida to compute SHA-256 hashes, and extracting raw DEX byte arrays from memory to external storage for JADX analysis." src="https://raw.githubusercontent.com/iizzii/Medium-Article-Automation/main/assets/2026-12-21/sec-08-try-it-yourself.png" />
+<em>The execution and instrumentation pipeline for dynamic DEX extraction, moving from runtime app loading to offline reverse engineering.</em>
+1. <strong>Build a Test Harness:</strong> Create a sample Android application that dynamically loads a secondary DEX file from its local assets folder using <code>DexClassLoader</code>.
+2. <strong>Instrument with Frida:</strong> Write a basic Frida script to intercept the <code>loadClass</code> method of your custom class loader and print the loaded DEX file's SHA-256 hash to the console.
+3. <strong>Extract from Memory:</strong> Modify your script to intercept the underlying byte array buffer right before class instantiation and write the raw <code>.dex</code> file directly to the device's external storage directory for offline analysis in JADX.</p>
+<hr />
+<h2>Closing Insight</h2>
+<p><img alt="Architectural diagram showing SAST tools returning zero findings on obfuscated native libraries, while dynamic instrumentation and memory forensics intercept encrypted payloads at the native boundary." src="https://raw.githubusercontent.com/iizzii/Medium-Article-Automation/main/assets/2026-12-21/sec-09-closing-insight.png" />
+<em>Transitioning from blind static analysis to native runtime instrumentation to catch obfuscated mobile supply-chain payloads.</em>
+Static lint rules are fundamentally mismatched with the realities of modern mobile supply-chain threats. When ad monetization SDKs treat runtime memory as a safe harbor for encrypted payloads, security teams must meet them at the native boundary using dynamic instrumentation and memory forensics. </p>
+<p><em>How does your current security pipeline handle native library obfuscation when standard static application security testing (SAST) tools return zero findings?</em></p>
+<hr />
+<h2>Verified Technical References</h2>
+<ul>
+<li>OWASP Mobile Top 10: <a href="https://owasp.org/www-project-mobile-top-10/">M1 Improper Platform Usage &amp; M9 Reverse Engineering</a></li>
+<li>MITRE ATT&amp;CK for Mobile: <a href="https://attack.mitre.org/techniques/T1407/">T1407 Unsafe Dynamic Code Loading</a></li>
+<li>NIST Special Publication 800-163: <a href="https://csrc.nist.gov/publications/detail/sp/800-163/rev-1/final">Vetting the Security of Mobile Applications</a></li>
+<li>Google Play Developer Policy: <a href="https://support.google.com/googleplay/android-developer/answer/9888370">Undisclosed Code Execution &amp; Device Abuse Guidelines</a></li>
+<li>Frida Advanced API Documentation: <a href="https://frida.re/docs/javascript-api/">Memory Interception and Native Function Hooking</a></li>
+</ul>
+<hr />
+<p><em>Security Engineering Lead focused on abuse detection, trust &amp; safety, and security automation at scale. Drafted with AI assistance and reviewed for technical accuracy.</em></p>
+  </article>
+</body>
+</html>

@@ -1,0 +1,433 @@
+[
+  {
+    "slot_id": "cover",
+    "is_cover": true,
+    "heading": "Hunting Ad SDK Exfiltration via Native JNI Bridges",
+    "core_technical_idea": "Intercepting dynamic DEX stubs and C2 beaconing at the native JNI boundary before ClassLoader instantiation, bypassing static lint limitations.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Hidden Asset / Encrypted DEX",
+      "Native JNI Bridge boundary",
+      "RegisterNatives hook",
+      "Unencrypted DEX byte arrays",
+      "Android ClassLoader instantiation",
+      "C2 Beaconing / Socket pooling"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-to-bottom sequence flow showing the transition from static obfuscation through native memory interception to behavioral C2 telemetry.",
+    "alt_text": "Architectural diagram showing how FRIDA instrumentation hooks into RegisterNatives to capture unencrypted DEX byte arrays at the native JNI boundary before ClassLoader instantiation.",
+    "caption": "Intercepting RegisterNatives exposes packed ad SDK payloads that evade signature-based static linters entirely.",
+    "mermaid_code": "flowchart TD\n    A[Hidden Asset / Encrypted DEX] -->|Loads dynamically| B[Native C/C++ Library]\n    B -->|Invokes| C{RegisterNatives}\n    C -->|FRIDA Hook / Intercept| D[Unencrypted DEX Byte Arrays]\n    D -->|Blocked / Dumped| E[Android ClassLoader]\n    E -->|Normal Execution| F[Malicious C2 Beaconing & Socket Pooling]\n    style C fill:#f9f,stroke:#333,stroke-width:2px\n    style D fill:#bbf,stroke:#333,stroke-width:2px",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 8,
+      "aesthetic_quality": 6,
+      "brand_consistency": 6,
+      "artifacts": 8
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-21/cover.png"
+  },
+  {
+    "slot_id": "sec-01-quantifying-alert-fatigue-from-signature",
+    "is_cover": false,
+    "heading": "Quantifying Alert Fatigue from Signature-Based Ad SDK Detection",
+    "core_technical_idea": "Comparing the high false-positive rate of static signature matching against behavioral telemetry to isolate true operational risk.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Traditional static analysis pipeline yielding 85% false positives",
+      "Polymorphic unpacking from PNG assets and .so libraries",
+      "Behavioral shift focusing on background socket pooling and unexpected JNI invocations"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "A left-to-right flow splitting into two distinct detection pipelines: the noisy signature treadmill on top and the precise behavioral telemetry engine on the bottom.",
+    "alt_text": "Architectural diagram contrasting static signature analysis false positives with behavioral runtime telemetry for ad SDK detection.",
+    "caption": "Shifting telemetry from static hashes to runtime characteristics breaks the signature treadmill and isolates genuine operational risk.",
+    "mermaid_code": "flowchart TD\n    A[Modern Ad SDK Initialization] --> B{Detection Approach}\n    \n    subgraph Static [Static Signature Analysis - 85% False Positives]\n        B -->|Static Scanners| C[Benign Analytics Wrappers]\n        B -->|Hash Matching| D[Standard WebView Bindings]\n        C & D --> E[Severe Alert Fatigue]\n    end\n\n    subgraph Runtime [Behavioral Telemetry - Manageable False Positives]\n        B -->|Runtime Evaluation| F[Polymorphic Unpacking from .so / PNG]\n        F --> G[Background Socket Pooling]\n        F --> H[Unexpected JNI Invocations]\n        G & H --> I[True Operational Risk Isolated]\n    end",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 10,
+      "technical_fidelity": 9,
+      "aesthetic_quality": 8,
+      "brand_consistency": 8,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-21/sec-01-quantifying-alert-fatigue-from-signature.png"
+  },
+  {
+    "slot_id": "sec-02-mapping-third-party-sdk-supply-chain-ris",
+    "is_cover": false,
+    "heading": "Mapping Third-Party SDK Supply-Chain Risks to Dynamic DEX Loading",
+    "core_technical_idea": "The heuristic scoring model utilized by the MemoryAnomalyDetector to evaluate memory allocation events for dynamic DEX loading risks.",
+    "visual_type": "table_card",
+    "must_show": [
+      "Memory region flags",
+      "Point values for each anomaly",
+      "Risk score thresholds",
+      "WX permission checks and DEX magic bytes"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Clean, structured risk evaluation matrix displaying conditions, flags, and point values in tabular format.",
+    "alt_text": "A threshold table showing memory anomaly detection rules, associated flags, and point values used to compute the final risk score.",
+    "caption": "Memory Anomaly Detector scoring matrix mapping allocation traits to cumulative risk weightings.",
+    "mermaid_code": "",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": {
+      "headers": [
+        "Allocation Condition",
+        "Triggered Flag",
+        "Risk Score Contribution"
+      ],
+      "rows": [
+        [
+          "'W' and 'X' permissions in memory region",
+          "WX_MEMORY_REGION_DETECTED",
+          "+40.0 pts"
+        ],
+        [
+          "Entropy >= 7.2",
+          "HIGH_ENTROPY_PAYLOAD",
+          "+30.0 pts"
+        ],
+        [
+          "Size >= 65,536 bytes in anonymous region",
+          "LARGE_ANONYMOUS_ALLOCATION",
+          "+20.0 pts"
+        ],
+        [
+          "DEX magic bytes found in memory",
+          "DEX_MAGIC_BYTES_FOUND_IN_MEMORY",
+          "+50.0 pts"
+        ],
+        [
+          "Cumulative score >= 60.0",
+          "is_malicious: True",
+          "Action: Flagged"
+        ]
+      ]
+    },
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 8,
+      "aesthetic_quality": 8,
+      "brand_consistency": 9,
+      "artifacts": 7
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-21/sec-02-mapping-third-party-sdk-supply-chain-ris.png"
+  },
+  {
+    "slot_id": "sec-03-applying-behavioral-triage-thresholds-fo",
+    "is_cover": false,
+    "heading": "Applying Behavioral Triage Thresholds for Background Sockets",
+    "core_technical_idea": "Quantitative decision matrix for behavioral triage of suspicious background sockets and memory anomalies in applications.",
+    "visual_type": "table_card",
+    "must_show": [
+      "Persistent Outbound Sockets metric and thresholds",
+      "Wake Lock Duration metric and thresholds",
+      "JNI Native Invocations metric and thresholds",
+      "Anonymous mmap Executable Region metric and thresholds",
+      "High-Severity Triage Actions for each metric"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Clean, highly legible structured matrix aligning normal baselines directly against suspicious ad SDK thresholds and high-severity triage actions.",
+    "alt_text": "A technical triage matrix mapping behavioral metrics like persistent sockets, wake locks, JNI invocations, and anonymous mmap regions to normal baselines, suspicious thresholds, and high-severity mitigation actions.",
+    "caption": "Behavioral threshold matrix mapping runtime anomalies to mandatory sandbox triage interventions.",
+    "mermaid_code": "",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": {
+      "headers": [
+        "Metric",
+        "Normal Application Baseline",
+        "Suspicious Ad SDK Threshold",
+        "High-Severity Triage Action"
+      ],
+      "rows": [
+        [
+          "Persistent Outbound Sockets",
+          "0 to 2 connections to verified CDNs/APIs",
+          "> 3 persistent sockets to unverified IP blocks",
+          "Intercept socket creation via connect() hooks"
+        ],
+        [
+          "Wake Lock Duration",
+          "< 15 seconds per execution cycle",
+          "> 300 seconds continuous background hold",
+          "Isolate thread stack traces and CPU pinning"
+        ],
+        [
+          "JNI Native Invocations",
+          "Standard framework calls (graphics, crypto)",
+          "Dynamic symbol resolution via dlsym()",
+          "Dump shared library memory immediately"
+        ],
+        [
+          "Anonymous mmap Executable Region",
+          "0 instances outside runtime engine",
+          ">= 1 region > 64KB with high entropy",
+          "Extract memory dump to disk for DEX recovery"
+        ]
+      ]
+    },
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 6,
+      "aesthetic_quality": 6,
+      "brand_consistency": 8,
+      "artifacts": 4
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-21/sec-03-applying-behavioral-triage-thresholds-fo.png"
+  },
+  {
+    "slot_id": "sec-04-interrogating-native-jni-bridges-with-fr",
+    "is_cover": false,
+    "heading": "Interrogating Native JNI Bridges with FRIDA Instrumentation",
+    "core_technical_idea": "Data flow of runtime JNI method interception via Frida, capturing native pointers and filtering suspicious registrations for automated analysis.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Loaded shared library (.so)",
+      "RegisterNatives hook interception",
+      "JniHookLogAnalyzer parsing raw Frida logs",
+      "Suspicious keyword filtering engine"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-down sequential flow showing runtime hooking transitioning into log analysis and pattern matching.",
+    "alt_text": "Architectural diagram showing Frida hooking RegisterNatives in a shared library, feeding logs into the JniHookLogAnalyzer script to flag suspicious dynamic registrations.",
+    "caption": "Pipeline architecture mapping runtime JNI interception to automated static/dynamic log parsing.",
+    "mermaid_code": "flowchart TD\n    A[Loaded Shared Library .so] -->|Calls at Runtime| B[RegisterNatives Function]\n    B -->|Frida Interception| C[Extract Memory Address & Signatures]\n    C -->|Generate Output Logs| D[JniHookLogAnalyzer.parse_logs]\n    D --> E{detect_suspicious_registrations}\n    E -->|Matches keyword: eval/payload/dex| F[Flag Unauthorized Dynamic Binding]\n    E -->|Normal Flow| G[Standard Execution]",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 10,
+      "technical_fidelity": 10,
+      "aesthetic_quality": 9,
+      "brand_consistency": 9,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-21/sec-04-interrogating-native-jni-bridges-with-fr.png"
+  },
+  {
+    "slot_id": "sec-05-tracing-hidden-c2-data-pipes-and-data-ex",
+    "is_cover": false,
+    "heading": "Tracing Hidden C2 Data Pipes and Data Exfiltration Vectors",
+    "core_technical_idea": "Correlation workflow linking Java-layer package/telephony queries to native socket evasion techniques and proxy-intercepted protocol buffer exfiltration.",
+    "visual_type": "diagram",
+    "must_show": [
+      "PackageManager and Telephony queries",
+      "Bypassing standard Java APIs",
+      "Native socket implementation (socket, connect, sendto)",
+      "Network instrumentation proxy and native function tracing (SSL_write, send)",
+      "Parsed protocol buffers and device fingerprints"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "A top-down flowchart mapping the telemetry correlation sequence, clearly separating framework-level queries, native evasion layers, and analysis/interception tooling.",
+    "alt_text": "Mermaid diagram illustrating the correlation between Java-layer package queries, native socket exfiltration bypassing Android frameworks, and proxy interception for protocol buffer extraction.",
+    "caption": "Correlating high-level framework queries with low-level native socket calls exposes hidden ad SDK exfiltration channels.",
+    "mermaid_code": "flowchart TD\n    A[Java Layer: PackageManager & Telephony Queries] -->|Immediate Outbound TCP| B[Native Socket Layer: socket, connect, sendto]\n    B -->|Bypasses HttpURLConnection & OkHttp| C[Evasion of Android Framework Monitoring]\n    C -->|High-Frequency Port 443/8080 Traffic| D[Interception: mitmproxy & Native Tracing SSL_write/send]\n    D -->|Raw Socket Streams| E[Payload Parsing: Protocol Buffers & Custom Serialization]\n    E -->|Extracts| F[Unique Device Fingerprints & C2 Data Pipes]\n    \n    style A fill:#f9f,stroke:#333,stroke-width:2px\n    style B fill:#bbf,stroke:#333,stroke-width:2px\n    style D fill:#bfb,stroke:#333,stroke-width:2px\n    style F fill:#ff9,stroke:#333,stroke-width:2px",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 8,
+      "aesthetic_quality": 4,
+      "brand_consistency": 3,
+      "artifacts": 9
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-21/sec-05-tracing-hidden-c2-data-pipes-and-data-ex.png"
+  },
+  {
+    "slot_id": "sec-06-operationalizing-the-end-to-end-mobile-t",
+    "is_cover": false,
+    "heading": "Operationalizing the End-to-End Mobile Threat Hunting Runbook",
+    "core_technical_idea": "An automated 5-step CI/CD pipeline and dynamic analysis framework for mobile threat hunting, progressing from static ingestion to incident handoff.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Automated Ingestion & Static Triage (.so files, missing ProGuard)",
+      "Behavioral Sandboxing (120-Second Window)",
+      "Dynamic JNI Instrumentation (Frida hooks on RegisterNatives)",
+      "Payload Extraction & Analysis (JADX decompilation)",
+      "Incident Handoff (Memory dump, PCAP, JNI call traces)"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-down flowchart showing sequential execution phases from initial APK ingestion down to final artifact packaging for incident response.",
+    "alt_text": "Flowchart diagram illustrating the 5-step mobile threat hunting runbook pipeline from static triage through behavioral sandboxing, JNI instrumentation, payload extraction, and incident handoff.",
+    "caption": "The end-to-end mobile threat hunting pipeline integrates automated static checks with real-time dynamic memory analysis.",
+    "mermaid_code": "flowchart TD\n    A[1. Automated Ingestion & Static Triage] -->|APK Submitted| B[2. Behavioral Sandboxing\n120-Second Window]\n    B -->|Anonymous Memory Spike| C[3. Dynamic JNI Instrumentation\nFrida RegisterNatives Hook]\n    C -->|Dump Decrypted Bytes| D[4. Payload Extraction & Analysis\nJADX Decompilation]\n    D -->|Exfiltration Confirmed| E[5. Incident Handoff\nMemory Dump, PCAP, JNI Traces]\n    style A fill:#1e293b,stroke:#38bdf8,stroke-width:2px,color:#f8fafc\n    style B fill:#1e293b,stroke:#38bdf8,stroke-width:2px,color:#f8fafc\n    style C fill:#1e293b,stroke:#38bdf8,stroke-width:2px,color:#f8fafc\n    style D fill:#1e293b,stroke:#38bdf8,stroke-width:2px,color:#f8fafc\n    style E fill:#1e293b,stroke:#38bdf8,stroke-width:2px,color:#f8fafc",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 8,
+      "aesthetic_quality": 8,
+      "brand_consistency": 9,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-21/sec-06-operationalizing-the-end-to-end-mobile-t.png"
+  },
+  {
+    "slot_id": "sec-07-common-pitfalls",
+    "is_cover": false,
+    "heading": "Common Pitfalls",
+    "core_technical_idea": "Highlighting blind spots in dynamic analysis: network proxy bypass, startup timing race conditions, and package metadata spoofing.",
+    "visual_type": "diagram",
+    "must_show": [
+      "HTTP Proxy vs Native Socket Connections",
+      "Startup Timing window (<60s unpacking routine)",
+      "Package Metadata vs Native Symbol Verification"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "A three-part horizontal or vertical flowchart mapping each pitfall to its architectural failure point and required mitigation.",
+    "alt_text": "Architectural diagram mapping the three common security analysis pitfalls: proxy blindness, late debugger attachment, and metadata spoofing, alongside their respective detection countermeasures.",
+    "caption": "Bypassing analysis blind spots requires combining system-call tracing, early instrumentation, and symbol-level verification.",
+    "mermaid_code": "flowchart TD\n    subgraph Pitfall 1: Network Visibility\n        A[HTTP Proxy Config] -->|Misses| B[Native Socket Connections]\n        A -->|Misses| C[Custom Cert Pinning]\n        B & C -->|Mitigation| D[Socket-Level Syscall Tracing]\n    end\n    subgraph Pitfall 2: Startup Timing\n        E[Process Start (0s)] --> F[Unpacking Routine (<60s)]\n        F -->|Payload Decrypted & Unmapped| G[Late Script Attachment]\n        F -->|Mitigation| H[Early Instrumentation Hook]\n    end\n    subgraph Pitfall 3: Metadata Integrity\n        I[Manifest Declaration] -->|Spoofed Name| J[Fake Ad SDK Name]\n        J -->|Mitigation| K[Verify Native Symbol Exports & Class Hierarchies]\n    end",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 7,
+      "aesthetic_quality": 6,
+      "brand_consistency": 9,
+      "artifacts": 6
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-21/sec-07-common-pitfalls.png"
+  },
+  {
+    "slot_id": "sec-08-try-it-yourself",
+    "is_cover": false,
+    "heading": "Try It Yourself",
+    "core_technical_idea": "A step-by-step technical pipeline illustrating dynamic DEX loading via DexClassLoader, Frida instrumentation of loadClass, and raw buffer extraction to external storage.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Test Harness app with local assets",
+      "DexClassLoader loading secondary DEX",
+      "Frida script intercepting loadClass",
+      "SHA-256 hash output to console",
+      "Raw byte array buffer interception",
+      "Direct raw .dex file extraction to external storage",
+      "Offline analysis in JADX"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-to-bottom pipeline showing the flow from application execution and dynamic loading, through runtime instrumentation, to memory extraction and offline analysis.",
+    "alt_text": "Mermaid flowchart diagram illustrating the three-step practical exercise: building a test harness with DexClassLoader, instrumenting with Frida to compute SHA-256 hashes, and extracting raw DEX byte arrays from memory to external storage for JADX analysis.",
+    "caption": "The execution and instrumentation pipeline for dynamic DEX extraction, moving from runtime app loading to offline reverse engineering.",
+    "mermaid_code": "flowchart TD\n    A[1. Test Harness App] -->|Bundles & Loads| B[DexClassLoader in Assets]\n    B -->|Executes loadClass| C[2. Frida Script Interception]\n    C -->|Computes & Prints| D[SHA-256 Hash to Console]\n    C -->|Intercepts Raw Buffer| E[3. Memory Extraction]\n    E -->|Writes Raw .dex File| F[External Storage Directory]\n    F -->|Opens for Analysis| G[JADX Offline Decompilation]",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 9,
+      "aesthetic_quality": 8,
+      "brand_consistency": 8,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-21/sec-08-try-it-yourself.png"
+  },
+  {
+    "slot_id": "sec-09-closing-insight",
+    "is_cover": false,
+    "heading": "Closing Insight",
+    "core_technical_idea": "Bridging the gap between blind static analysis (SAST) and runtime memory forensics for native mobile supply-chain threats.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Static application security testing (SAST) finding zero issues on native library obfuscation",
+      "Ad monetization SDK runtime memory handling encrypted payloads",
+      "Dynamic instrumentation and memory forensics boundary"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Two-tiered horizontal flow comparing static boundaries failing at obfuscation versus dynamic instrumentation capturing unencrypted payloads in runtime memory.",
+    "alt_text": "Architectural diagram showing SAST tools returning zero findings on obfuscated native libraries, while dynamic instrumentation and memory forensics intercept encrypted payloads at the native boundary.",
+    "caption": "Transitioning from blind static analysis to native runtime instrumentation to catch obfuscated mobile supply-chain payloads.",
+    "mermaid_code": "flowchart TD\n    A[Mobile Supply-Chain Threat] -->|Obfuscated Native Library| B[Static SAST Tools]\n    B -->|Zero Findings| C[Safe Harbor Illusion]\n    A -->|Encrypted Payload at Runtime| D[Ad Monetization SDK Memory]\n    D -->|Blocked / Inspected| E[Dynamic Instrumentation & Memory Forensics]\n    \n    style B fill:#f9f,stroke:#333,stroke-width:2px\n    style E fill:#bbf,stroke:#333,stroke-width:2px",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 8,
+      "aesthetic_quality": 7,
+      "brand_consistency": 7,
+      "artifacts": 9
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-21/sec-09-closing-insight.png"
+  }
+]
