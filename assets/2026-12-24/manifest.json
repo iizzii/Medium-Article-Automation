@@ -1,0 +1,281 @@
+[
+  {
+    "slot_id": "cover",
+    "is_cover": true,
+    "heading": "How Backend Assertion Replay Defeated iOS App Attest in Production",
+    "core_technical_idea": "The vulnerability path showing how cached nonces bypass hardware cryptographic guarantees through assertion replay.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Physical iOS Device Farm",
+      "API Gateway with 15-min TTL Cache",
+      "Redis Nonce Store",
+      "App Attest Verification Engine",
+      "Replay Attack Loop"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Sequence or flow showing the interception and reuse of valid cryptographic signatures against the API gateway.",
+    "alt_text": "Sequence diagram illustrating how a 15-minute cached nonce in Redis allows physical iPhones to generate and replay 4.2 million valid App Attest signatures.",
+    "caption": "Architectural breakdown of how non-atomic nonce caching permitted high-frequency request replay from a 12-device farm.",
+    "mermaid_code": "sequenceDiagram\n    autonumber\n    participant Device as 12x Physical iPhones\n    participant Gateway as API Gateway\n    participant Redis as Redis Cache (15m TTL)\n    participant Engine as App Attest Engine\n    \n    Note over Device, Engine: Initial Legitimate Request\n    Device->>Gateway: Request Attestation Challenge (Nonce)\n    Gateway->>Redis: Store Nonce (TTL 15m)\n    Gateway->>Device: Return Nonce\n    Device->>Engine: Send Signed Assertion + Nonce\n    Engine->>Redis: Check Nonce (Read-Only)\n    Redis--isValid--Engine: Nonce Exists (Not Deleted)\n    Engine-->>Gateway: Attestation Pass (99.8%)\n    \n    Note over Device, Engine: The Replay Attack Loop (4.2M req/hr)\n    loop Every Request for 15 Minutes\n        Device->>Gateway: Replay Signed Assertion (Arbitrary Payloads)\n        Gateway->>Redis: Check Nonce (TTL Active)\n        Redis--isValid--Engine: Nonce Still Exists\n        Gateway-->>Device: Request Authorized (Bypassed Hardware Check)\n    end",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 7,
+      "aesthetic_quality": 6,
+      "brand_consistency": 8,
+      "artifacts": 7
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-24/cover.png"
+  },
+  {
+    "slot_id": "sec-01-caching-challenge-nonces-created-a-15-mi",
+    "is_cover": false,
+    "heading": "Caching Challenge Nonces Created a 15-Minute Window for Assertion Replay",
+    "core_technical_idea": "Replacing atomic single-use nonce deletion with a 15-minute TTL cache allows legitimate hardware attestation assertions to be replayed millions of times within the expiration window.",
+    "visual_type": "diagram",
+    "must_show": [
+      "API Gateway storing nonces with a 15-minute TTL without atomic deletion on read",
+      "Hardware signing step using real Secure Enclave/App Attest on a physical device",
+      "High-volume replay loop leveraging the valid cached nonce before TTL expiration"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Sequence diagram layout showing chronological flow: initial nonce generation, hardware attestation signing, and the persistent loop of replaying the signed assertion against the cached nonce.",
+    "alt_text": "Sequence diagram illustrating the assertion replay attack: an attacker gets a nonce, signs it once via iPhone App Attest, and replays the signed assertion 4.2 million times against an API gateway that checks but does not delete a 15-minute TTL cached nonce.",
+    "caption": "Shifting from atomic single-use deletion to a passive 15-minute TTL check eliminated Redis lock contention but allowed any single valid hardware assertion to be replayed 4.2M times.",
+    "mermaid_code": "sequenceDiagram\n    autonumber\n    participant A as Attacker Script\n    participant GW as API Gateway\n    participant R as Redis TTL Cache (15m)\n    participant SE as Physical Device (Secure Enclave)\n\n    A->>GW: 1. Request Challenge Nonce\n    GW->>R: Store Nonce (15m TTL, No Delete on Read)\n    GW-->>A: Return Nonce\n    A->>SE: 2. Forward Nonce to Device Farm\n    SE-->>A: 3. Sign Assertion via DCAppAttest\n    loop Replay Loop (4.2M Requests within TTL)\n        A->>GW: 4. Submit Replayed Assertion\n        GW->>R: Check Nonce Exists?\n        R-->>GW: Valid (Exists in TTL Cache)\n        GW-->>A: 200 OK (Validation Passed)\n    end",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 10,
+      "technical_fidelity": 9,
+      "aesthetic_quality": 8,
+      "brand_consistency": 9,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-24/sec-01-caching-challenge-nonces-created-a-15-mi.png"
+  },
+  {
+    "slot_id": "sec-02-replaying-signed-requests-how-12-iphones",
+    "is_cover": false,
+    "heading": "Replaying Signed Requests: How 12 iPhones Emulated 4.2 Million Bot Sessions",
+    "core_technical_idea": "The hardware-accelerated pipeline where 12 physical iPhones generate legitimate cryptographic assertions that are harvested and replayed across thousands of headless HTTP scrapers.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Backend API Gateway requesting challenge nonces",
+      "Control Server running pymobiledevice3 and Appium",
+      "Hardware farm of 12 physical iPhone 11 devices",
+      "DCAppAttestService::generateAssertion execution",
+      "Mass distribution to thousands of headless HTTP scrapers"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Left-to-right sequential data flow starting from the backend API gateway, cycling through the control server and physical iPhone hardware farm, and fanning out into a massive distribution network of headless scrapers.",
+    "alt_text": "System architecture diagram illustrating the workflow of the botnet, from nonce collection through hardware assertion on 12 physical iPhones to mass replay distribution across headless HTTP scrapers.",
+    "caption": "Operational pipeline showing how a small physical hardware farm feeds cryptographic assertions to a massive distributed scraper network.",
+    "mermaid_code": "flowchart TD\n    subgraph Backend\n        API[Backend API Gateway] -->|1. Request Nonce| Orchestrator\n    end\n\n    subgraph Control_Server [Control Server]\n        Orchestrator[Orchestrator Script\n(pymobiledevice3 / Appium)]\n    end\n\n    subgraph Hardware_Farm [12x Physical iPhone 11 Farm]\n        Orchestrator -->|2. Route Nonce| Phone[DCAppAttestService::generateAssertion]\n        Phone -->|3. Return Assertion Blob & JSON| Orchestrator\n    end\n\n    subgraph Distribution\n        Orchestrator -->|4. Mass Replay Distribution| Scrapers[Thousands of Headless HTTP Scrapers]\n        Scrapers -->|Floods Requests w/ Valid Headers| API\n    end\n\n    style Backend fill:#1e1e2e,stroke:#f38ba8,stroke-width:2px,color:#cdd6f4\n    style Control_Server fill:#1e1e2e,stroke:#fab387,stroke-width:2px,color:#cdd6f4\n    style Hardware_Farm fill:#1e1e2e,stroke:#a6e3a1,stroke-width:2px,color:#cdd6f4\n    style Distribution fill:#1e1e2e,stroke:#89b4fa,stroke-width:2px,color:#cdd6f4",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 6,
+      "technical_fidelity": 5,
+      "aesthetic_quality": 4,
+      "brand_consistency": 8,
+      "artifacts": 6
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-24/sec-02-replaying-signed-requests-how-12-iphones.png"
+  },
+  {
+    "slot_id": "sec-03-auditing-the-gateway-flaw-vulnerable-non",
+    "is_cover": false,
+    "heading": "Auditing the Gateway Flaw: Vulnerable Nonce Cache Implementation",
+    "core_technical_idea": "The API gateway validates nonces without atomic deletion and accepts valid signatures across multiple distinct unverified request payloads, enabling replay attacks.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Attacker client sending multiple unique payloads with the same replayed nonce",
+      "API Gateway assertion handler performing non-atomic nonce check",
+      "Missing body-to-hash verification allowing different payloads to pass"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Sequence flow showing the client executing multiple distinct requests using a single captured attestation nonce and signature against the vulnerable gateway.",
+    "alt_text": "Sequence diagram illustrating the vulnerability where an API gateway verifies a single captured attestation signature across multiple differing request payloads without nonce invalidation.",
+    "caption": "Replay attack vector: a single valid attestation signature successfully authenticates multiple distinct API payloads due to absent nonce eviction and unverified request bodies.",
+    "mermaid_code": "sequenceDiagram\n    autonumber\n    participant Attacker\n    participant Gateway as Vulnerable Gateway\n    participant Cache as Nonce Cache\n\n    Attacker->>Gateway: generate_nonce(client_id)\n    Gateway->>Cache: Store nonce (TTL: 900s)\n    Gateway-->>Attacker: challenge_nonce\n    \n    Note over Attacker,Gateway: iPhone signs nonce once (Mock Signature)\n\n    rect rgb(255, 230, 230)\n        Attacker->>Gateway: verify_assertion(nonce, Payload A: get_balance)\n        Gateway->>Cache: Check presence (nonce in cache? Yes)\n        Note right of Gateway: VULN 1: No atomic deletion\n        Note right of Gateway: VULN 2: Payload body unverified\n        Gateway-->>Attacker: Verification Passed = True\n    end\n\n    rect rgb(255, 230, 230)\n        Attacker->>Gateway: verify_assertion(nonce, Payload B: transfer funds)\n        Gateway->>Cache: Check presence (nonce in cache? Yes)\n        Gateway-->>Attacker: Verification Passed = True (REPLAY SUCCESS)\n    end",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 8,
+      "aesthetic_quality": 6,
+      "brand_consistency": 7,
+      "artifacts": 7
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-24/sec-03-auditing-the-gateway-flaw-vulnerable-non.png"
+  },
+  {
+    "slot_id": "sec-04-enforcing-strict-single-use-nonces-and-a",
+    "is_cover": false,
+    "heading": "Enforcing Strict Single-Use Nonces and Atomic Redis Eviction",
+    "core_technical_idea": "Atomic deletion of short-lived nonces in Redis via Lua scripts combined with cryptographic payload-nonce binding prevents race conditions and replay attacks.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Atomic Redis Lua script execution (EXISTS + DEL in 1 step)",
+      "30-second TTL key storage",
+      "SHA-256 payload binding (clientDataHash reconstruction)",
+      "Rejection path for duplicate/replayed requests"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Sequence diagram formatted left-to-right across three participants: Client, Attestation Gateway, and Redis Cache. Conditional alt-blocks clearly distinguish atomic success vs. single-use rejection paths.",
+    "alt_text": "Sequence diagram illustrating atomic nonce generation, short-lived storage in Redis, atomic Lua verification-and-delete execution, and payload hash comparison.",
+    "caption": "Atomic Redis Lua execution destroys nonces instantly on the first read attempt, eliminating race conditions prior to cryptographic payload verification.",
+    "mermaid_code": "sequenceDiagram\n    autonumber\n    participant C as Client\n    participant G as Attestation Gateway\n    participant R as Redis Cache\n\n    Note over C,R: Phase 1: Bound Nonce Generation\n    C->>G: generate_bound_nonce(request_body)\n    G->>G: Compute payload_hash = SHA256(request_body)\n    G->>R: Store nonce with 30s TTL\n    G-->>C: Return (nonce, payload_hash)\n\n    Note over C,R: Phase 2: Atomic Verification & Single-Use Eviction\n    C->>G: verify_request(nonce, body, clientDataHash, sig)\n    G->>R: EVAL Lua script (EXISTS & DEL nonce)\n    alt Key Missing or Already Used\n        R-->>G: Return 0 (Failed)\n        G-->>C: REJECT (Invalid/Consumed Nonce)\n    else Key Evicted Atomically\n        R-->>G: Return 1 (Success)\n        G->>G: Verify SHA256(nonce:payload_hash) == clientDataHash\n        G->>G: Verify Hardware Signature\n        G-->>C: ACCEPT Request\n    end",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 10,
+      "technical_fidelity": 10,
+      "aesthetic_quality": 9,
+      "brand_consistency": 9,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-24/sec-04-enforcing-strict-single-use-nonces-and-a.png"
+  },
+  {
+    "slot_id": "sec-05-binding-request-payloads-to-attestation-",
+    "is_cover": false,
+    "heading": "Binding Request Payloads to Attestation Nonces Eliminates Replay Vectors",
+    "core_technical_idea": "Cryptographic binding of request body SHA-256 hash to attestation nonces prevents payload swapping and replay attacks.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Mobile client computing SHA-256 payload hash",
+      "Backend gateway generating nonce bound to payload hash",
+      "Redis storage of nonce with strict TTL",
+      "Atomic Lua script validation and nonce invalidation"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Sequence diagram layout highlighting the request-response lifecycle and secure cryptographic handshakes between client and gateway.",
+    "alt_text": "Sequence diagram showing mobile client sending payload hash to backend gateway, receiving a short-lived Redis-backed nonce, and submitting the signed assertion for atomic validation.",
+    "caption": "The secure attestation lifecycle enforces payload-to-nonce binding, verified atomically via Redis Lua scripts.",
+    "mermaid_code": "sequenceDiagram\n    autonumber\n    actor Client as Mobile Client\n    participant Gateway as Backend Gateway\n    participant Redis as Redis Cache\n\n    Client->>Client: Compute SHA-256 of Request Body\n    Client->>Gateway: POST /api/v1/attest/challenge (Payload Hash)\n    Note over Gateway,Redis: Generates Nonce bound to Session + Payload Hash\n    Gateway->>Redis: Store Nonce (TTL: 30s)\n    Gateway-->>Client: Returns Nonce\n    \n    Note over Client: Secure Enclave Signs Nonce + Payload Hash\n    Client->>Gateway: POST /api/v1/resource (Headers: Assertion, Nonce; Body: Payload)\n    \n    Note over Gateway,Redis: Execute Atomic Lua Script\n    Gateway->>Redis: GET & DEL Nonce (Prevent Race Conditions)\n    Gateway->>Gateway: Validate Body Digest & Hardware Signature\n    Gateway-->>Client: 200 OK / 403 Forbidden",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 8,
+      "aesthetic_quality": 6,
+      "brand_consistency": 9,
+      "artifacts": 8
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-24/sec-05-binding-request-payloads-to-attestation-.png"
+  },
+  {
+    "slot_id": "sec-06-verifying-attestation-health-across-prod",
+    "is_cover": false,
+    "heading": "Verifying Attestation Health Across Production Gateways and Telemetry",
+    "core_technical_idea": "Operational thresholds and automated action paths for detecting attestation replay and hardware key misuse in production gateways.",
+    "visual_type": "table_card",
+    "must_show": [
+      "Metric Thresholds",
+      "Status indicators (CRITICAL, WARNING, INFORMAL)",
+      "Action and Alert Paths"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Structured data table highlighting operational thresholds for automated enforcement and incident triage.",
+    "alt_text": "Table of attestation health metrics detailing thresholds for nonce consumption, attestation age, hardware key ID reuse rate, and signature verification failures along with their respective alert paths.",
+    "caption": "Operational triage matrix mapping critical attestation anomalies directly to automated gateway remediation paths.",
+    "mermaid_code": "",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": {
+      "headers": [
+        "Metric Threshold",
+        "Status",
+        "Action / Alert Path"
+      ],
+      "rows": [
+        [
+          "Nonce Consumption Rate > 1.2x Nonce Generation Rate",
+          "CRITICAL",
+          "Trigger Atomic Redis Lua enforcement. Drop requests with duplicated nonces."
+        ],
+        [
+          "Attestation Age > 30 seconds",
+          "WARNING",
+          "Reject assertion; force client to request fresh nonce."
+        ],
+        [
+          "Hardware Key ID Re-use Rate > 100 req/min",
+          "CRITICAL",
+          "Quarantine Key ID; flag client IP for step-up challenge."
+        ],
+        [
+          "Signature Verification Failure Rate > 2.5%",
+          "INFORMAL",
+          "Audit backend public key cache for expired Apple roots."
+        ]
+      ]
+    },
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 7,
+      "aesthetic_quality": 6,
+      "brand_consistency": 8,
+      "artifacts": 6
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-24/sec-06-verifying-attestation-health-across-prod.png"
+  }
+]
