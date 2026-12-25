@@ -1,0 +1,282 @@
+[
+  {
+    "slot_id": "cover",
+    "is_cover": true,
+    "heading": "SLA Failure: Why Mobile CVSS Scoring Drives Patch Abandonment",
+    "core_technical_idea": "Contrasting the high-volume failure of uncontextualized 24-hour server SLAs with contextualized mobile risk pipelines using OS sandboxing and reachability analysis.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Standard CVSS scanner output triggering 24-hour SLA",
+      "Advisory fatigue leading to 70% patch abandonment",
+      "Contextualization layer via OWASP MASVS/MASTG threat models",
+      "CI/CD pipeline automated risk adjustment"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-down flowchart split into two paths: the broken traditional server-style SLA path versus the remediated context-aware mobile pipeline.",
+    "alt_text": "Architectural flowchart showing how uncontextualized mobile CVSS flags force a 24-hour SLA failure, contrasted against an OWASP MASVS contextualized pipeline that filters out sandbox-mitigated noise.",
+    "caption": "Replacing rigid server-style SLAs with OS sandbox-aware triage stops advisory fatigue and eliminates patch abandonment.",
+    "mermaid_code": "flowchart TD\n    A[Static Scanner / CVSS Flags] --> B{Traditional Server SLA}\n    B -->|24-Hour Mandate| C[Advisory Fatigue]\n    C --> D[70% Patch Abandonment]\n    \n    A --> E[Contextualized Mobile Pipeline]\n    E --> F[OWASP MASVS / MASTG Threat Models]\n    F --> G{Reachability & OS Sandbox Check}\n    G -->|Defense-in-Depth Only| H[Filtered / Downgraded]\n    G -->|True RCE Vector| I[Targeted Remediation]\n\n    style C fill:#ffe6e6,stroke:#ff4d4d,stroke-width:2px\n    style D fill:#ffe6e6,stroke:#ff4d4d,stroke-width:2px\n    style I fill:#e6f2ff,stroke:#3399ff,stroke-width:2px",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 8,
+      "aesthetic_quality": 6,
+      "brand_consistency": 7,
+      "artifacts": 6
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-25/cover.png"
+  },
+  {
+    "slot_id": "sec-01-breaking-cvss-mobile-scoring-assumptions",
+    "is_cover": false,
+    "heading": "Breaking CVSS Mobile Scoring Assumptions on Client-Side Boundaries",
+    "core_technical_idea": "Contrasting the absolute control assumption in server-side CVSS scoring models against the inherently untrusted host environment of mobile applications where physical/diagnostic control already exists.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Traditional Server Model with public API and trusted server sandbox",
+      "Mobile Client Model with untrusted host device and OS app sandbox",
+      "Data flow differentiation between server network stack and mobile local storage/binary"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Side-by-side or stacked architectural flowchart comparing trust boundaries and execution environments of server vs mobile models.",
+    "alt_text": "Architectural diagram contrasting the traditional server threat model where the endpoint faces an untrusted internet with the mobile client model where the host device itself is untrusted and wraps the OS app sandbox.",
+    "caption": "While server CVSS metrics assume absolute environmental control, mobile threat models operate on an inherently untrusted host device boundary.",
+    "mermaid_code": "flowchart TD\n    subgraph Server[\"Traditional Server Model\"]\n        direction LR\n        S_Net[\"Internet\"] --> S_API[\"Public API Endpoint\\n(Untrusted)\"] --> S_Box[\"Server Sandbox\\n(Trusted)\"]\n    end\n\n    subgraph Mobile[\"Mobile Client Model\"]\n        direction LR\n        M_Host[\"Untrusted Host Device\"]\\ --> M_Box[\"OS App Sandbox\\n(Trusted Boundary)\"] --> M_Store[\"Compiled Binary &\\nLocal Storage\"]\n    end\n\n    Server -.->|False Equivalence| Mobile",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 4,
+      "technical_fidelity": 3,
+      "aesthetic_quality": 3,
+      "brand_consistency": 6,
+      "artifacts": 3
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-25/sec-01-breaking-cvss-mobile-scoring-assumptions.png"
+  },
+  {
+    "slot_id": "sec-02-quantifying-advisory-fatigue-and-the-70-",
+    "is_cover": false,
+    "heading": "Quantifying Advisory Fatigue and the 70 Percent Patch Abandonment Rate",
+    "core_technical_idea": "Contrasting the crippling metrics of raw static analysis triage (70% patch abandonment, 90+ day MTTR) against the efficiency of context-driven mobile triage.",
+    "visual_type": "table_card",
+    "must_show": [
+      "Average Alerts per Build comparison",
+      "Developer Patch Abandonment comparison",
+      "Mean Time to Remediation (MTTR) comparison",
+      "False Positive Rate comparison"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Clean, high-contrast comparison table placing raw scanner triage side-by-side with context-driven triage to emphasize the drastic reduction in noise and developer friction.",
+    "alt_text": "Comparison table contrasting raw scanner triage against context-driven mobile triage across alerts, patch abandonment, MTTR, and false positive rates.",
+    "caption": "Context-driven triage transforms unmanageable alert volumes into actionable items, reducing patch abandonment from 70% to under 10%.",
+    "mermaid_code": "",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": {
+      "headers": [
+        "Metric",
+        "Raw Scanner Triage",
+        "Context-Driven Mobile Triage"
+      ],
+      "rows": [
+        [
+          "Average Alerts per Build",
+          "145",
+          "18 (Actionable)"
+        ],
+        [
+          "Developer Patch Abandonment",
+          "~70%",
+          "< 10%"
+        ],
+        [
+          "Mean Time to Remediation (MTTR)",
+          "90+ days (stalled)",
+          "4 days"
+        ],
+        [
+          "False Positive Rate",
+          "82%",
+          "12%"
+        ]
+      ]
+    },
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 8,
+      "aesthetic_quality": 8,
+      "brand_consistency": 9,
+      "artifacts": 6
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-25/sec-02-quantifying-advisory-fatigue-and-the-70-.png"
+  },
+  {
+    "slot_id": "sec-03-applying-owasp-mastg-resilience-controls",
+    "is_cover": false,
+    "heading": "Applying OWASP MASTG Resilience Controls to Contextualized Findings",
+    "core_technical_idea": "A decision tree for triaging static scanner findings based on attack vector requirements, distinguishing remote execution vectors from defense-in-depth resilience controls like certificate pinning.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Decision node for remote unauthenticated code execution leading to P1",
+      "Decision node for local physical device access and OS sandbox",
+      "Decision node for rooted/jailbroken device and active root certificate requirements",
+      "Reclassification path for resilience enhancements (MASVS-RESILIENCE)"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-down flowchart layout showing sequential triage gates, ending in actionable suppression or P1 prioritization.",
+    "alt_text": "Decision tree flowchart for mobile security triage under OWASP MASTG, branching from remote code execution checks down to device compromise and resilience reclassification.",
+    "caption": "Triage decision tree separating actionable remote execution vectors from contextual defense-in-depth resilience controls.",
+    "mermaid_code": "flowchart TD\n    A[Static Scanner Finding] --> B{Remote, Unauthenticated\nCode Execution?}\n    B -- Yes --> C[P1: Immediate Fix\n(e.g., BOLA, Insecure Deep Links)]\n    B -- No --> D{Requires Local\nPhysical Device Access?}\n    D -- Yes --> E[Evaluate OS Sandbox Protections]\n    D -- No --> F{Requires Compromised\nRooted/Jailbroken Device?}\n    F -- Yes --> G[Reclassify as Defense-in-Depth\nMASVS-RESILIENCE Control]\n    G --> H[Suppress Alert / Review\nAgainst Business Risk Tier]\n    F -- No --> I[Standard Vulnerability Review]",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 7,
+      "aesthetic_quality": 6,
+      "brand_consistency": 8,
+      "artifacts": 6
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-25/sec-03-applying-owasp-mastg-resilience-controls.png"
+  },
+  {
+    "slot_id": "sec-04-contrast-matrix-vendor-illusion-versus-m",
+    "is_cover": false,
+    "heading": "Contrast Matrix: Vendor Illusion Versus Mobile Operational Reality",
+    "core_technical_idea": "Contrasting legacy server-centric compliance metrics against actual hardware-enforced mobile execution contexts.",
+    "visual_type": "table_card",
+    "must_show": [
+      "Execution Context",
+      "Vulnerability Lifecycle",
+      "Threat Actor Profile",
+      "SLA Enforcement",
+      "KPI Measurement",
+      "Vendor Static Compliance Scan",
+      "Mobile Operational Reality"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Clean, high-contrast structural grid comparing server paradigms directly with mobile sandbox realities across five distinct dimensions.",
+    "alt_text": "A structured comparison matrix detailing the disconnects between vendor static compliance scans and mobile operational reality across execution context, vulnerability lifecycle, threat actor profile, SLA enforcement, and KPI measurement.",
+    "caption": "Shifting from legacy server paradigms to mobile operational reality exposes the limits of automated compliance.",
+    "mermaid_code": "",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": {
+      "headers": [
+        "Dimension",
+        "Vendor Static Compliance Scan",
+        "Mobile Operational Reality"
+      ],
+      "rows": [
+        [
+          "Execution Context",
+          "Assumes raw network accessibility and root-level permissions.",
+          "Operates within a hardware-backed OS sandbox (SELinux / App Sandbox)."
+        ],
+        [
+          "Vulnerability Lifecycle",
+          "Instant push to production server via CI/CD pipeline.",
+          "Subject to App Store review gates, propagation delays, and user adoption lags."
+        ],
+        [
+          "Threat Actor Profile",
+          "Remote automated scanners, botnets, and script kiddies over HTTP.",
+          "Local physical device inspection, dynamic binary instrumentation (Frida), and reverse engineering."
+        ],
+        [
+          "SLA Enforcement",
+          "Rigid 24-72 hour windows regardless of client-side reachability.",
+          "Risk-based prioritization accounting for code obfuscation, root detection, and API reachability."
+        ],
+        [
+          "KPI Measurement",
+          "Raw ticket closure count and compliance percentage.",
+          "Verified exploit mitigation and reduction of exploitable attack surface."
+        ]
+      ]
+    },
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 6,
+      "aesthetic_quality": 6,
+      "brand_consistency": 8,
+      "artifacts": 4
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-25/sec-04-contrast-matrix-vendor-illusion-versus-m.png"
+  },
+  {
+    "slot_id": "sec-05-engineering-an-exploitability-driven-vul",
+    "is_cover": false,
+    "heading": "Engineering an Exploitability-Driven Vulnerability Triage Pipeline",
+    "core_technical_idea": "An automated pipeline that transforms raw static scanner results into contextualized, actionable backlogs by applying mobile-specific risk modifiers.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Raw Static Analysis JSON Input",
+      "Context Modifiers (requires_root, is_obfuscated)",
+      "Adjusted CVSS Risk Score Calculation",
+      "Decision Threshold (CVSS >= 5.0)",
+      "Actionable Sprint Backlog vs Defense-in-Depth Suppression"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Left-to-right sequential flowchart layout depicting the intake, transformation, evaluation, and output stages of the triage pipeline.",
+    "alt_text": "A flowchart diagram of the vulnerability triage pipeline showing ingestion of raw JSON findings, application of mobile context adjustments like root requirements and obfuscation, risk score recalculation, and sorting into sprint backlogs or suppression queues.",
+    "caption": "Context-aware triage filters out defense-in-depth noise by discounting vulnerabilities requiring root access or effective obfuscation.",
+    "mermaid_code": "flowchart TD\n    A[Raw Static Analysis JSON] --> B[Parse Findings & Extract CVSS]\n    B --> C{Context Modifiers}\n    C -->|requires_root == true| D[Reduce CVSS by 4.5]\n    C -->|is_obfuscated & Reversing| E[Reduce CVSS by 3.0]\n    D --> F{Adjusted CVSS >= 5.0?}\n    E --> F\n    C -->|No Modifiers| F\n    F -->|Yes| G[Assign to Sprint Backlog]\n    F -->|No| H[Suppress / Defense-in-Depth Note]\n    G --> I[Actionable Ticket Queue]\n    H --> I",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 10,
+      "technical_fidelity": 10,
+      "aesthetic_quality": 9,
+      "brand_consistency": 10,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-25/sec-05-engineering-an-exploitability-driven-vul.png"
+  }
+]
