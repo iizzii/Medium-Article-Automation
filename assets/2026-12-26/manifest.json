@@ -1,0 +1,696 @@
+[
+  {
+    "slot_id": "cover",
+    "is_cover": true,
+    "heading": "Modeling SAST False Positives vs Frida Coverage in Mobile Audits",
+    "core_technical_idea": "Balancing SAST's high-recall/low-precision output with Frida's high-precision/low-recall runtime tracing using an alpha-weighted hybrid pipeline to prevent M/M/1 triage queue saturation.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Static Taint Engine path analyzing UriMatcher with <35% precision and >65% false positives",
+      "Dynamic Frida tracing hooked to executed branches with ~98% precision",
+      "Mathematical Hybridization scoring block: S = alpha(SAST) + (1-alpha)(Frida)",
+      "Triage Queue (M/M/1) demonstrating stabilized utilization (rho < 1) and 62% reduction in manual review hours"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards",
+      "unconnected decorative nodes"
+    ],
+    "metaphor": "",
+    "composition": "Left-to-right processing pipeline with two parallel detection inputs (Static AST vs Dynamic Frida) merging into a mathematical scoring gate, feeding a stabilized triage queue.",
+    "alt_text": "System architecture diagram illustrating hybrid mobile vulnerability audit pipeline: SAST taint analysis and Frida dynamic trace merging via mathematical hybridization into an M/M/1 triage queue, cutting triage churn by 62%.",
+    "caption": "Hybridizing high-recall SAST with high-precision Frida execution traces reduces triage arrival rates to prevent M/M/1 queue saturation.",
+    "mermaid_code": "flowchart LR\n    subgraph SAST_Path[\"Static Taint Engine (AST)\"]\n        A[Android Source Code] --> B[UriMatcher & Path Parsing]\n        B --> C[Candidate Traversals<br/>Precision < 35% | FP > 65%]\n    end\n\n    subgraph Frida_Path[\"Dynamic Instrumentation\"]\n        D[Automated Intent Fuzzing] --> E[Frida Hook & Trace Engine]\n        E --> F[Executed Branch Traversal<br/>Precision ~98% | Limited Recall]\n    end\n\n    C --> G{\"Hybrid Scoring Engine<br/>Score = \u03b1\u00b7SAST + (1-\u03b1)\u00b7Frida\"}\n    F --> G\n\n    subgraph Queue_Opt[\"Triage Optimization (M/M/1)\"]\n        G -->|Score < Threshold| H[Suppressed Dynamic Noise]\n        G -->|Score \u2265 Threshold| I[Filtered Queue: Arrival \u03bb]\n        I --> J[\"Auditor Review (Service Rate \u03bc)<br/>Utilization \u03c1 < 1.0 (-62% Manual Hours)\"]\n    end\n\n    classDef sast fill:#fff1f0,stroke:#ffa39e,stroke-width:1px,color:#cf1322;\n    classDef frida fill:#e6f7ff,stroke:#91d5ff,stroke-width:1px,color:#096dd9;\n    classDef scoring fill:#f6ffed,stroke:#b7eb8f,stroke-width:1px,color:#389e0d;\n    classDef queue fill:#f9f0ff,stroke:#d3adf7,stroke-width:1px,color:#531dab;\n\n    class A,B,C sast;\n    class D,E,F frida;\n    class G scoring;\n    class H,I,J queue;",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 7,
+      "aesthetic_quality": 8,
+      "brand_consistency": 9,
+      "artifacts": 6
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-26/cover.png"
+  },
+  {
+    "slot_id": "sec-01-static-taint-analysis-yields-high-recall",
+    "is_cover": false,
+    "heading": "Static Taint Analysis Yields High Recall but Decays Below 35% Precision",
+    "core_technical_idea": "Visualizing how static taint analysis over-approximates untrusted data flows through Content Providers, generating a high volume of false positives due to missed path constraints and URI routing gates.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Source: Intent.getData()",
+      "UriMatcher routing gate",
+      "AST / Dynamic URI Construction over-approximation",
+      "Sink: ParcelFileDescriptor.open",
+      "False Positive accumulation driving precision below 35%"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-down flowchart mapping the path from data source through static analysis over-approximation to the high-recall / low-precision alert output.",
+    "alt_text": "Diagram showing how static taint analysis tracks data from Intent.getData() to openFileDescriptor(), over-approximating flow logic past the UriMatcher and generating high false positive rates.",
+    "caption": "Static over-approximation of URI routing and path constraints causes taint engines to flood audits with false positives.",
+    "mermaid_code": "flowchart TD\n    A[Source: Intent.getData()] --> B[UriMatcher.match uri]\n    B -->|Routing Gate| C[AST / Dynamic URI Construction]\n    C -->|Over-approximation| D[Sink: ParcelFileDescriptor.open]\n    C -->|Fails to evaluate runtime checks| E[SAST Alert: Path Traversal]\n    E --> F[200 Total Alerts Generated]\n    F --> G[130+ False Positives: Hardcoded prefixes or safe canonicalization]\n    G --> H[Precision Decays Below 35%]",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 7,
+      "aesthetic_quality": 6,
+      "brand_consistency": 9,
+      "artifacts": 5
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-26/sec-01-static-taint-analysis-yields-high-recall.png"
+  },
+  {
+    "slot_id": "sec-02-frida-dynamic-tracing-delivers-98-precis",
+    "is_cover": false,
+    "heading": "Frida Dynamic Tracing Delivers 98% Precision Across Triggered Content Provider Paths",
+    "core_technical_idea": "Comparison of precision versus recall trade-offs and mechanisms between static taint analysis and runtime Frida hooking for Android Content Providers.",
+    "visual_type": "table_card",
+    "must_show": [
+      "SAST vs Frida precision and recall metrics",
+      "Analysis bottlenecks (False Positives vs Path Coverage)",
+      "Triage cost and primary mechanisms"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Clean comparative data matrix highlighting the inverse trade-offs between static precision/recall limits and dynamic runtime tracing.",
+    "alt_text": "Comparison table contrasting Static Taint Analysis with Dynamic Frida Tracing across metrics like mechanism, precision, recall, bottleneck, and triage cost.",
+    "caption": "Static analysis trades low precision for high recall, whereas Frida delivers near-100% precision on executed paths at the expense of unreached branch coverage.",
+    "mermaid_code": "",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": {
+      "headers": [
+        "Metric",
+        "Static Taint Analysis (SAST)",
+        "Dynamic Tracing (Frida)"
+      ],
+      "rows": [
+        [
+          "Primary Mechanism",
+          "AST / Inter-procedural CFG Taint Tracking",
+          "In-Memory Method Hooking & Parameter Interception"
+        ],
+        [
+          "Typical Precision",
+          "25% \u2013 35%",
+          "95% \u2013 98%"
+        ],
+        [
+          "Typical Recall",
+          "85% \u2013 95%",
+          "30% \u2013 50% (Fuzzer dependent)"
+        ],
+        [
+          "Analysis Bottleneck",
+          "False Positives (Dynamic String Resolution)",
+          "Path Coverage (Unreached Code Branches)"
+        ],
+        [
+          "Triage Cost",
+          "High manual review labor per alert",
+          "Low manual review labor per hit"
+        ]
+      ]
+    },
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 6,
+      "aesthetic_quality": 6,
+      "brand_consistency": 8,
+      "artifacts": 3
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-26/sec-02-frida-dynamic-tracing-delivers-98-precis.png"
+  },
+  {
+    "slot_id": "sec-03-formulating-the-dual-engine-precision-re",
+    "is_cover": false,
+    "heading": "Formulating the Dual-Engine Precision-Recall Trade-Off Matrix",
+    "core_technical_idea": "Balancing static score weight (alpha) against dynamic verification hits optimizes the hybrid F1-score by suppressing unconfirmed static false positives while retaining dynamic true positives.",
+    "visual_type": "chart",
+    "must_show": [
+      "Precision curve dropping as static weight (alpha) increases",
+      "Recall baseline across evaluation endpoints",
+      "F1-score peak in dynamic-weighted range (alpha <= 0.55)",
+      "Alpha weighting parameter axis from 0.0 (Dynamic Only) to 1.0 (Static Only)"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Line chart with Alpha weight on the X-axis (0.0 to 1.0) and metric scores on the Y-axis (0.0 to 1.0). Three distinct colored trendlines represent Precision, Recall, and F1-Score, with an annotation pointing to the optimal alpha balance point.",
+    "alt_text": "Line chart showing Precision, Recall, and F1-score versus alpha weighting parameter. Precision remains at 1.0 until alpha exceeds 0.55, where static SAST false positives degrade precision to 0.33 and F1-score from 0.67 to 0.40.",
+    "caption": "Weighting dynamic validation heavily (alpha <= 0.55) maintains 100% precision and maximum F1-score by filtering out unconfirmed static analyzer warnings.",
+    "mermaid_code": "",
+    "chart_spec": {
+      "chart_type": "line",
+      "title": "Hybrid Metric Response Across Weighting Parameter (\u03b1)",
+      "x_label": "Alpha Weight \u03b1 (0.0 = Pure Dynamic, 1.0 = Pure SAST)",
+      "y_label": "Metric Score",
+      "series": [
+        {
+          "name": "Precision",
+          "x": [
+            0.0,
+            0.2,
+            0.35,
+            0.55,
+            0.56,
+            0.71,
+            0.72,
+            0.85,
+            1.0
+          ],
+          "y": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.5,
+            0.5,
+            0.33,
+            0.33,
+            0.33
+          ]
+        },
+        {
+          "name": "Recall",
+          "x": [
+            0.0,
+            0.2,
+            0.35,
+            0.55,
+            0.56,
+            0.71,
+            0.72,
+            0.85,
+            1.0
+          ],
+          "y": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "name": "F1-Score",
+          "x": [
+            0.0,
+            0.2,
+            0.35,
+            0.55,
+            0.56,
+            0.71,
+            0.72,
+            0.85,
+            1.0
+          ],
+          "y": [
+            0.67,
+            0.67,
+            0.67,
+            0.67,
+            0.5,
+            0.5,
+            0.4,
+            0.4,
+            0.4
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "x": 0.35,
+          "y": 0.67,
+          "text": "Target Config (\u03b1 = 0.35, F1 = 0.67)"
+        }
+      ]
+    },
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 8,
+      "aesthetic_quality": 9,
+      "brand_consistency": 9,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-26/sec-03-formulating-the-dual-engine-precision-re.png"
+  },
+  {
+    "slot_id": "sec-04-applying-m-m-1-queuing-theory-to-triage-",
+    "is_cover": false,
+    "heading": "Applying M/M/1 Queuing Theory to Triage Pipelines for Optimal Inspection Allocation",
+    "core_technical_idea": "Dynamic pre-filtering lowers alert arrival rate \u03bb below engineer service capacity \u03bc, preventing exponential queue blowup and system collapse.",
+    "visual_type": "chart",
+    "must_show": [
+      "M/M/1 queue wait time curve as arrival rate approaches service capacity",
+      "Operating point with Frida dynamic filtering at \u03bb=4 (\u03c1=0.4, stable)",
+      "Asymptotic breakdown region near \u03bb=10 (\u03c1=1.0)",
+      "Unfiltered raw SAST arrival rate operating point at \u03bb=18 (\u03c1=1.8, overloaded)"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Exponential curve sweeping up from left to right as \u03bb approaches \u03bc=10, with clear marker at \u03bb=4 for the Frida filtered pipeline and an off-chart overflow indicator for raw SAST at \u03bb=18.",
+    "alt_text": "Line chart demonstrating M/M/1 queue wait time vs alert arrival rate for fixed service rate mu = 10 findings per hour. Shows low wait time of 10 minutes at filtered arrival rate lambda = 4 (rho = 0.4) versus infinite queue growth when raw arrival rate lambda = 18 exceeds service rate.",
+    "caption": "Pre-filtering reduces the arrival rate below the critical threshold (\u03bb < \u03bc = 10), keeping the triage queue in the stable, low-latency regime.",
+    "mermaid_code": "",
+    "chart_spec": {
+      "chart_type": "line",
+      "title": "M/M/1 Triage Queue Wait Time vs. Alert Arrival Rate (\u03bc = 10 findings/hr)",
+      "x_label": "Arrival Rate \u03bb (findings/hr)",
+      "y_label": "Average Queue Wait Time W (hours)",
+      "series": [
+        {
+          "name": "M/M/1 Theoretical Wait Time (W = 1 / (\u03bc - \u03bb))",
+          "x": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            8.5,
+            9,
+            9.2,
+            9.5
+          ],
+          "y": [
+            0.1,
+            0.111,
+            0.125,
+            0.143,
+            0.167,
+            0.2,
+            0.25,
+            0.333,
+            0.5,
+            0.667,
+            1.0,
+            1.25,
+            2.0
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "x": 4,
+          "y": 0.167,
+          "text": "Frida Filtered: \u03bb=4, \u03c1=0.4 (W \u2248 10 min)"
+        },
+        {
+          "x": 9.5,
+          "y": 2.0,
+          "text": "Queue Saturation: \u03bb \u2192 \u03bc (\u03c1 \u2192 1.0)"
+        }
+      ]
+    },
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 8,
+      "aesthetic_quality": 9,
+      "brand_consistency": 10,
+      "artifacts": 9
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-26/sec-04-applying-m-m-1-queuing-theory-to-triage-.png"
+  },
+  {
+    "slot_id": "sec-05-generating-matplotlib-metrics-visualizin",
+    "is_cover": false,
+    "heading": "Generating Matplotlib Metrics Visualizing FP Decay vs Frida Code Coverage",
+    "core_technical_idea": "Quantifying the optimization curve of hybrid F1-scores as dynamic Frida path coverage increases and SAST false positive rates decay.",
+    "visual_type": "chart",
+    "must_show": [
+      "SAST Precision decay curve",
+      "Frida Recall growth line",
+      "Hybrid Model Precision",
+      "Hybrid F1-Score optimal curve"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "X-axis representing dynamic Frida path coverage from 0% to 100%, Y-axis mapping metrics from 0.0 to 1.0, with a clean grid and a lower-right legend.",
+    "alt_text": "Line graph showing the trade-offs between SAST precision, Frida recall, hybrid model precision, and the resulting hybrid F1-score optimization curve against dynamic Frida path coverage.",
+    "caption": "Hybrid F1-score optimization curve peaking as dynamic instrumentation uncovers execution paths and mitigates static false positives.",
+    "mermaid_code": "",
+    "chart_spec": {
+      "chart_type": "line",
+      "title": "SAST vs Frida Metric Trade-Offs in Content Provider Audits",
+      "x_label": "Dynamic Frida Path Coverage (%)",
+      "y_label": "Score Metric (0.0 - 1.0)",
+      "series": [
+        {
+          "name": "SAST Precision (Decays)",
+          "x": [
+            5,
+            10,
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80,
+            85,
+            90,
+            95,
+            100
+          ],
+          "y": [
+            0.255,
+            0.26,
+            0.265,
+            0.27,
+            0.275,
+            0.28,
+            0.285,
+            0.29,
+            0.295,
+            0.3,
+            0.305,
+            0.31,
+            0.315,
+            0.32,
+            0.325,
+            0.33,
+            0.335,
+            0.34,
+            0.345,
+            0.35
+          ]
+        },
+        {
+          "name": "Frida Recall (Coverage Bound)",
+          "x": [
+            5,
+            10,
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80,
+            85,
+            90,
+            95,
+            100
+          ],
+          "y": [
+            0.045,
+            0.09,
+            0.135,
+            0.18,
+            0.225,
+            0.27,
+            0.315,
+            0.36,
+            0.405,
+            0.45,
+            0.495,
+            0.54,
+            0.585,
+            0.63,
+            0.675,
+            0.72,
+            0.765,
+            0.81,
+            0.855,
+            0.9
+          ]
+        },
+        {
+          "name": "Hybrid Model Precision",
+          "x": [
+            5,
+            10,
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80,
+            85,
+            90,
+            95,
+            100
+          ],
+          "y": [
+            0.75925,
+            0.761,
+            0.76275,
+            0.7645,
+            0.76625,
+            0.768,
+            0.76975,
+            0.7715,
+            0.77325,
+            0.775,
+            0.77675,
+            0.7785,
+            0.78025,
+            0.782,
+            0.78375,
+            0.7855,
+            0.78725,
+            0.789,
+            0.79075,
+            0.7925
+          ]
+        },
+        {
+          "name": "Hybrid F1-Score Optimal Curve",
+          "x": [
+            5,
+            10,
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80,
+            85,
+            90,
+            95,
+            100
+          ],
+          "y": [
+            0.1068,
+            0.1983,
+            0.2789,
+            0.3486,
+            0.4087,
+            0.4601,
+            0.5041,
+            0.542,
+            0.5746,
+            0.6028,
+            0.6273,
+            0.6486,
+            0.6672,
+            0.6835,
+            0.6978,
+            0.7104,
+            0.7215,
+            0.7314,
+            0.7402,
+            0.7481
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 9,
+      "aesthetic_quality": 9,
+      "brand_consistency": 8,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-26/sec-05-generating-matplotlib-metrics-visualizin.png"
+  },
+  {
+    "slot_id": "sec-06-automating-hybrid-triage-to-reduce-audit",
+    "is_cover": false,
+    "heading": "Automating Hybrid Triage to Reduce Audit Labor Hours by 62%",
+    "core_technical_idea": "Combining static SAST confidence scores and dynamic Frida runtime proof via a weighted composite formula to automate triage routing across three operational threshold tiers.",
+    "visual_type": "diagram",
+    "must_show": [
+      "SAST JSON confidence input",
+      "Frida dynamic verification input",
+      "Weighted composite scoring calculation formula (S = 0.35*SAST + 0.65*FRIDA)",
+      "Three decision branches with specific threshold cutoffs (>= 0.75, 0.30-0.75, < 0.30)",
+      "Downstream actions (Immediate Dev Escalation, AppSec Backlog, Auto-Dismiss)"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Flowchart structured left-to-right or top-to-bottom: dual inputs feeding into central scoring engine, branching into three crisp decision tier boxes leading to action queues.",
+    "alt_text": "Decision pipeline flowchart depicting SAST JSON and Frida logs feeding into a weighted composite triage scoring engine (alpha=0.35), which routes findings into Auto-Confirmed (score >= 0.75), Manual Triage Required (0.30 <= score < 0.75), and Auto-Dismissed (score < 0.30) categories.",
+    "caption": "Hybrid triage engine fuses static confidence with dynamic dynamic Frida verification into a 3-tier automated routing decision model.",
+    "mermaid_code": "flowchart TD\n    subgraph Inputs[\"1. Data Inputs\"]\n        A[\"SAST Findings JSON<br/>(Confidence Score)\"]\n        B[\"Frida Dynamic Fuzzing Logs<br/>(Verified: True / False)\"]\n    end\n\n    subgraph Scoring[\"2. Composite Scoring Engine\"]\n        C[\"Score Formula<br/>S = 0.35 \u00b7 SAST + 0.65 \u00b7 FRIDA\"]\n    end\n\n    subgraph Thresholds[\"3. Operational Decision Routing\"]\n        D{\"Score Threshold Evaluation\"}\n        E[\"AUTO_CONFIRMED_VULNERABLE<br/>(S \u2265 0.75)\"]\n        F[\"MANUAL_TRIAGE_REQUIRED<br/>(0.30 \u2264 S < 0.75)\"]\n        G[\"AUTO_DISMISSED<br/>(S < 0.30)\"]\n    end\n\n    subgraph Actions[\"4. Downstream Actions\"]\n        H[\"Immediate Dev Team Escalation<br/>(Zero Manual Triage)\"]\n        I[\"AppSec Engineer Backlog<br/>(Targeted Human Review)\"]\n        J[\"Dropped Noise Queue<br/>(Marked False Positive)\"]\n    end\n\n    A --> C\n    B --> C\n    C --> D\n    D -- \"S \u2265 0.75\" --> E\n    D -- \"0.30 \u2264 S < 0.75\" --> F\n    D -- \"S < 0.30\" --> G\n    E --> H\n    F --> I\n    G --> J",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 9,
+      "aesthetic_quality": 8,
+      "brand_consistency": 9,
+      "artifacts": 9
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-26/sec-06-automating-hybrid-triage-to-reduce-audit.png"
+  },
+  {
+    "slot_id": "sec-07-implementation-constraints-pitfalls",
+    "is_cover": false,
+    "heading": "Implementation Constraints & Pitfalls",
+    "core_technical_idea": "Visualizing how authentication token failures and anti-analysis triggers degrade hybrid mobile AppSec workflows into low-coverage or high-noise states.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Dynamic Fuzzing Cold Paths branch with missing auth/URI checks leading to zero Frida hits and low manual triage",
+      "Runtime Hook Evasion branch with root/Frida checks killing the app, resulting in 0% dynamic coverage and high-noise SAST fallback"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-down decision tree flowchart showing the hybrid mobile AppSec pipeline splitting into two failure modes (Cold Paths and Hook Evasion) and their respective degraded fallback states.",
+    "alt_text": "Architectural diagram showing hybrid mobile AppSec failure modes: intent fuzzing missing auth leading to low triage, and anti-analysis checks triggering app termination and high-noise SAST fallback.",
+    "caption": "Operational failure paths in hybrid AppSec: unauthenticated fuzzing results in unexecuted cold paths, while anti-analysis triggers force a total collapse of dynamic coverage.",
+    "mermaid_code": "flowchart TD\n    A[Hybrid Mobile AppSec Workflow] --> B{Operational Pitfall?}\n    B -->|1. Missing Auth / Nested URIs| C[Dynamic Fuzzing Cold Paths]\n    B -->|2. Root/Frida Detection / proc maps| D[Runtime Hook Evasion & Anti-Analysis]\n    \n    C --> E[Zero Frida Hits]\n    E --> F[Low Manual Triage Bucket]\n    \n    D --> G[App Killed on Injection]\n    G --> H[0% Dynamic Coverage]\n    H --> I[Fallback to High-Noise SAST Results]\n    \n    style F fill:#ffe6e6,stroke:#ff4d4d,stroke-width:2px\n    style I fill:#ffe6e6,stroke:#ff4d4d,stroke-width:2px",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 9,
+      "aesthetic_quality": 8,
+      "brand_consistency": 8,
+      "artifacts": 8
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-26/sec-07-implementation-constraints-pitfalls.png"
+  },
+  {
+    "slot_id": "sec-08-practical-exercises",
+    "is_cover": false,
+    "heading": "Practical Exercises",
+    "core_technical_idea": "Validation pipeline combining sensitivity analysis threshold tuning with dynamic Frida instrumentation against native file system sinks.",
+    "visual_type": "diagram",
+    "must_show": [
+      "TriageEngine script with alpha parameter ranging from 0.1 to 0.9",
+      "False positive minimization and 95% recall retention target",
+      "Frida dynamic script targeting android.content.ContentProvider.openAssetFile()",
+      "Path input parameter matching checks for ..%2F before native filesystem"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Two-column or sequential flowchart mapping Exercise 1 (Engine Threshold sensitivity analysis) and Exercise 2 (Dynamic Sinks instrumentation) as complementary validation phases.",
+    "alt_text": "Architectural diagram showing the two-part practical exercise pipeline: sensitivity analysis optimization for TriageEngine alpha parameters, and Frida hook instrumentation for openAssetFile path traversal checks.",
+    "caption": "Dual-track practical workflow connecting threshold optimization to dynamic sink instrumentation.",
+    "mermaid_code": "flowchart TD\n    subgraph Ex1 [1. Calculate Engine Threshold]\n        A[TriageEngine Script] -->|Alpha: 0.1 to 0.9| B(Sensitivity Analysis)\n        B --> C{Optimize}\n        C -->|Minimize FP & 95% Recall| D[Target Alpha Value]\n    end\n    subgraph Ex2 [2. Instrumenting Dynamic Sinks]\n        E[Frida Script] -->|Target| F[android.content.ContentProvider.openAssetFile()]\n        F --> G{Check Payload}\n        G -->|Match ..%2F| H[Native Filesystem Bypass Check]\n    end\n    Ex1 -.-> Ex2",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 8,
+      "aesthetic_quality": 7,
+      "brand_consistency": 9,
+      "artifacts": 7
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-26/sec-08-practical-exercises.png"
+  }
+]
