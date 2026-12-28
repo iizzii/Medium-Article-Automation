@@ -1,0 +1,318 @@
+[
+  {
+    "slot_id": "cover",
+    "is_cover": true,
+    "heading": "Swift Generics Metadata Stripping Fails Against Runtime Swizzling",
+    "core_technical_idea": "Static Mach-O symbol table stripping removes compile-time labels, but runtime memory structures, witness tables, and Objective-C selector references remain exposed to dynamic inspection and swizzling.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Mach-O Symbol Table (LC_SYMTAB) containing stripped static symbols",
+      "Dynamic Memory Segments (__objc_selrefs, Swift Witness Tables)",
+      "Runtime Hooking / Swizzling mechanism accessing unstripped metadata",
+      "Objective-C Interoperability bridge exposing type descriptors"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-down data flow diagram showing the divergence between compile-time binary stripping and runtime memory exposure.",
+    "alt_text": "A technical diagram contrasting compile-time symbol stripping with runtime memory exposure, illustrating how Objective-C interoperability and witness tables bypass static security measures.",
+    "caption": "While compilation strips static symbol tables, dynamic runtime structures and Obj-C interoperability leave type metadata fully accessible.",
+    "mermaid_code": "flowchart TD\n    subgraph CompileTime [Compile-Time / Release Build]\n        A[Swift Source Code] -->|swiftc & Access Control| B[Mach-O Binary]\n        B -->|STRIP_INSTALLED_PRODUCT = YES| C[LC_SYMTAB Removed]\n        C -->|Assumption| D[Symbols Hidden / Secure]\n    end\n\n    subgraph ExecutionMemory [Runtime Memory Space]\n        B -->|Loaded into RAM| E[__objc_selrefs / Method Selectors]\n        B -->|Loaded into RAM| F[Swift Witness Tables & Generics]\n        E -->|Exposed| G[Runtime Swizzling / Hooking Frameworks]\n        F -->|Exposed| H[Type Metadata & Schema Reflection]\n    end\n\n    D -.->|Fails Against| G\n    D -.->|Fails Against| H\n\n    style CompileTime fill:#f9f9f9,stroke:#333,stroke-width:1px\n    style ExecutionMemory fill:#f1f5f9,stroke:#333,stroke-width:1px",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 8,
+      "aesthetic_quality": 6,
+      "brand_consistency": 7,
+      "artifacts": 7
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-28/cover.png"
+  },
+  {
+    "slot_id": "sec-01-mangled-symbols-do-not-erase-type-metada",
+    "is_cover": false,
+    "heading": "Mangled Symbols Do Not Erase Type Metadata from Binary Memory",
+    "core_technical_idea": "Symbol stripping with dsymutil removes debug symbols but leaves Swift Mach-O metadata sections intact, preserving type descriptors, field names, and vtable layouts in binary memory.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Compiler access enforcement collapsing at machine code level",
+      "dsymutil stripping debug symbols vs persisting Mach-O sections",
+      "Specific binary sections: __swift5_types, __swift5_reflstr, __swift5_proto",
+      "Runtime metadata components: Nominal Type Descriptor, Field Offsets, vtable"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-down structural diagram contrasting static compile-time boundaries with the compiled Mach-O binary layout, highlighting stripped versus persistent runtime sections.",
+    "alt_text": "Diagram showing how Swift static access controls collapse into binary pointers, while dsymutil strips debug symbols without removing __swift5_types and __swift5_reflstr metadata used by the Swift runtime.",
+    "caption": "Symbol stripping removes local debug symbols, but core dynamic metadata inside Mach-O sections (__swift5_types, __swift5_reflstr) remains fully intact for runtime memory allocation and type resolution.",
+    "mermaid_code": "flowchart TD\n    subgraph CompileTime [Compile Time: swiftc Static Checks]\n        PrivateScope[\"private / fileprivate Rules\"]\n        GenericDecl[\"Generic Struct: SecureContainer<T>\"]\n    end\n\n    subgraph Stripping [dsymutil Symbol Stripping]\n        LocalSymbols[\"Local Debug Symbols\"]\n        LocalSymbols -->|Stripped| Removed[\"Removed from Binary\"]\n    end\n\n    subgraph MachO [Mach-O Binary Memory Layout]\n        subgraph PersistentMetadata [Persistent Metadata Sections]\n            S5Types[\"__swift5_types\\n(Nominal Type Descriptors)\"]\n            S5ReflStr[\"__swift5_reflstr\\n(Field Names & Reflection Strings)\"]\n            S5Proto[\"__swift5_proto\\n(Protocol Conformances)\"]\n        end\n        subgraph ExecutionLayout [Machine Code Execution]\n            VTable[\"vtable Entries & Direct Pointers\\n(Access Controls Collapsed)\"]\n        end\n    end\n\n    CompileTime --> Stripping\n    CompileTime --> MachO\n    S5Types -->|Field Offsets & Accessors| Runtime[\"dyld / Swift Runtime Execution\"]\n    S5ReflStr -->|String Names| Runtime\n    VTable -->|Direct Memory Offsets| Runtime",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 10,
+      "technical_fidelity": 10,
+      "aesthetic_quality": 9,
+      "brand_consistency": 10,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-28/sec-01-mangled-symbols-do-not-erase-type-metada.png"
+  },
+  {
+    "slot_id": "sec-02-objective-c-runtime-interoperability-exp",
+    "is_cover": false,
+    "heading": "Objective-C Runtime Interoperability Exposes Swift Classes to Dynamic Swizzling",
+    "core_technical_idea": "Comparison of dispatch mechanisms showing how Objective-C interoperability exposes private Swift methods to runtime hooking via selector tables.",
+    "visual_type": "table_card",
+    "must_show": [
+      "Dispatch Mechanisms",
+      "Binary Sections",
+      "Dynamic Hooking Vulnerability",
+      "Access Control Preservation"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Clean technical matrix outlining the trade-offs between Swift direct dispatch, VTable dispatch, and Objective-C message dispatch.",
+    "alt_text": "Comparison table detailing binary sections, hooking vulnerability, and access control preservation for Swift Direct, Swift VTable, and Objective-C Message dispatch mechanisms.",
+    "caption": "Bridging Swift to the Objective-C runtime via @objc sacrifices compile-time access controls for dynamic flexibility.",
+    "mermaid_code": "",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": {
+      "headers": [
+        "Dispatch Mechanism",
+        "Binary Section Used",
+        "Dynamic Hooking Vulnerability",
+        "Access Control Preservation"
+      ],
+      "rows": [
+        [
+          "Swift Direct Dispatch",
+          "__text (Inlined / Absolute)",
+          "Hard (Requires inline patch / byte rewrite)",
+          "High (Compile-time only, hidden offsets)"
+        ],
+        [
+          "Swift VTable Dispatch",
+          "__swift5_types / Heap",
+          "Medium (Requires offset resolution)",
+          "Medium (Offsets predictable via metadata)"
+        ],
+        [
+          "Objective-C Message Dispatch",
+          "__objc_selrefs, __objc_classlist",
+          "Trivial (method_exchangeImplementations)",
+          "None (Runtime string lookups bypass scope)"
+        ]
+      ]
+    },
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 6,
+      "aesthetic_quality": 6,
+      "brand_consistency": 8,
+      "artifacts": 4
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-28/sec-02-objective-c-runtime-interoperability-exp.png"
+  },
+  {
+    "slot_id": "sec-03-auditing-vulnerable-dispatch-tables-usin",
+    "is_cover": false,
+    "heading": "Auditing Vulnerable Dispatch Tables Using Frida Scripting Hooks",
+    "core_technical_idea": "Demonstrates the relationship between compiler-stripped metadata, runtime dispatch tables, and Frida hooking mechanisms exposing private access modifiers.",
+    "visual_type": "diagram",
+    "must_show": [
+      "CryptoCoreEngine.framework binary metadata",
+      "__swift5_types and __objc_selrefs sections",
+      "ExposedSymbol registry tracking dispatch types (vtable, witness_table, objc_msgSend)",
+      "Frida runtime hook targeting class_getInstanceMethod"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-down data flow diagram showing static binary memory layout passing through automated Python auditing scripts into live Frida runtime function hooks.",
+    "alt_text": "Architectural diagram showing how Mach-O metadata descriptors and Objective-C selectors are extracted from binary sections and intercepted via Frida hooks.",
+    "caption": "Metadata extraction pipeline mapping binary sections to Frida runtime instrumentation hooks.",
+    "mermaid_code": "flowchart TD\n    A[Mach-O Binary: CryptoCoreEngine.framework] --> B[Metadata Descriptors]\n    B --> C[__swift5_types]\n    B --> D[__objc_selrefs]\n    \n    C --> E[SwiftMetadataAuditor Registry]\n    D --> E\n    \n    E --> F[ExposedSymbol Analysis]\n    F --> G{Vulnerable to Swizzling?}\n    \n    G -->|Yes: objc_msgSend / Selector| H[Frida Hook: class_getInstanceMethod]\n    G -->|No: vtable / witness_table| I[Internal Dispatch]\n    \n    H --> J[Runtime Access Control Bypass Demonstrated]",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 10,
+      "technical_fidelity": 10,
+      "aesthetic_quality": 9,
+      "brand_consistency": 9,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-28/sec-03-auditing-vulnerable-dispatch-tables-usin.png"
+  },
+  {
+    "slot_id": "sec-04-bypassing-access-control-modifiers-via-o",
+    "is_cover": false,
+    "heading": "Bypassing Access Control Modifiers via Objective-C Message Dispatch",
+    "core_technical_idea": "Contradiction between Swift compile-time private visibility and Objective-C runtime selector registration, allowing bypass via dynamic dispatch.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Swift Compiler compile-time access check",
+      "Objective-C runtime method table registration",
+      "NSInvocation / dynamic selector bypass path"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "A top-down flowchart showing the split paths of compile-time enforcement versus runtime exposure through Mach-O metadata.",
+    "alt_text": "Diagram showing how Swift private methods annotated with @objc create compile-time access rules that are bypassed by runtime selector lookups in the Objective-C runtime.",
+    "caption": "Compile-time access controls are rendered ineffective at runtime due to public selector registration in Objective-C metadata structures.",
+    "mermaid_code": "flowchart TD\n    A[\"@objc private func verifyPin()\"] --> B[Swift Compiler (swiftc)]\n    B --> C[\"Compile-Time: Denies external references (private)\"]\n    B --> D[\"Runtime Metadata: Registers selector 'verifyPin:' in Mach-O\"]\n    D --> E[Objective-C Runtime / NSInvocation]\n    E --> F[\"Bypass Success: Executes private method directly\"]\n    style C fill:#f9f,stroke:#333,stroke-width:2px\n    style F fill:#bbf,stroke:#333,stroke-width:2px",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 7,
+      "aesthetic_quality": 6,
+      "brand_consistency": 9,
+      "artifacts": 4
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-28/sec-04-bypassing-access-control-modifiers-via-o.png"
+  },
+  {
+    "slot_id": "sec-05-hardening-swift-binaries-against-advance",
+    "is_cover": false,
+    "heading": "Hardening Swift Binaries Against Advanced Runtime Inspection",
+    "core_technical_idea": "Multi-tiered defense-in-depth pipeline moving from source-level dispatch optimization to build-time LLVM metadata obfuscation and runtime RASP controls to prevent binary inspection and swizzling.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Three sequential defense layers: Source Architecture, Build-Time Transformation, Runtime Protection",
+      "Elimination of dynamic dispatch artifacts like __objc_selrefs and __swift5_reflstr",
+      "LLVM obfuscation passes and RASP runtime checks"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards",
+      "generic shields"
+    ],
+    "metaphor": "",
+    "composition": "Top-to-bottom flowchart divided into three structured subgraphs representing Source, Build, and Runtime stages with clear artifact labels.",
+    "alt_text": "Flowchart illustrating the three-tier Swift binary hardening pipeline from source refactoring (direct dispatch, removing NSObject), through LLVM post-compilation obfuscation (mangling __swift5_reflstr metadata), to runtime RASP integrity checks.",
+    "caption": "Hardening Swift binaries requires layered mitigation: eliminating Objective-C dynamic metadata at compile time, mangling descriptors via custom LLVM passes, and auditing dyld image integrity at runtime.",
+    "mermaid_code": "flowchart TD\n    subgraph L1[\"1. Source Architecture Layer\"]\n        A1[\"Pure Swift Structs & final class\"] -->|\"Enforce Direct Dispatch\"| A2[\"Bypass Objective-C Dynamic Runtime\"]\n        B1[\"Remove @objc & NSObject Inheritances\"] -->|\"Eliminate Metadata\"| B2[\"Prevent __objc_selrefs Generation\"]\n    end\n\n    subgraph L2[\"2. Post-Compilation Layer (LLVM)\"]\n        C1[\"LLVM Custom Toolchain (IXGuard / OLLVM)\"] --> C2[\"Control Flow & String Encryption\"]\n        C1 --> C3[\"Mangle Type Descriptors in __swift5_reflstr\"]\n    end\n\n    subgraph L3[\"3. Runtime Armor Layer (RASP)\"]\n        D1[\"Kernel Ptrace & Anti-Frida Verification\"] --> D2[\"Audit Loaded Dyld Images\"]\n        D1 --> D3[\"Verify Text Segment Checksums & Hooking\"]\n    end\n\n    L1 --> L2 --> L3",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 10,
+      "technical_fidelity": 10,
+      "aesthetic_quality": 9,
+      "brand_consistency": 9,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-28/sec-05-hardening-swift-binaries-against-advance.png"
+  },
+  {
+    "slot_id": "sec-06-try-it-yourself",
+    "is_cover": false,
+    "heading": "Try It Yourself",
+    "core_technical_idea": "Step-by-step pipeline showing how Swift source code containing private Objective-C selectors translates into an inspectable binary with exposed metadata.",
+    "visual_type": "diagram",
+    "must_show": [
+      "main.swift source code input",
+      "swiftc compilation with release settings (-O)",
+      "SwiftTestBinary output",
+      "Inspection tools (strings/nm and otool)",
+      "Exposed metadata output (secretVault string and __objc_methname section)"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Left-to-right sequential flowchart tracking the exact three-step command process from source compilation to inspection observation.",
+    "alt_text": "Flowchart showing the compilation of main.swift into SwiftTestBinary and subsequent inspection using strings and otool to reveal exposed metadata.",
+    "caption": "From source compilation to metadata leakage: the verification pipeline for selector persistence.",
+    "mermaid_code": "flowchart TD\n    A[\"@objc private func secretVault()\\nin main.swift\"] -->|swiftc -O -Xlinker| B(SwiftTestBinary)\n    B -->|strings / nm| C[\"Exposed String Literal\\n'secretVault'\"]\n    B -->|otool -v -s __TEXT __objc_methname| D[\"Objective-C Method Table\\nRuntime Resolution Entry\"]\n    \n    style A fill:#1e1e2e,stroke:#89b4fa,stroke-width:2px,color:#cdd6f4\n    style B fill:#1e1e2e,stroke:#a6e3a1,stroke-width:2px,color:#cdd6f4\n    style C fill:#313244,stroke:#f38ba8,stroke-width:2px,color:#cdd6f4\n    style D fill:#313244,stroke:#fab387,stroke-width:2px,color:#cdd6f4",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 8,
+      "aesthetic_quality": 8,
+      "brand_consistency": 8,
+      "artifacts": 9
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-28/sec-06-try-it-yourself.png"
+  },
+  {
+    "slot_id": "sec-07-technical-conclusion",
+    "is_cover": false,
+    "heading": "Technical Conclusion",
+    "core_technical_idea": "Comparison of compilation-time Swift visibility vs. runtime Objective-C selector exposure through objc_msgSend and the path to isolation.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Swift private access control",
+      "Objective-C runtime boundaries",
+      "objc_msgSend selector leakage",
+      "Pure Swift type isolation",
+      "Binary-level obfuscation"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-down flowchart showing compilation boundary crossing into dynamic runtime discovery, leading to the recommended hardening strategies.",
+    "alt_text": "Flowchart depicting how Swift access controls fail at Objective-C runtime boundaries via objc_msgSend, and how pure Swift isolation and binary obfuscation mitigate selector leakage.",
+    "caption": "Bridging Swift access controls with Objective-C runtime mechanics requires structural isolation and binary hardening rather than reliance on compile-time keywords.",
+    "mermaid_code": "flowchart TD\n    A[Swift Source Code] -->|Compile Time| B[Swift Access Controls]\n    B -->|False Sense of Security| C{Interacts with ObjC?}\n    C -->|Yes| D[Exposes Selectors to objc_msgSend]\n    D --> E[Dynamic Discovery & Manipulation]\n    C -->|No| F[Protected Pure Swift Type]\n    \n    subgraph Hardening Strategies\n        G[Isolate Sensitive Business Logic in Pure Swift]\n        H[Avoid Unnecessary ObjC Inheritance]\n        I[Apply Binary-Level Obfuscation]\n    k end\n    \n    D --> G\n    D --> H\n    D --> I",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 7,
+      "aesthetic_quality": 6,
+      "brand_consistency": 9,
+      "artifacts": 9
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-28/sec-07-technical-conclusion.png"
+  }
+]
