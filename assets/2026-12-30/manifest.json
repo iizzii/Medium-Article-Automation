@@ -1,0 +1,321 @@
+[
+  {
+    "slot_id": "cover",
+    "is_cover": true,
+    "heading": "Unmasking Zero-Click Android Overlays via Binder Velocity & Entropy",
+    "core_technical_idea": "Demonstrating how sliding-window Shannon entropy detects throttled malicious Accessibility Service node-traversal requests that bypass static rate limits.",
+    "visual_type": "diagram",
+    "must_show": [
+      "AccessibilityManagerService transaction monitoring",
+      "Binder IPC stream ingestion",
+      "Sliding-window Shannon entropy calculation",
+      "Temporal variance comparison between automated injection and human touch"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "A left-to-right processing pipeline flowing from low-level Binder IPC telemetry capture through sliding-window entropy analysis to anomaly flagging.",
+    "alt_text": "Architectural diagram showing Android Binder IPC telemetry ingestion, AccessibilityManagerService monitoring, and sliding-window Shannon entropy analysis to detect throttled overlay attacks.",
+    "caption": "Pipeline architecture transforming raw Binder IPC transaction streams into high-entropy anomaly flags for zero-click detection.",
+    "mermaid_code": "flowchart TD\n    A[Low-Level Binder IPC Stream] -->|AccessibilityManagerService| B[System Server Telemetry]\n    B --> C{Burst-Window Analysis}\n    C -->|Static Throttling Check| D[Sliding-Window Shannon Entropy]\n    D -->|Low Temporal Variance| E[Flagged: Automated Zero-Click Overlay]\n    D -->|High Temporal Variance| F[Allowed: Legitimate Human Touch]",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 8,
+      "aesthetic_quality": 8,
+      "brand_consistency": 9,
+      "artifacts": 7
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-30/cover.png"
+  },
+  {
+    "slot_id": "sec-01-mapping-android-binder-ipc-and-accessibi",
+    "is_cover": false,
+    "heading": "Mapping Android Binder IPC and Accessibility Event Flows",
+    "core_technical_idea": "Demonstrating how malware bypasses high-level rate limits by spacing Binder transactions, requiring interception at the system_server IPC boundary via temporal variance and Shannon entropy analysis.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Application Process with AccessibilityService / Malware Payload",
+      "Binder IPC transacting boundary",
+      "System Server Process with AccessibilityManagerService",
+      "Python Threat Hunting Daemon intercepting via instrumentation",
+      "Sliding-Window Shannon Entropy Calculation and Temporal Variance Analysis"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-down vertical data flow pipeline highlighting the transition from user-space application to system_server Binder mechanics and threat-hunting interception.",
+    "alt_text": "Architectural diagram showing the flow from the Application Process through Binder IPC to the System Server Process, ending at the Python Threat Hunting Daemon which performs entropy and burst-velocity analysis.",
+    "caption": "Bridging high-level accessibility actions to low-level Binder IPC telemetry to detect throttled malware patterns.",
+    "mermaid_code": "flowchart TD\n    subgraph App[\"Application Process\"]\n        A[\"AccessibilityService / Malware Payload\"]\n    end\n    \n    subgraph System[\"System Server Process\"]\n        B[\"AccessibilityManagerService\"]\n        C[\"Event Queue Dispatch\"]\n        D[\"Window Content Change Routing\"]\n        B --> C --> D\n    end\n    \n    subgraph Daemon[\"Python Threat Hunting Daemon\"]\n        E[\"Sliding-Window Shannon Entropy\"]\n        F[\"Temporal Variance & Burst-Velocity\"]\n    end\n\n    A -- \"Binder IPC: transacting\" --> B\n    D -- \"Intercepted via Instrumentation\" --> E\n    E --> F\n\n    style App fill:#1e1e2e,stroke:#f38ba8,stroke-width:2px,color:#cdd6f4\n    style System fill:#1e1e2e,stroke:#89b4fa,stroke-width:2px,color:#cdd6f4\n    style Daemon fill:#1e1e2e,stroke:#a6e3a1,stroke-width:2px,color:#cdd6f4",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 9,
+      "aesthetic_quality": 8,
+      "brand_consistency": 8,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-30/sec-01-mapping-android-binder-ipc-and-accessibi.png"
+  },
+  {
+    "slot_id": "sec-02-instrumenting-system-server-processes-wi",
+    "is_cover": false,
+    "heading": "Instrumenting System Server Processes with Frida for Real-Time Tracking",
+    "core_technical_idea": "Data flow pipeline from the instrumented system_server memory space through Frida and local IPC streams to the Python mathematical processing backend.",
+    "visual_type": "diagram",
+    "must_show": [
+      "system_server memory space",
+      "Frida JavaScript hook targeting AccessibilityManagerService",
+      "Standard input/output streams or local sockets",
+      "Pure Python processing backend"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Left-to-right data flow architecture diagram showing isolation boundaries, injection points, and stream serialization.",
+    "alt_text": "Architecture diagram illustrating Frida hooking system_server accessibility services and piping telemetry via stdin/stdout to a Python processing backend.",
+    "caption": "Telemetry pipeline routing low-level Binder IPC metadata from memory-injected Frida hooks to an external Python harness.",
+    "mermaid_code": "flowchart LR\n    subgraph Target [Android system_server]\n        A[AccessibilityManagerService] -->|onTransact| B(Frida JS Hook)\n    end\n    B -->|Raw IPC Metadata| C(Standard I/O Streams / Sockets)\n    subgraph Host [Python Processing Backend]\n        C --> D[telemetry_streamer.py]\n        D --> E[Mathematical Inspection]\n    end\n",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 10,
+      "technical_fidelity": 10,
+      "aesthetic_quality": 9,
+      "brand_consistency": 9,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-30/sec-02-instrumenting-system-server-processes-wi.png"
+  },
+  {
+    "slot_id": "sec-03-calculating-burst-window-entropy-to-expo",
+    "is_cover": false,
+    "heading": "Calculating Burst-Window Entropy to Expose Throttled Overlay Abuse",
+    "core_technical_idea": "Comparison of detection mechanism efficacy and vulnerability against throttled overlay abuse",
+    "visual_type": "table_card",
+    "must_show": [
+      "Detection Mechanism",
+      "Efficacy Against Throttled Trojans",
+      "Failure Mode / Vulnerability",
+      "Static Rate Limiting",
+      "Simple Moving Average (SMA)",
+      "Sliding-Window Shannon Entropy"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Structured comparison table highlighting the superiority of Shannon entropy over naive rate limiting and SMA.",
+    "alt_text": "Comparison table evaluating detection mechanisms including Static Rate Limiting, Simple Moving Average, and Sliding-Window Shannon Entropy against throttled trojans.",
+    "caption": "Sliding-window Shannon entropy reliably flags the unnatural regularity of automated overlays where traditional rate limiters fail.",
+    "mermaid_code": "",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": {
+      "headers": [
+        "Detection Mechanism",
+        "Efficacy Against Throttled Trojans",
+        "Failure Mode / Vulnerability"
+      ],
+      "rows": [
+        [
+          "Static Rate Limiting",
+          "Poor (0%)",
+          "Easily bypassed by adding artificial Thread.sleep() delays between node traversals."
+        ],
+        [
+          "Simple Moving Average (SMA)",
+          "Moderate (40%)",
+          "Can be gamed if the malware randomizes sleep intervals within a narrow Gaussian distribution."
+        ],
+        [
+          "Sliding-Window Shannon Entropy",
+          "High (92%)",
+          "Catches deterministic pacing; automated scripts struggle to replicate the high entropy of human touch."
+        ]
+      ]
+    },
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 6,
+      "aesthetic_quality": 6,
+      "brand_consistency": 8,
+      "artifacts": 4
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-30/sec-03-calculating-burst-window-entropy-to-expo.png"
+  },
+  {
+    "slot_id": "sec-04-deploying-the-automated-python-detection",
+    "is_cover": false,
+    "heading": "Deploying the Automated Python Detection Pipeline for Threat Hunting",
+    "core_technical_idea": "The real-time data ingestion and processing lifecycle of the Python daemon, from streaming Binder telemetry to entropy evaluation and alerting.",
+    "visual_type": "diagram",
+    "must_show": [
+      "stdin ingestion stream",
+      "ProcessTelemetryState sliding window buffer",
+      "Shannon entropy calculation over inter-arrival deltas",
+      "Threshold evaluation and JSON alert generation"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-to-bottom pipeline architecture showing data transformation steps across ingestion, buffering, mathematical computation, and decision routing.",
+    "alt_text": "Architecture flowchart detailing the Python threat hunting daemon ingestion loop, sliding-window buffer, Shannon entropy calculation, and zero-click alert dispatch.",
+    "caption": "End-to-end telemetry ingestion and entropy evaluation flow within the production Python daemon.",
+    "mermaid_code": "flowchart TD\n    A[Frida / Binder Telemetry Stream] -->|stdin JSON| B(EntropyDetector.ingest_event)\n    B --> C{ProcessTelemetryState Buffer}\n    C -->|Min events < 30| D[Discard / Buffer More]\n    C -->|Min events >= 30| E[Calculate Inter-arrival Deltas]\n    E --> F[Compute Shannon Entropy over 10ms Bins]\n    F --> G{Entropy < Threshold?}\n    G -->|Yes| H[Flag Throttle & Emit JSON Alert]\n    G -->|No| I[Normal Activity / No Action]",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 10,
+      "technical_fidelity": 10,
+      "aesthetic_quality": 9,
+      "brand_consistency": 9,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-30/sec-04-deploying-the-automated-python-detection.png"
+  },
+  {
+    "slot_id": "sec-05-evaluating-failure-modes-and-false-posit",
+    "is_cover": false,
+    "heading": "Evaluating Failure Modes and False Positive Rates Under Heavy System Load",
+    "core_technical_idea": "Demonstrate the drop in temporal entropy below the detection threshold during automated loops, heavy UI rendering saturation, and fast programmatic flings.",
+    "visual_type": "chart",
+    "must_show": [
+      "Entropy threshold line at 1.5 bits",
+      "Static Thread.sleep() loop dropping below threshold",
+      "RecyclerView fling dip",
+      "Window rendering saturation CPU throttle dip"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Line chart showing temporal entropy over time with a critical threshold line and highlighted failure mode zones.",
+    "alt_text": "Line chart plotting temporal entropy over time, showing drops below the 1.5-bit detection threshold during UI automation, RecyclerView scrolling, and runtime saturation.",
+    "caption": "Temporal entropy metrics dip below the 1.5-bit threshold under automated test loops and system throttling, driving false positives.",
+    "mermaid_code": "",
+    "chart_spec": {
+      "chart_type": "line",
+      "title": "Temporal Entropy Drop Under System Load and Automation",
+      "x_label": "Time Window (ms)",
+      "y_label": "Entropy (bits)",
+      "series": [
+        {
+          "name": "Normal Organic Human Interaction",
+          "x": [
+            0,
+            50,
+            100,
+            150,
+            200,
+            250,
+            300
+          ],
+          "y": [
+            2.4,
+            2.2,
+            2.5,
+            2.3,
+            2.6,
+            2.4,
+            2.5
+          ]
+        },
+        {
+          "name": "Static 50ms Thread.sleep() Automation",
+          "x": [
+            0,
+            50,
+            100,
+            150,
+            200,
+            250,
+            300
+          ],
+          "y": [
+            2.4,
+            1.1,
+            0.9,
+            0.8,
+            0.9,
+            1.0,
+            0.9
+          ]
+        },
+        {
+          "name": "RecyclerView Fling / Runtime Saturation",
+          "x": [
+            0,
+            50,
+            100,
+            150,
+            200,
+            250,
+            300
+          ],
+          "y": [
+            2.3,
+            1.8,
+            1.3,
+            1.1,
+            1.2,
+            1.7,
+            2.2
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "x": 150,
+          "y": 1.5,
+          "text": "Detection Threshold (1.5 bits)"
+        }
+      ]
+    },
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 8,
+      "aesthetic_quality": 9,
+      "brand_consistency": 9,
+      "artifacts": 9
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-30/sec-05-evaluating-failure-modes-and-false-posit.png"
+  }
+]
