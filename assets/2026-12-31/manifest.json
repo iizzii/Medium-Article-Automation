@@ -1,0 +1,352 @@
+[
+  {
+    "slot_id": "cover",
+    "is_cover": true,
+    "heading": "Automating MASVS-PLATFORM in CI/CD Without Developer Friction",
+    "core_technical_idea": "Fallback execution matrix and precision threshold routing for mobile component analysis in CI/CD",
+    "visual_type": "diagram",
+    "must_show": [
+      "AST-Based Manifest Parsing (Android XML / iOS Info.plist)",
+      "Strict 97% Precision Gate",
+      "Fallback Execution Matrix routing",
+      "Hard Block vs Asynchronous Queue vs Sandboxed Dynamic Analysis"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-down decision tree flowchart layout showing code ingestion, parser verification, precision evaluation gates, and dynamic routing outcomes.",
+    "alt_text": "Architectural flowchart showing CI/CD pipeline routing mobile components through an AST parser, a 97 percent precision gate, and a fallback execution matrix.",
+    "caption": "Routing mobile components through precision gates prevents alert fatigue while maintaining hard blocks on high-risk exposures.",
+    "mermaid_code": "flowchart TD\n    PR[Pull Request: Android XML / iOS Info.plist] --> AST[AST-Based Manifest & Scheme Parsing]\n    AST --> Eval{Static Rule Precision >= 97%?}\n    \n    Eval -- Yes --> Block[Hard-Block Build & Alert Dev]\n    Eval -- No --> Matrix[Fallback Execution Matrix]\n    \n    Matrix --> HighRisk[High-Risk Explicit Export] --> Block\n    Matrix --> LowRisk[Low-Risk Implicit Filter] --> Sandbox[Route to Sandboxed Dynamic Analysis]\n    Matrix --> Ambiguous[Ambiguous IPC Finding] --> Async[Route to Asynchronous Queue / PR Comment]\n    \n    classDef process fill:#1e293b,stroke:#38bdf8,stroke-width:2px,color:#f8fafc;\n    classDef decision fill:#334155,stroke:#f43f5e,stroke-width:2px,color:#f8fafc;\n    classDef endpoint fill:#0f172a,stroke:#22c55e,stroke-width:2px,color:#f8fafc;\n    \n    class PR,AST,Matrix process;\n    class Eval decision;\n    class Block,Sandbox,Async endpoint;",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 10,
+      "technical_fidelity": 10,
+      "aesthetic_quality": 9,
+      "brand_consistency": 9,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-31/cover.png"
+  },
+  {
+    "slot_id": "sec-01-quantifying-alert-fatigue-caused-by-expo",
+    "is_cover": false,
+    "heading": "Quantifying Alert Fatigue Caused by Exported Component Analysis",
+    "core_technical_idea": "The lifecycle of exported component static analysis moving from high-noise alert generation to actionable PR gating based on the Alert Noise Ratio threshold.",
+    "visual_type": "diagram",
+    "must_show": [
+      "MASVS-PLATFORM-1 detection of android:exported=true",
+      "Alert Noise Ratio calculation pipeline",
+      "Threshold evaluation at 15 percent (0.15)",
+      "Actionable PR blocks versus auto-suppressed noise"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-down flowchart tracking raw static findings through noise calculation into automated gating thresholds.",
+    "alt_text": "Flowchart showing SAST alerts for MASVS-PLATFORM-1 being filtered through an alert noise ratio calculation to determine whether they trigger hard blocks, async queues, or auto-suppression.",
+    "caption": "Pipeline architecture mapping raw static analysis output to precision gates based on the 15% Alert Noise Ratio limit.",
+    "mermaid_code": "flowchart TD\n    A[SAST Engine: MASVS-PLATFORM-1] -->|Flags android:exported=true| B(Total Triggered Alerts)\n    B --> C{Calculate Alert Noise Ratio}\n    C -->|Ratio > 0.15| D[Developer Trust Breakdown]\n    C -->|Ratio <= 0.15| E[Actionable PR Blocks]\n    D --> F[Auto-Suppress / Async Queue]\n    E --> G[Hard Build Failure Enforcement]",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 10,
+      "technical_fidelity": 9,
+      "aesthetic_quality": 8,
+      "brand_consistency": 8,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-31/sec-01-quantifying-alert-fatigue-caused-by-expo.png"
+  },
+  {
+    "slot_id": "sec-02-enforcing-masvs-platform-intent-validati",
+    "is_cover": false,
+    "heading": "Enforcing MASVS-PLATFORM Intent Validation with Strict Precision Thresholds",
+    "core_technical_idea": "Operational tiered triage model mapping historical precision rates to automated pipeline gating actions (Hard Block, Soft Block/Async, and Suppression).",
+    "visual_type": "table_card",
+    "must_show": [
+      "Tier 1 Precision >= 97% with Hard Block action",
+      "Tier 2 Precision 80-96% with Soft Block / Async Review action",
+      "Tier 3 Precision < 80% with Automated Suppression action",
+      "Sprint demotion rule for >5 false positives in 14 days"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Structured decision matrix highlighting quantitative precision thresholds alongside corresponding pipeline actions and telemetry routing.",
+    "alt_text": "A structured table showing three operational tiers for MASVS-PLATFORM findings based on historical precision thresholds and pipeline actions.",
+    "caption": "Precision-based operational thresholds eliminate alert fatigue by dynamically routing findings from hard pipeline blocks to offline rule tuning.",
+    "mermaid_code": "",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": {
+      "headers": [
+        "Operational Tier",
+        "Historical Precision",
+        "Pipeline Action",
+        "Routing & Handling"
+      ],
+      "rows": [
+        [
+          "Tier 1",
+          "P >= 97%",
+          "Hard Block",
+          "Pipeline fails immediately; blocks merge."
+        ],
+        [
+          "Tier 2",
+          "80% <= P <= 96%",
+          "Soft Block / Asynchronous Review",
+          "Posts inline PR comment; queues finding for security triage."
+        ],
+        [
+          "Tier 3",
+          "P < 80%",
+          "Automated Suppression",
+          "Suppressed from dev pipelines; routed to telemetry for offline tuning."
+        ]
+      ]
+    },
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 7,
+      "technical_fidelity": 6,
+      "aesthetic_quality": 5,
+      "brand_consistency": 8,
+      "artifacts": 4
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-31/sec-02-enforcing-masvs-platform-intent-validati.png"
+  },
+  {
+    "slot_id": "sec-03-deploying-the-fallback-execution-matrix-",
+    "is_cover": false,
+    "heading": "Deploying the Fallback Execution Matrix for Ambiguous IPC Findings",
+    "core_technical_idea": "Visualizing the tier escalation flow and fallback execution matrix from static ambiguity to dynamic sandbox verification and automated CI action.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Static Rule Trigger with Ambiguous Confidence",
+      "Fast-path Headless Simulator Run (Dynamic Sandbox)",
+      "90-second Exception/Data Exposure Check (Promotion to Tier 1)",
+      "120-second Timeout (Pass Build + Slack/Jira Warning)"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-to-bottom decision flowchart mapping the transition from static pattern identification to dynamic sandbox verification and CI gating.",
+    "alt_text": "Flowchart illustrating the Tier Escalation Flow, moving from an ambiguous static rule match through a headless simulator fallback to either a Tier 1 PR block or a timeout warning.",
+    "caption": "Dynamic fallback verification prevents build friction by shifting ambiguous static findings into a rapid runtime sandbox harness.",
+    "mermaid_code": "flowchart TD\n    A[Static Rule Match & Ambiguous Confidence] --> B[Fallback: Fast-path Headless Simulator Run]\n    B --> C{Sandbox Execution Timer}\n    C -->|Within 90s: Exception / Data Exposure| D[Promote to Tier 1: Hard Block PR]\n    C -->|Exceeds 120s Timeout| E[Pass Build Step & Emit Warning to Slack/Jira]\n    style A fill:#f9f,stroke:#333,stroke-width:2px\n    style B fill:#bbf,stroke:#333,stroke-width:2px\n    style D fill:#fbb,stroke:#333,stroke-width:2px\n    style E fill:#bfb,stroke:#333,stroke-width:2px",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 9,
+      "aesthetic_quality": 8,
+      "brand_consistency": 7,
+      "artifacts": 9
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-31/sec-03-deploying-the-fallback-execution-matrix-.png"
+  },
+  {
+    "slot_id": "sec-04-parsing-android-manifests-and-ios-scheme",
+    "is_cover": false,
+    "heading": "Parsing Android Manifests and iOS Schemes Programmatically in Python",
+    "core_technical_idea": "Demonstrating structural DOM parsing of mobile manifest files over fragile regex pattern matching to evaluate MASVS-PLATFORM-1 component security baselines.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Android Manifest XML Input",
+      "xml.etree.ElementTree Parser Engine",
+      "Intent Filter and Attribute Extraction",
+      "MASVS-PLATFORM-1 Security Findings Output"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-down flowchart showing the flow of raw XML manifest input through Python's ElementTree parser to component attribute evaluation and finding generation.",
+    "alt_text": "Flowchart depicting the structural parsing pipeline of Android manifests using Python ElementTree to extract components and identify MASVS-PLATFORM-1 vulnerabilities.",
+    "caption": "Pipeline view of AST-style programmatic inspection using Python ElementTree instead of regex.",
+    "mermaid_code": "flowchart TD\n    A[MOCK_ANDROID_MANIFEST XML] -->|ET.fromstring| B(ManifestParser Engine)\n    B --> C{Iterate Component Tags}\n    C -->|activity, service, receiver| D[Extract Attributes & Intent Filters]\n    D --> E[Evaluate is_exported & permission]\n    E -->|Exported + No Permission| F[Append High-Risk Finding MASVS-PLATFORM-1]\n    E -->|Secure / Not Exported| G[Skip Finding]\n    F --> H[JSON Output Results]",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 9,
+      "aesthetic_quality": 8,
+      "brand_consistency": 8,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-31/sec-04-parsing-android-manifests-and-ios-scheme.png"
+  },
+  {
+    "slot_id": "sec-05-triaging-false-positives-gracefully-with",
+    "is_cover": false,
+    "heading": "Triaging False Positives Gracefully Without Compromising Pipeline Velocity",
+    "core_technical_idea": "Enforcing strict inline suppression attributes with mandatory expiration dates and automated lifecycle sweeps to prevent technical debt.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Rule ID",
+      "Owner",
+      "Expiration date <= 90 days",
+      "CI Security Gate Engine evaluation",
+      "Hard Block on expiration"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-to-bottom decision flow mapping the developer pull request annotation check against the CI security gate and expiration enforcement engine.",
+    "alt_text": "Flowchart depicting the CI security gate evaluating suppression annotations with rule ID, owner, and expiration date attributes, triggering a hard block if expired.",
+    "caption": "Inline suppressions require strict metadata and strict expiration limits to ensure transient workarounds never become permanent blind spots.",
+    "mermaid_code": "flowchart TD\n    PR[Developer PR with Annotation] --> Gate[CI Security Gate Engine]\n    Gate --> Read[Read Attributes: Rule ID, Owner, Expiration]\n    Read --> Check{Is Expired? > 90 Days or Date Past}\n    Check -->|Yes| Block[Hard Block Pipeline]\n    Check -->|No| Pass[Pass Security Gate]\n    Block --> Alert[Require Re-assessment & Ticket Sweep]\n    Pass --> Deploy[Continue Build]",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 10,
+      "aesthetic_quality": 8,
+      "brand_consistency": 9,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-31/sec-05-triaging-false-positives-gracefully-with.png"
+  },
+  {
+    "slot_id": "sec-06-technical-pitfalls-operational-failure-m",
+    "is_cover": false,
+    "heading": "Technical Pitfalls & Operational Failure Modes",
+    "core_technical_idea": "Comparison of naive regex/broad exemptions versus proper AST parsing and scoped component exemptions in security pipelines.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Regex vs AST Manifest Parsing comparison",
+      "Broad wildcard exemptions vs Scoped class-level rules with expiration"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Two-column comparative flowchart contrasting naive failure modes with robust remediation pipelines.",
+    "alt_text": "Architectural diagram contrasting naive regex parsing and broad wildcard exemptions with compiled manifest parsing and scoped, expiring component exemptions.",
+    "caption": "Moving from fragile string-matching and blanket exemptions to structured AST parsing and scoped rules prevents critical bypasses.",
+    "mermaid_code": "flowchart TD\n    subgraph Pitfalls [Operational Failure Modes]\n        A1[Regex String Search: grep] -->|Flags comments & misses merged attrs| B1[Insecure Manifest]\n        A2[Broad Wildcard Exemption: All Views] -->|Inherited by 3rd-party SDKs| B2[Unchecked Attack Surface]\n    end\n    subgraph Remediations [Robust Engineering Fixes]\n        C1[Parsed Compiled Manifest / AST] -->|Accurate structure| D1[Secure Verification]\n        C2[Explicit Class Name + Expiration] -->|Scoped constraints| D2[Controlled Access]\n    end\n    Pitfalls -.->|Vulnerable Pipeline| Remediations",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 9,
+      "aesthetic_quality": 8,
+      "brand_consistency": 9,
+      "artifacts": 9
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-31/sec-06-technical-pitfalls-operational-failure-m.png"
+  },
+  {
+    "slot_id": "sec-07-practical-try-it-yourself-experiments",
+    "is_cover": false,
+    "heading": "Practical Try-It-Yourself Experiments",
+    "core_technical_idea": "Two-track hands-on challenge: AST parsing for iOS Info.plist custom URL schemes security checks and annotation expiration validation.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Challenge 1 pipeline from plist_xml to CFBundleURLSchemes and generic string flagging",
+      "Challenge 2 workflow from inline code annotations to date comparison against datetime.date.today()"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Two parallel horizontal swimlanes or side-by-side flowcharts representing Challenge 1 and Challenge 2 respectively.",
+    "alt_text": "Flow diagram showing two parallel practical coding challenges: parsing iOS Info.plist for insecure custom URL schemes, and validating code annotation expiration dates.",
+    "caption": "Hands-on engineering challenges enforcing secure URL scheme uniqueness and automated suppression shelf-life validation.",
+    "mermaid_code": "flowchart TD\n    subgraph Challenge 1: iOS Info.plist Parser\n        A[plist_xml: str] --> B[xml.etree.ElementTree.parse]\n        B --> C[Extract CFBundleURLSchemes]\n        C --> D{Matches generic strings? <br/> app, auth, oauth}\n        D -- Yes --> E[Flag Insecure Scheme]\n        D -- No --> F[Valid Custom Scheme]\n    end\n    subgraph Challenge 2: Expiration Logic\n        G[Inline Code Annotations <br/> @Suppression] --> H[Parse expires=\"YYYY-MM-DD\"]\n        H --> I[Compare vs datetime.date.today()]\n        I --> J{Past Shelf Life?}\n        J -- Yes --> K[Fail Build / Alert]\n        J -- No --> L[Pass]\n    end",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 7,
+      "aesthetic_quality": 6,
+      "brand_consistency": 9,
+      "artifacts": 7
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-31/sec-07-practical-try-it-yourself-experiments.png"
+  },
+  {
+    "slot_id": "sec-08-measuring-ci-cd-security-gate-health-and",
+    "is_cover": false,
+    "heading": "Measuring CI/CD Security Gate Health and Developer Adoption Metrics",
+    "core_technical_idea": "Establish an automated evaluation workflow and dashboard for CI/CD security gate health, using defined target and alert thresholds for false positives, MTTR, overrides, and execution overhead.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Security Gate Execution",
+      "False Positive Check (<3%)",
+      "MTTR Evaluation (<48h)",
+      "Override Frequency Check (<2%)",
+      "Pipeline Overhead Check (<120s)",
+      "AppSec Review Trigger for Overrides >5%"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-down flowchart showing pipeline execution branching into core health scorecard metrics, with automated evaluation paths and escalation triggers for threshold violations.",
+    "alt_text": "Flowchart outlining the CI/CD security gate health scorecard metrics, including threshold checks for false positives, MTTR, developer overrides, and pipeline execution overhead.",
+    "caption": "Automated evaluation loops map pipeline telemetry directly to AppSec escalation paths and health scorecards.",
+    "mermaid_code": "flowchart TD\n    A[CI/CD Pipeline Execution] --> B{Gate Validation}\n    B -->|Passes| C[Deploy to Production]\n    B -->|Fails / Finding Posted| D[Track MASVS-PLATFORM Finding]\n    \n    subgraph Scorecard Metrics\n        E[False Positive Rate < 3%]\n        F[MTTR < 48 Hours]\n        G[Dev Override Frequency < 2%]\n        H[Pipeline Overhead < 120s]\n    end\n    \n    D --> E\n    D --> F\n    D --> G\n    D --> H\n    \n    G -->|Override > 5%| I[Trigger AppSec Review & Support]\n    F -->|MTTR > 7 Days| I\n    E -->|FP Rate > 5%| I\n    H -->|Overhead > 300s| I\n",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 9,
+      "aesthetic_quality": 8,
+      "brand_consistency": 9,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2026-12-31/sec-08-measuring-ci-cd-security-gate-health-and.png"
+  }
+]
