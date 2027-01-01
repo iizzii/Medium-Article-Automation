@@ -1,0 +1,258 @@
+[
+  {
+    "slot_id": "cover",
+    "is_cover": true,
+    "heading": "Automating MASVS Auth Checks with Static-Dynamic CI/CD Gates",
+    "core_technical_idea": "Pipeline architecture correlating static AST traces with runtime memory verification to eliminate SAST false positives and enforce OWASP MASVS-AUTH-2 compliance in under 120 seconds.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Parallel AST Tracer",
+      "Ephemeral Device Farm",
+      "Static-Dynamic Correlation Engine",
+      "OWASP MASVS-AUTH-2 Gate"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Left-to-right data flow architecture showing code entry, parallel verification branches, and a unified decision gate with a sub-120s timer feedback loop.",
+    "alt_text": "CI/CD pipeline diagram illustrating parallel static API tracer diffs and runtime token verification feeding into a correlation engine to block OWASP MASVS auth flaws.",
+    "caption": "Deterministic CI/CD gating pipeline combining static AST analysis and runtime token tracing to bypass heuristic noise.",
+    "mermaid_code": "flowchart TD\n    Commit[Code Commit] --> Split[Parallel Execution]\n    \n    subgraph Static Analysis [AST Parsing]\n        Split --> AST[Static API Tracer Diff]\n    end\n    \n    subgraph Dynamic Analysis [Runtime Environment]\n        Split --> Farm[Ephemeral Device Farm]\n        Farm --> Token[Token Storage Verification]\n    end\n    \n    AST --> Correlate{Correlation Engine}\n    Token --> Correlate\n    \n    Correlate -->|False Positive (78% drop)| Drop[Discard Heuristic Noise]\n    Correlate -->|True MASVS-AUTH-2 Flaw| Block[Block Build < 120s]\n    Correlate -->|Valid Auth| Pass[Deploy to Production]\n    \n    style Correlate fill:#1e293b,stroke:#38bdf8,stroke-width:2px,color:#fff\n    style Block fill:#7f1d1d,stroke:#f87171,stroke-width:2px,color:#fff\n    style Pass fill:#064e3b,stroke:#34d399,stroke-width:2px,color:#fff",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 7,
+      "aesthetic_quality": 6,
+      "brand_consistency": 8,
+      "artifacts": 6
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2027-01-01/cover.png"
+  },
+  {
+    "slot_id": "sec-01-replacing-heuristic-sast-noise-with-stat",
+    "is_cover": false,
+    "heading": "Replacing Heuristic SAST Noise with Static-Dynamic Correlation",
+    "core_technical_idea": "Pipeline that binds AST static symbol resolution to runtime memory layout verification, eliminating heuristic false positives.",
+    "visual_type": "diagram",
+    "must_show": [
+      "AST Node mapping",
+      "Class definition resolution",
+      "Headless runtime execution",
+      "File system artifact verification",
+      "Cryptographic primitive / Keystore validation"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-to-bottom pipeline showing the convergence of static AST analysis and dynamic runtime verification yielding an unambiguous build result.",
+    "alt_text": "A technical flowchart detailing the Static-Dynamic Correlation pipeline, starting from source code AST parsing, class definition mapping, headless runtime execution, and concluding with cryptographic primitive verification against the written storage container.",
+    "caption": "Bridging compile-time symbol resolution with runtime artifact inspection to eradicate heuristic false positives.",
+    "mermaid_code": "flowchart TD\n    A[Source Code AST Node] -->|Map Storage Invocation| B[Class Definition Resolution]\n    B -->|Trigger Execution| C[Headless Runtime Execution]\n    C -->|Inspect Storage Container| D{Uses Approved Cipher / Keystore?}\n    D -->|Yes| E[Build Passes: Secure Storage Verified]\n    D -->|No| F[Build Fails: Unambiguous Remediation Payload]\n",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 8,
+      "aesthetic_quality": 8,
+      "brand_consistency": 9,
+      "artifacts": 9
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2027-01-01/sec-01-replacing-heuristic-sast-noise-with-stat.png"
+  },
+  {
+    "slot_id": "sec-02-enforcing-token-storage-verification-via",
+    "is_cover": false,
+    "heading": "Enforcing Token Storage Verification via Automated API Tracer Diffing",
+    "core_technical_idea": "Pipeline AST extraction and API tracer diffing against approved cryptographic wrappers to detect unencrypted storage.",
+    "visual_type": "diagram",
+    "must_show": [
+      "AST Extraction from source files",
+      "Tracing manifest diffing against baseline",
+      "Context window security check for wrappers",
+      "CI Pipeline block action on unencrypted writes"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Left-to-right sequential data flow depicting the CI build phase security gate.",
+    "alt_text": "Mermaid diagram showing the AST extraction pipeline, wrapper validation logic, and CI build blocking mechanism.",
+    "caption": "Automated AST parsing pipeline intercepting unencrypted disk writes during the build phase.",
+    "mermaid_code": "flowchart TD\n    A[Modified Source Files\nJava, Kotlin, Swift] --> B[Extract ASTs &\nGenerate Tracing Manifest]\n    B --> C{Diff against\nCryptographic Wrapper Baseline}\n    C -->|Approved Wrapper Found| D[Pass Build\n(EncryptedStorage / Keychain)]\n    C -->|Unwrapped Raw Write| E[Flag Violation\n(SharedPreferences / sqlite3)]\n    E --> F[Block CI Pipeline\n& Print File/Line Number]\n",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 7,
+      "aesthetic_quality": 6,
+      "brand_consistency": 8,
+      "artifacts": 5
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2027-01-01/sec-02-enforcing-token-storage-verification-via.png"
+  },
+  {
+    "slot_id": "sec-03-operationalizing-the-ci-cd-gate-decision",
+    "is_cover": false,
+    "heading": "Operationalizing the CI/CD Gate Decision Matrix for Build Blocking",
+    "core_technical_idea": "The automated decision flow combining static AST findings and runtime storage verification to produce definitive CI/CD gate actions (ALLOW vs BLOCK BUILD).",
+    "visual_type": "diagram",
+    "must_show": [
+      "Static trace diff input",
+      "Runtime memory state input",
+      "Risk scoring evaluation",
+      "ALLOW path (< 15s latency)",
+      "BLOCK BUILD path (< 60s latency)"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-down flowchart layout starting with inputs (Static AST and Runtime Storage), feeding into evaluation logic, branching cleanly into explicit ALLOW or BLOCK outcomes with associated pipeline latencies.",
+    "alt_text": "Mermaid flowchart showing the CI/CD gate decision matrix evaluating static AST findings and runtime storage verification to trigger ALLOW or BLOCK BUILD actions.",
+    "caption": "Automated evaluation pipelines replace ambiguous warnings with binary build outcomes based on static-runtime correlation.",
+    "mermaid_code": "flowchart TD\n    A[Static Trace Diff & AST Findings] --> C[CI/CD Gate Evaluation Engine]\n    B[Runtime Memory State Verification] --> C\n    \n    C --> D{Risk Score Determination}\n    \n    D -->|Encrypted Wrapper / Whitelisted Mock| E[ALLOW < 15s]\n    D -->|Plaintext File / Memory Token Found| F[BLOCK BUILD < 60s]\n    \n    style E fill:#d4edda,stroke:#28a745,color:#155724\n    style F fill:#f8d7da,stroke:#dc3545,color:#721c24",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 10,
+      "technical_fidelity": 9,
+      "aesthetic_quality": 8,
+      "brand_consistency": 8,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2027-01-01/sec-03-operationalizing-the-ci-cd-gate-decision.png"
+  },
+  {
+    "slot_id": "sec-04-injecting-runtime-validation-gates-into-",
+    "is_cover": false,
+    "heading": "Injecting Runtime Validation Gates into Ephemeral Device Farms",
+    "core_technical_idea": "Ephemeral containerized CI runners orchestrating runtime inspection and memory zeroing verification on emulators/simulators.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Containerized CI Runner (Docker-in-Docker / Hypervisor)",
+      "Headless Android Emulator & iOS Simulator",
+      "Runtime Instrumentation (Frida/ADB/LLDB)",
+      "Memory State Validation (Token Zeroing on Background Event)"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "Top-down sequence flow from CI pipeline initialization to headless device spin-up, instrumentation hook injection, and terminal pass/fail validation gate.",
+    "alt_text": "Architectural diagram showing ephemeral CI runners spinning up device emulators to execute runtime memory inspection and token zeroing validation gates.",
+    "caption": "Orchestrated runtime validation pipeline verifying token zeroing upon application backgrounding.",
+    "mermaid_code": "flowchart TD\n    A[CI Runner Initialization] -->|Spins up| B[Headless Android Emulator / iOS Simulator]\n    B -->|Executes App| C[Background Event Triggered]\n    C -->|Hooks Credential Manager| D[Runtime Instrumentation Frida/LLDB]\n    D -->|Scans Heap Memory| E{Token Zeroed?}\n    E -->|Yes| F[PASS: Memory Cleared]\n    E -->|No| G[FAIL: Exit 1 & Dump Alert]",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 9,
+      "technical_fidelity": 9,
+      "aesthetic_quality": 8,
+      "brand_consistency": 8,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2027-01-01/sec-04-injecting-runtime-validation-gates-into-.png"
+  },
+  {
+    "slot_id": "sec-05-tuning-numeric-thresholds-to-maintain-su",
+    "is_cover": false,
+    "heading": "Tuning Numeric Thresholds to Maintain Sub-120-Second Pipeline Latency",
+    "core_technical_idea": "Visualizing the parallelized security gate breakdown summing up to a sub-120-second budget to prevent engineers from routing around checks.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Static AST Analysis capped at 45 seconds",
+      "Dynamic Instrumentation Test Runs capped at 60 seconds",
+      "Total pipeline overhead under 2 percent",
+      "Sub-120-second total time limit enforcement"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards"
+    ],
+    "metaphor": "",
+    "composition": "A left-to-right parallel pipeline flow showing concurrent security checks feeding into a strict latency budget threshold.",
+    "alt_text": "Mermaid flowchart illustrating parallelized security pipeline stages with specific time caps summing under the 120-second limit.",
+    "caption": "Strict parallel execution caps ensure comprehensive security checks complete before engineering patience expires.",
+    "mermaid_code": "flowchart LR\n    A[Code Commit] --> B{Parallel Gates}\n    B -->|Static AST Analysis| C[Multi-threaded Parsing<br/>Max 45s]\n    B -->|Dynamic Instrumentation| D[Auth Path Sandbox<br/>Max 60s]\n    C --> E[Total Pipeline Budget<br/>Sub-120s Limit]\n    D --> E\n    E -->|Overhead < 2%| F[Merge Approved]",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 10,
+      "technical_fidelity": 10,
+      "aesthetic_quality": 9,
+      "brand_consistency": 10,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2027-01-01/sec-05-tuning-numeric-thresholds-to-maintain-su.png"
+  },
+  {
+    "slot_id": "sec-06-handling-exceptions-and-developer-overri",
+    "is_cover": false,
+    "heading": "Handling Exceptions and Developer Override Workflows Securely",
+    "core_technical_idea": "An automated, time-bounded exception workflow triggered via pull request comments that enforces dual-engineer approval, SIEM auditing, and a strict 14-day automatic expiration.",
+    "visual_type": "diagram",
+    "must_show": [
+      "Pull request comment trigger (/security-override reason)",
+      "Dual-engineer sign-off (tech lead and AppSec team)",
+      "Webhook auditing streaming to SIEM and ticketing",
+      "Automatic expiration timer set to exactly 14 calendar days",
+      "CI gate re-enabling after expiration"
+    ],
+    "must_avoid": [
+      "generic padlocks",
+      "hooded hackers",
+      "binary rain",
+      "random circuit boards",
+      "manual Slack requests"
+    ],
+    "metaphor": "",
+    "composition": "A linear, left-to-right data flow diagram depicting the lifecycle of an automated security override request from PR comment to CI gate re-enabling.",
+    "alt_text": "A sequence diagram illustrating the automated security override workflow, starting from a pull request comment tag, branching into dual-engineer sign-off and webhook auditing to a SIEM, and concluding with a 14-day automatic expiration that re-enables the CI security check.",
+    "caption": "Automated security override pipeline enforcing dual approvals, SIEM auditing, and a hardcoded 14-day expiration window.",
+    "mermaid_code": "flowchart TD\n    A[Developer: /security-override reason] --> B[Automated Trigger]\n    B --> C1[Dual-Engineer Sign-Off: Tech Lead + AppSec]\n    B --> C2[Webhook Auditing: SIEM & Ticketing]\n    C1 --> D[Temporary Waiver Issued]\n    C2 --> D\n    D --> E[14-Day Countdown Timer]\n    E -->|Window Closes| F[CI Gate Re-Enables Security Check]",
+    "chart_spec": null,
+    "code_snippet": "",
+    "table_data": null,
+    "image_prompt": "",
+    "critic_scores": {
+      "heading_relevance": 10,
+      "technical_fidelity": 9,
+      "aesthetic_quality": 8,
+      "brand_consistency": 9,
+      "artifacts": 10
+    },
+    "final_path": "/home/runner/work/Medium-Article-Automation/Medium-Article-Automation/assets/2027-01-01/sec-06-handling-exceptions-and-developer-overri.png"
+  }
+]
